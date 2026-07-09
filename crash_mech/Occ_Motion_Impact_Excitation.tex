@@ -1,0 +1,1276 @@
+\section{Occupant Motion Under Impact and Excitation}
+
+This chapter shows the how impact and excitation are used to analyze crash worthiness, occupant motion and vehicle to vehicle compatibility
+
+It extends fundamental conceptions to real-world application including pretension, central of offset collisions, accident reconstruction and crash severity  assessment
+
+\subsection{Occupant Motion Under Impact and Excitation}
+
+Occupant motion is controlled by both the vehicle crash pulse and restraint system factors. 
+
+ These complement each other in producing occupant responses. Trucks, which are generally stiffer than passenger cars, often require pretensioners to improve ridedown efficiency.
+
+ Two-Degree-of-Freedom (TWODOF) Occupant Model -- A generalized model simulates occupant motion in a frontal collision.
+
+ \begin{figure}[H]
+     \centering
+     \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/2DOF_Occ.png}
+     \caption{A Two-Degree-of-Freedom Occupant model}
+     \label{fig:2DOF_Occ}
+ \end{figure}
+
+ Model Components:
+
+ \begin{itemize}
+     \item \(M_1\) (Lower mass/Hip): Translates horizontally.
+
+     \item \(M_2\) (Upper mass/Chest): Rotates about a link pivot.
+
+     \item Vehicle compartment: Defined by upper/lower panel inclinations and force-deflection (F-D) data.
+
+     \item Restraint systems: Lap belt, shoulder belt, airbag, and combinations.
+
+     \item Contact surfaces: Upper panel, lower panel (knee bolster), steering wheel.
+ \end{itemize}
+
+\begin{table}[H]
+\centering
+
+\begin{tabularx}{\TableMediumWidth}{@{}Z{2.5cm}X@{}}
+\toprule
+\textbf{Variable} & \textbf{Description} \\
+\midrule
+$M_1, M_2$ & Lower mass (Hip), Upper mass (Chest) \\
+$X_1, X_v$ & Lower mass displacement, Vehicle displacement (Crush) \\
+$L, L_1$ & Distance from pivot to upper mass, to head center \\
+$L_s, L_4$ & Distance from D-ring to upper mass, lap belt anchor to hip circle tangent \\
+$R_1$ & Radius of hip circle \\
+$\delta_1$ & Lap belt stretch \\
+$F_0$ & Friction between hip and seat \\
+$F^L$ & Knee and lower panel contact force \\
+$F^u$ & Effective torso and upper panel contact force \\
+$\theta$ & Angular displacement of body segment from vertical \\
+\bottomrule
+\end{tabularx}
+
+\caption{Definitions of Model Variables}
+\label{tab:model_variables}
+
+\end{table}
+
+\begin{derivation}[Occupant Equation of Motion]
+
+
+Equations of motion are derived using Largrange's Equations:
+
+\begin{equation}
+    \frac{d}{dt}\left(\frac{\partial T}{\partial\dot q_i}\right) - \frac{\partial T}{\partial q_i}+ \frac{\partial U}{\partial q_i} + \frac{\partial D}{\partial \dot q_i} = Q_i
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(q_i\) --  independent variables (\(X_i\) and \(\theta\))
+    \item \(T\) -- kinetic energy
+    \item \(U\) -- potential energy
+    \item \(D\) -- dissipation function
+    \item \(Q_i\) -- generalized forces
+\end{itemize}
+
+Model capabilities:
+
+The kinetic energy \(T\) and potential energy \(V\) of the system are:
+
+\begin{equation}
+T = \frac{1}{2} M_1 \dot{x}_1^2 + \frac{1}{2} M_2 [\dot{x}_1^2 + (L \dot{\theta})^2 + 2 \dot{x}_1 L \dot{\theta} \cos \theta]
+\end{equation}
+
+\begin{equation}
+V = \frac{1}{2} (K_1 \delta_1^2 + K_2 \delta_2^2) - M_2 g L (1 - \cos \theta)
+\end{equation}
+
+Substituting into Lagrange's equations and completing the partial differentiations with respect to the independent variables \(x_1\) and \(\theta\) yields the equations of motion in matrix form:
+
+\begin{equation}
+\begin{bmatrix}
+M_1 + M_2 & M_2 L \cos \theta \\
+M_2 \cos \theta & M_2 L
+\end{bmatrix}
+\begin{bmatrix}
+\ddot{x}_1 \\
+\ddot{\theta}
+\end{bmatrix}
+=
+\begin{bmatrix}
+F_{AB} \\
+F_{BC}
+\end{bmatrix}
+\end{equation}
+
+Solving for the linear and angular accelerations gives the closed-form solutions:
+
+\begin{equation}
+\ddot{x}_1 = \frac{F_{AB} - F_{BC} \cos \theta}{M_1 + M_2 \sin^2 \theta}, \qquad 
+\ddot{\theta} = \frac{-F_{AB} \cos \theta + F_{BC} \frac{M_1 + M_2}{M_2}}{L (M_1 + M_2 \sin^2 \theta)}
+\end{equation}
+
+where:
+
+\begin{equation}
+F_{AB} = -(F_0 + F_L) - \left( K_1 \delta_1 \frac{H_1 L + R_1 B_1}{H_1^2 + B_1^2} + K_2 \delta_2 \frac{H_2}{L} \right) + M_2 L \dot{\theta}^2 \sin \theta
+\end{equation}
+
+\begin{equation}
+F_{BC} = -F_u - K_1 \delta_1 \frac{R_1}{L} - K_2 \delta_2 + M_2 g \sin \theta
+\end{equation}
+\end{derivation}
+
+These Euqations of motion determine:
+\begin{itemize}
+    \item Chest force-deflection characteristics \autoref{fig:chest_force_deflec}
+    \item Seat friction and belt-chest friction coefficient
+    \item Multiple restraint systems and slacks
+    \item Airbag deployment time
+    \item Upper/lower panel general F-D characteristics \autoref{fig:veh_contact_surf}
+    \item Linear belt stiffness (with provisions for non-linear)
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/chest_force_deflec.png}
+    \caption{Chest Force-Deflection Data}
+    \label{fig:chest_force_deflec}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/veh_contact_surf.png}
+    \caption{Vehicle Contact Surface Force Deflection Curve}
+    \label{fig:veh_contact_surf}
+\end{figure}
+
+Effect of Seat Belt and pretensioner on Occupant Kinematics
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/un_res_occ_kin.png}
+    \caption{Unrestrained and Restrained Occupant Kinematics in a Crash}
+    \label{fig:un_res_occ_kin}
+\end{figure}
+
+
+\begin{itemize}
+    \item Unbelted occupant: Free-flight until impacting interior surfaces (windshield, steering wheel, IP).
+
+    \item Restrained without pretensioner: Occupant moves forward, engages belts, then contacts airbag.
+
+    \item Restrained with pretensioner: Slack is removed immediately, occupant couples to vehicle earlier, improving ridedown.
+\end{itemize}
+
+\subsection{Preloading on an Occupant}
+
+A pretensioner removes restraint slack as early as possible in the impact. This reduces torso deceleration during the vehicle deformation phase and improves ridedown.
+
+\subsubsection{Modeling Pretensioning Effects in a System Test}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/pretensioner_effects.png}
+    \caption{Effects of Pretensioner on Occupant Responses}
+    \label{fig:pretensioner_effects}
+\end{figure}
+
+Key findings from sled tests 
+(\autoref{fig:pretensioner_effects})
+
+\begin{itemize}
+    \item Square pulse (idealized) produces lower chest g and HIC than a stiff pulse.
+
+    \item Pretensioner reduces occupant responses significantly, especially when slack is present (4 inches).
+
+    \item Effect is most pronounced with stiff pulse + slack.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/res_sys_pretension.png}
+    \caption{Restraint System w/ Pretensioner and F vs. D}
+    \label{fig:res_sys_pretension}
+\end{figure}
+
+\begin{example}[ 30 mph rigid barrier test]
+
+    The occupant weight of 100 lbs is an approximated effective weight of torso interacting with the restraint system. 
+
+\begin{table}[H]
+\centering
+
+\begin{tabularx}{\TableLargeWidth}{@{}l YY c@{}}
+\toprule
+\textbf{Model} & \textbf{Weight (klb)} & \textbf{Stiffness (klb/in)} & \textbf{Restraint Preload, $F_0$ (klb)} \\
+\midrule
+w/o preload ($M_1, M_2$) & 3.0, 0.1 & 3, 0.5 & 0 \\
+w/ preload ($M_3, M_4$) & 3.0, 0.1 & 3, 0.5 & 0.6 \\
+\bottomrule
+\end{tabularx}
+
+\caption{Input Data for Vehicle-Occupant Models}
+
+\label{tab:model_params}
+
+\end{table}
+
+
+\begin{table}[H]
+\centering
+
+\begin{tabularx}{\TableLargeWidth}{@{}lZ{3cm}Z{2.5cm}Z{3cm}YZ{1.5cm}@{}}
+\toprule
+\textbf{Model} & \textbf{Occupant Max. Displ., in @ ms} & \textbf{Chest Decel., g @ ms} & \textbf{Restraint Peak Deflection, in} & \textbf{Force, klb} & \textbf{Energy, klb-ft} \\
+\midrule
+w/o preload & 35.3 @ 88 & -44 @ 98 & 8.8 & 4.4 & 1.6 \\
+w/ preload & 33.2 @ 90 & -41 @ 104 & 7.1 & -- & -- \\
+\bottomrule
+\end{tabularx}
+\caption{Restrained Occupant Responses w/ and w/o Preload}
+\label{tab:restrained_responses}
+\end{table}
+
+Ridedown Efficiency (\(\mu\)) 
+
+\begin{itemize}
+    \item Occupant kinetic energy: \(E_o=0.4WV^2\)
+  (klb-in, with W in klb, V in mph)
+  \item For \(W=0.1klb\), \(V=30mph\): \(E_o=36 \text{klb-in}=3\text{klb-ft}\)
+\end{itemize}
+
+\begin{table}[H]
+\centering
+
+\begin{tabularx}{\TableLargeWidth}{@{}l c Y Y Z{1.5cm}@{}}
+\toprule
+\textbf{Model} & \textbf{$E_o$, klb-ft} & \textbf{$E_{rs}$ (Restraint), klb-ft} & \textbf{$E_{rd}$ (Ridedown), klb-ft} & \textbf{$\mu$, \%} \\
+\midrule
+w/o preload & 3 & 1.62 & 1.38 & 46 \\
+w/ preload & 3 & 1.38 & 1.62 & 54 \\
+\bottomrule
+\end{tabularx}
+\caption{Energy Distribution and Efficiency}
+\label{tab:energy_efficiency}
+\end{table}
+
+The pretensioner increases ridedown efficiency by 8\% (54\% vs. 46\%) due to higher early occupant deceleration.
+\end{example}
+
+\subsubsection{Modeling Pretensioning Effects in a Component Test}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/comp_impoact_preload.png}
+    \caption{Component Impact Model without and with Preload}
+    \label{fig:comp_impoact_preload}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/FD_preload_comp.png}
+    \caption{Force vs. Deflection of Impact Model w/ and w/o Preload}
+    \label{fig:FD_preload_comp}
+\end{figure}
+
+\begin{derivation}
+
+For a single-mass component test (impactor mass \(m\), stiffness \(k\)), with preload \(F_o\):
+
+\begin{equation}
+    E \text{ (Energy without preload)} = \frac{1}{2}F_m\delta _m
+\end{equation}
+\begin{equation}
+    E' \text{ (Energy with preload)} = \frac{1}{2}(F_m'+F_o)(\delta _m+\delta_o) - \frac{1}{2}F_o\delta_o
+\end{equation}
+
+Equating energies and assuming linear force-deflection (\(F_m=k\delta_m\), \(F_o=k\delta_o\)) yeilds:
+
+\begin{equation}
+    F'_m = \sqrt{F_o^2+F_m^2} \quad \rightarrow \quad r_f = \sqrt{1+r_o^2}
+\end{equation}
+\begin{equation}
+    \delta'_m = \sqrt{\delta_o^2+\delta_m^2}-\delta_o \quad \rightarrow \quad r_d = \sqrt{1+r_o^2}-r_o
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item \(r_f=F_m'/F_m\)
+    \item \(r_d = \delta_m'/\delta_m\)
+    \item \(r_o = F_o/F_m = \delta_o/\delta_m\)
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/reload_def_ratios.png}
+    \caption{Peak Load and Deflection Ratios w/ and w/o Preload of A One-Mass Model}
+    \label{fig:reload_def_ratios}
+\end{figure}
+
+For \(r_o=1\) (preload equals maximum forces without preload):
+
+\begin{itemize}
+    \item \(r_f = 1.414\) (force increases by \(41\%\)
+    \item \(r_d = 0.414\) (deflection decreases by \(59\%\)
+\end{itemize}
+
+\end{derivation}
+
+\subsubsection{Transient Analysis of a Preloaded Model -- Impact and Excitation}
+
+\begin{derivation}
+    
+
+Equation of motion for preloaded spring-mass model:
+
+\begin{equation}
+    m\ddot\alpha+k\alpha = -F_o
+\end{equation}
+\begin{equation}
+    \ddot\alpha + \omega_e^2\alpha =E_o
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item \(E_o = -F_o/m=-\omega_e^2\delta_o\) (constant excitation due to preload)
+\end{itemize}
+
+Initial Conditions:
+
+\begin{itemize}
+    \item \(a^*=E\) (excitation from preload
+    \item \(v^* =v_0\) (impact velocity
+    \item \(d^*=0\) relative displacement)
+\end{itemize}
+
+Solution for output acceleration (undamped):
+
+\begin{equation}
+    \bar a = -v*\omega_e \sin{(\omega_et)}+E\cos{(\omega_et)}=R\sin{(\omega_et+\phi)}
+\end{equation}
+Where
+\begin{itemize}
+    \item \(R = \sqrt{(v*\omega_e)^2}+E^2\)
+    \item \(\phi=\tan^{-1}(-E/(v*\omega_e)\)
+\end{itemize}
+\end{derivation}
+
+
+
+\begin{example}[15 mph component test]
+
+Given:
+
+\begin{itemize}
+    \item W (effective weight) =100 lb
+    \item k (restraint stiffness) = 500 lb/in
+    \item one model has no preload and the other has preload of 300 lb (compressing spring 0.6 in)
+\end{itemize}
+
+Initial Conditions:
+
+\begin{equation*}
+    a^*(E^*) = \frac{F_o}{m}= \frac{K\delta \times g}{W} = \frac{(500\times 0.6)\times 386.4}{100} = 1159 \text{ in/s\(^2\) (excitation)}
+\end{equation*}
+\begin{equation*}
+    v^*=v_o=15 \text{ mph} = 264 \text{ in/s (due to impact) and } d^*=0 \text{ (relative displacement}
+\end{equation*}
+
+Integration Constants:
+
+\begin{equation*}
+    \omega_e = \sqrt{\frac{k}{m}} = \sqrt{\frac{kg}{W}} = \sqrt{\frac{500\times 386.4}{100}} = 44 \text{ rad/s}
+\end{equation*}
+\begin{equation*}\displaystyle
+\begin{array}{cc}
+    \displaystyle c_2 = -\frac{E^*}{\omega_e}=26.34 \text{ in/s} & \displaystyle c_1 = -\frac{-v^*}{\omega_e}=6 \text{ in}
+\end{array}
+\end{equation*}
+
+\(\ddot\alpha_c\) -- homogeneous solution
+\(\ddot\alpha_p\) -- particular solution
+
+\begin{equation*}
+    \ddot\alpha_c = e_1 \sin{(\omega_et)}+e_2 \cos{(\omega_et)}
+\end{equation*}
+
+
+Where:
+
+\begin{itemize}
+    \item \(e_1 = -v*\omega_e = -11616 \text{ in/s\(^2\)}\)
+    \item \(e_2 =E = 1159 \text{ in/s\(^2\)}\)
+\end{itemize}
+
+\begin{equation*}
+    \ddot\alpha_c = \left[-11,616 \sin{(\omega_et)}\right]\text{ in/s\(^2\)}+1159\left[\cos{(\omega_et)}\right] \text{ in/s\(^2\)} = \left[30 \sin{(\omega_et)}+3\cos{(\omega_et)}\right]g
+\end{equation*}
+
+
+From \autoref{tab:part_sol_TESW}: \(\ddot \alpha=0\):
+\begin{equation*}
+    \ddot\alpha = \ddot\alpha_c+\ddot\alpha_p = -v*\omega_e\sin{(\omega_et)}+E\cos{(\omega_et)}=R\sin{(\omega_e t +\phi)}
+\end{equation*}
+
+Where:
+
+\begin{itemize}
+    \item \(R=\sqrt{(v*\omega_e)^2+E^2}=11674 \text{ in/s\(^2\)}=30.2\text{ g}\)
+    \item \(\displaystyle \phi = \tan^{-1}\frac{-E}{v*\omega_e}=5.7^\circ\)
+\end{itemize}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/acc_time_preload.png}
+    \caption{Acceleration vs. Time for Models with and without Preload}
+    \label{fig:acc_time_preload}
+\end{figure}
+
+\end{example}
+
+\subsection{Central Collisions}
+
+Two approaches:
+\begin{enumerate}
+    \item Relative motion concept: Analyzes total crush energy in two-vehicle collision.
+
+    \item Fixed-frame reference: Relates crush energy to Barrier Equivalent Velocity (BEV).
+\end{enumerate}
+
+
+effective mass as a useful simplification for two-vehicle impact.  the combined structure absorbs energy equal to:
+
+\begin{equation}
+    E = \frac{1}{2}m_e p^2
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(m_e\) -- effective mass
+    \item \(p\) -- relative approach velocity
+\end{itemize}
+
+While work-energy and impulse-momentum principles both derive from Newton’s Second Law, they are not interchangeable. 
+
+In a two-bob impact problem, the momentum principle must be used to account for energy loss during the collision, because energy transfer occurs between events.
+
+\begin{example}[Collision Experiment]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/2pt_impact_vel.png}
+    \caption{Two-Particle Impact to Determine Impact Velocity}
+    \label{fig:2pt_impact_vel}
+\end{figure}
+
+For a ping-pong ball (\(m\)) striking a stationary bob (\(M\)) with coefficient of restitution \(e\):
+
+\begin{itemize}
+    \item Bob rises to height \(h=L(1-\cos\alpha)\)
+    \item Velocity of bob after impact: \(v'_M=\sqrt{2gh}\)
+    \item Conservation of momentum \(mv_m =mv'_m+Mv'_M\)
+    \item Coefficient of Restitution: \(e=(v'_m-v'_M)/(0-v_m)\)
+\end{itemize}
+
+\begin{equation}
+    \frac{v_m'}{v_m}=\frac{1-R_me}{1+R_m}
+\end{equation}
+\begin{equation}
+    \frac{v_M'}{v_m}=\frac{1+e}{1+R_m}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(R_m = M/m\)
+\end{itemize}
+
+Initial velocity of mass \(m\):
+
+\begin{equation}
+    v_m =\frac{1+R_m}{1+e}\sqrt{2gh}
+\end{equation}
+Percent energy loss
+
+\begin{equation}
+    \%E_{loss}=\frac{R_m}{1+R_m}(1-e62)\times 100\%
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/norm_impact_vel.png}
+    \caption{Normalized Impact Velocity of Mass \(m\)}
+    \label{fig:norm_impact_vel}
+\end{figure}
+
+\textbf{Special Cases:}
+
+\(m <<M\) (vehicle-barrier): \(\%E=(1-e^2)\times 100\%\)
+\(m >> M\) (no impact): \(\%E_{loss}=0\)
+\end{example}
+
+\subsubsection{Relative Motion During Impact}
+
+\begin{derivation}
+    
+
+For central, collinear impacts:
+
+\begin{equation}
+    P = v_1-v_2 \text{ (relative approach velocity, always positive}
+\end{equation}
+\begin{equation}
+    P' = v_1'-v_2' \text{ (relative separation velocity, always negative of zero)}
+\end{equation}
+\begin{equation}
+    \text{At } t_m \text{ (time of dynamic crush), relative velocity } = 0 
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/vel_rel_motion.png}
+    \caption{Velocity Plot of Relative Motion}
+    \label{fig:vel_rel_motion}
+\end{figure}
+
+Applying impulse-momentum:
+\begin{equation}
+    m_1v_1 - I = m_1 v_1'
+\end{equation}
+\begin{equation}
+    m_2v)2 +I = m_2 v_2'
+\end{equation}
+\end{derivation}
+
+
+\subsubsection{Kelvin's Theorem: Total Crush and Dissipated Energies}
+
+Kelvin's Theorem -- The dissipated energy in a collision equals the product of the total impulse and one-half the sum of approach and separation relative velocities.
+
+\begin{derivation}
+    
+
+
+\begin{equation}
+    \Delta F' = \frac{1}{2}(P+P')
+\end{equation}
+
+Since 
+\begin{equation}
+    e=P'/P
+\end{equation}
+\begin{equation}
+    I=m_e (P-P')
+\end{equation}
+\begin{equation}
+    m_e = \frac{m_1m_2}{m_1+m_2}
+\end{equation}
+The resulting equation is:
+
+\begin{equation}
+    \Delta E' = (1-e^2)\left[\frac{1}{2}m_e P^2\right]
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(\Delta E'\) -- total crush energy dissipated
+    \item \(m_e\) -- effective mass
+    \item \(P\) -- relative approach velocity
+\end{itemize}
+
+The total crush energy absorbed (up to dynamic crush) is:
+
+\begin{equation}
+    \Delta E = \frac{1}{2}m_e P^2 = \frac{1}{2}m_e v_{close}^2
+\end{equation}
+
+\end{derivation}
+
+\subsubsection{Individual Crush Energy}
+
+\begin{derivation}
+    
+
+
+For linear force-crush relationship (\(F=kx\)):
+
+\begin{equation}
+    \Delta E_1 = \frac{1}{2}k_1 x_1^2
+\end{equation}
+\begin{equation}
+    \Delta E_2 = \frac{1}{2}k_2 x_2^2
+\end{equation}
+
+\begin{equation}
+    \frac{\Delta E_1}{\Delta E_2} = \frac{k_1 x_1^2}{k_2 x_2^2} = \frac{Fx_1}{Fx_2} = \frac{x_1}{x_2} = \frac{k_2}{k_1}
+\end{equation}
+
+Key insight: The stiffer vehicle absorbs less crush energy. Energy partition:
+
+\begin{equation}
+    \frac{\Delta E_1}{\Delta E} = \frac{1}{1+\frac{k_1}{k_2}}
+\end{equation}
+\begin{equation}
+    \frac{\Delta E_2}{\Delta E} = \frac{1}{1+\frac{k_2}{k_1}}
+\end{equation}
+
+\end{derivation}
+
+\subsection{Non-Central (Offset) Collisions}
+
+When the line of action of collision forces does not pass through the center of mass, vehicles experience both translation and yaw rotation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/ang_acc_veh.png}
+    \caption{Angular Acceleration in Vehicle 1}
+    \label{fig:ang_acc_veh}
+\end{figure}
+
+
+\begin{derivation}
+    
+
+For vehicle 1 with lateral offset \(h_1\) from CG to damage centroid \(P\):
+
+\begin{equation}
+    \text{Acceleration of \(P\): } \ddot x_P=\ddot x_C+h_1 \ddot \Psi_1
+\end{equation}
+\begin{equation}
+    \text{Acceleration of \(P\): } \ddot x_P=\ddot x_C+h_1 \ddot \Psi_1
+\end{equation}
+\begin{equation}
+    \text{Force equation: } F_x = m_1 \ddot x_c
+\end{equation}
+\begin{equation}
+    \text{Moment Equation: } F_x h_1 = I_1 \ddot \Psi_1 = m_1 k_1^2 \Psi _1
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(k_1\) -- radius of gyration in yaw
+\end{itemize}
+
+\begin{equation}
+    \ddot x_C = \left(\frac{k_1^2}{k_1^2 +h_1^2}\right)\ddot x_P = \gamma_1 \ddot x_P
+\end{equation}
+
+The mass reduction factor \(\gamma_1 = k_162/(k_1^2 +h_1^2)\) is always less than 12 for offset collisions
+
+Integrating over impact duration
+
+\begin{equation}
+    \Delta v_c = \gamma_1\Delta v_p
+\end{equation}
+
+The velocity change at the damage centroid P is greater than at the CG.
+\end{derivation}
+\subsection{Use of \texorpdfstring{\(\Delta V\)}{Delta V} and BEV in Crash Severity Assessment}
+
+Barrier Equivalent Velocity (BEV): The speed at which a vehicle impacting a fixed rigid barrier would absorb the same crush energy as in the actual collision.
+
+Crash Severity Index (CSI)
+
+\begin{equation}
+    CSI_1 = \frac{BEV}{v_{close}} = \frac{1}{\sqrt{(1+R_m)(1+R_k)}}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(R_m = m_1/m_2\) -- mass ratio of subject to other vehicle
+    \item \(R_k = k_1/k_2\)  --stiffness ratio
+\end{itemize}
+
+Crash Momentum Index: 
+
+\begin{equation}
+    \frac{\Delta v_1}{v_{close}} = \frac{1}{1+R_m}
+\end{equation}
+
+Special case for equal crash severity (\(BEV_1 = BEV_2\)):
+
+\begin{equation}
+    R_m R_k = 1
+\end{equation}
+
+When \(\text{mass ratio}\times \text{stiffness ratio}=1\), both vehicles experience the save BEV
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/CSI_mass_rmrk1.png}
+    \caption{Crash Severity Index as a Function of Mass
+Ratio with Condition \(R_mR_k=1\)}
+    \label{fig:CSI_mass_rmrk1}
+\end{figure}
+
+For identical vehicles (\(R_m=1\) and \(R_k=1\)), closing speed = \(2\times BEV\).  For example if \(BEV=30\text{ mph}\) (FMVSS 208) then \(V_{close}= 60 \text{ mph}\)
+
+\subsubsection{Crash Severity Assessment by a Power Curve Model}
+
+Non-linear force-deflection:
+
+\begin{equation}
+    F=k_i D^{n_i}
+\end{equation}
+
+\begin{table}[H]
+\centering
+
+\begin{tabularx}{\TableMediumWidth}{@{}lYZ{4cm}Y@{}}
+\toprule
+\textbf{Crash Test No} & \textbf{Test Weight, lb} & \textbf{Dynamic Crush, in @ ms} & \textbf{Static Crush, in} \\
+\midrule
+1 & 3426 & 27.0 @ 82 & 22.2 \\
+2 & 3443 & 27.0 @ 82 & 23.3 \\
+NCAP & 3452 & N/A & 23.9 \\
+\bottomrule
+\end{tabularx}
+
+\caption{Merkur Test Data at 35 mph Rigid Barrier Tests}
+\label{tab:merkur_test_data}
+\end{table}
+
+Power curve formulas (\(F\) in klbs, \(D\) in inches):
+
+\begin{equation}
+    F=29.86 D^{0.47} \text{ (NHTSA MDB)}
+\end{equation}
+\begin{equation}
+    F=21.50 D^{0.44} \text{ (Merkur)}
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/NHTSA_MDB.png}
+    \caption{NHTSA Moving Deformable Barrier (MDB) Force/Deflection Characteristics}
+    \label{fig:NHTSA_MDB}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/MerkurXR4.png}
+    \caption{Simulated '85 Merkur XR4 Frontal Structure Characteristics}
+    \label{fig:MerkurXR4}
+\end{figure}
+
+Crush Energy for vehicle \(i\)
+
+\begin{equation}
+    E_i = \int_0^{D_{i,max}} k_i x^{n_i}dx = \frac{k_i}{n_i+1}D^{n_1+1}_{i,max}
+\end{equation}
+
+BEV Calculation:
+
+\begin{equation}
+    BEV_i = \sqrt{\frac{2E_i}{m_i}}
+\end{equation}
+
+\begin{example}[Case study results (Merkur struck by MDB at 70 mph):]
+
+\begin{table}[H]
+\centering
+
+\begin{tabularx}{\TableMediumWidth}{@{}lYZ{3.5cm}Z{1.75cm}Z{1.5cm}@{}}
+\toprule
+\textbf{Vehicle} & \textbf{BEV, mph} & \textbf{Dynamic Crush, in} & \textbf{$\Delta V$, mph} & \textbf{$T_m$, ms} \\
+\midrule
+Merkur (struck) & 40.6 & 32.7 & 32.7 & 65.5 \\
+MDB (striking) & 27.1 & 13.0 & 37.3 & 65.5 \\
+\bottomrule
+\end{tabularx}
+\caption{Dynamic Responses of Merkur and MDB}
+\label{tab:merkur_mdb}
+
+\end{table}
+
+Merkur's BEV (40.6 mph) exceeds NCAP test speed (35 mph), indicating greater severity despite lower \(\Delta V\) (32.7 mph).
+\end{example}
+
+
+\subsection{Vehicle Acceleration and Crash Severity}
+
+The acceleration of a vehicle in a two-vehicle collision depends on relative approach velocity, mass ratio, natural frequency, and damping factor.
+
+\begin{equation}
+    \ddot x-1 = \left(\frac{v_0\omega_e}{1+r_m}\right)e^{-\zeta \tau}\left[-2\zeta\cos{\left(\sqrt{1-\zeta^2}\tau\right)}+\frac{2\zeta^2-1}{\sqrt{1-\zeta^2}}\sin{\left(\sqrt{1-\zeta^2}\tau\right)}\right]
+\end{equation}
+
+\subsubsection{Damage Boundary Curve (DBC)}
+
+Adopted from packaging industry, DBC defines the threshold between damage and safe zones based on peak acceleration (stiffness effect) and velocity change (mass effect). 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/Dam_bound.png}
+    \caption{A Damage Boundary Curve}
+    \label{fig:Dam_bound}
+\end{figure}
+
+Construction steps:
+
+\begin{enumerate}
+    \item determine critical velocity change \(\Delta v_c\) from drop tests.
+    \item Determine critical acceleration \(A_c\) using softer pad
+    \item Round off corner between (\(\Delta v_c\), \(2A_c\)) and (\((\pi/2)\Delta c_v\), \(A_c\)) with an ellipse
+\end{enumerate}
+
+Application to fuel shutoff switch:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/DBC_fuel_shutoff.png}
+    \caption{DBC Curves for a Fuel Shutoff Switch of a Full-Size Vehicle}
+    \label{fig:DBC_fuel_shutoff}
+\end{figure}
+
+\begin{itemize}
+    \item Must actuate region: Above/right of DBC (high severity)
+    \item Must not actuate region: Below/left of DBC (low severity)
+\end{itemize}
+
+Curve A: 35 mph rigid barrier test.
+
+Curve B: Rear impact at 50 mph or 50\% offset frontal impact.
+
+\subsubsection{Vehicle Crush Characteristics}
+
+Characteristic length 
+\(C/V\) (in/mph) vs. specific stiffness \(K/W\) (lb/in/lb):
+
+\begin{equation}
+    \frac{K}{W} = \frac{8}{(C/V)^2}
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/spec_stiff_cL.png}
+    \caption{Specific Stiffness vs. Characteristic Length}
+    \label{fig:spec_stiff_cL}
+\end{figure}
+
+For truck vs. car: Since \(K_t/W_t>K_c/W_c\) it follows that \(r_>r_m\) (stiffness ratio exceeds mass ratio).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/close_speed_comp.png}
+    \caption{Closing Speed Comparison Based on \(\Delta V\) and BEV}
+    \label{fig:close_speed_comp}
+\end{figure}
+
+\begin{table}[H]
+\centering
+
+\begin{tabularx}{\TableLargeWidth}{@{}clZ{1cm}Z{1cm}YY@{}}
+\toprule
+\textbf{Case} & \textbf{Vehicles} & \textbf{$r'_m$} & \textbf{$r'_k$} & \textbf{$V_{\text{close}}$ ($\Delta V$ based)} & \textbf{$V_{\text{close}}$ (BEV based)} \\
+\midrule
+1 & Truck $\rightarrow$ Full-size car & 1.23 & 3.56 & 64 mph & 54 mph \\
+2 & Full-size car $\rightarrow$ Mid-size car & 1.30 & 0.86 & 62 mph & 70 mph \\
+\bottomrule
+\end{tabularx}
+\caption{Closing Speeds Based on 35 mph Rigid Barrier Test}
+\label{tab:closing_speeds}
+\end{table}
+
+Key finding: Using \(\Delta V\) (momentum method) overestimates closing speed when \(r'_m < r_k'\) (Case 1) and underestimates when \(r'_m>r'_k\) (Case 2).
+
+\subsubsection{Peak Sinusoidal Deceleration in VTV vs. VTB}
+
+For the subject vehicle in a two-vehicle impact:
+
+\begin{equation}
+    A_{p1} = \left(V_{close}\sqrt{\frac{1}{(1+r_m)(1+r_k)}}\right)\sqrt{\frac{k_1}{m_1}} = BEV_1\omega_1
+\end{equation}
+
+As long as the crash severity index (\(BEV/V_{close}\)) is used, the peak sinusoidal acceleration of the subject vehicle is the same in both VTV and VTB tests.
+
+\subsection{Velocity and Energy Distributions in Two-Vehicle Impact}
+
+\begin{table}[H]
+\centering
+
+\begin{tabularx}{\TableLargeWidth}{@{}cYYY@{}}
+\toprule
+\textbf{Case} & \textbf{Car Initial Velocity, m/s} & \textbf{Truck Initial Velocity, m/s} & \textbf{Closing Speed, m/s} \\
+\midrule
+1 & 25 & 15 & 40 \\
+2 & 0 & 40 & 40 \\
+\bottomrule
+\end{tabularx}
+\caption{Initial Velocities of Car and Truck in Two Cases of Central Impact}
+\label{tab:initial_velocities}
+\end{table}
+
+\begin{table}[H]
+\centering
+
+\begin{tabularx}{\TableMediumWidth}{@{}Z{8cm} YY@{}}
+\toprule
+\textbf{Parameter} & \textbf{Case 1} & \textbf{Case 2} \\
+\midrule
+Common velocity $v_o = V_o$, m/s & 3.57 & 27.57 \\
+Final velocity of car $v_2$, m/s & -7.86 & -32.86 \\
+Final velocity of truck $V_2$, m/s & 1.86 & 26.86 \\
+$\Delta v$ (car at separation), m/s & 32.86 & 32.86 \\
+$\Delta V$ (truck at separation), m/s & 13.14 & 13.14 \\
+Crushing energy dissipated, kJ & 557.6 & 557.6 \\
+Energy absorbed by car, kJ & 427.6 & 427.6 \\
+Energy absorbed by truck, kJ & 142.9 & 142.9 \\
+BEV of car (based on dissipated), m/s & 27.95 & 27.95 \\
+BEV of truck (based on dissipated), m/s & 10.57 & 10.57 \\
+\bottomrule
+\end{tabularx}
+
+\caption{Velocity and Energy Components (Condensed)}
+\label{tab:velocity_energy}
+\end{table}
+
+Closing speed, not individual velocities, determines crash severity (energy absorption, dissipation, BEV).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/E_v_dist_map.png}
+    \caption{Energy and Velocity Distribution Map for Central Impact (\(v=25\), \(V=15\) m/s)}
+    \label{fig:E_v_dist_map}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/E_v_dist_map_0_40.png}
+    \caption{Energy and Velocity Distribution Map for Central Impact (\(v=0\), \(V=40\) m/s)}
+    \label{fig:E_v_dist_map_0_40}
+\end{figure}
+
+\subsection{Intermediate Mass Effect}
+
+The engine acts as an intermediate mass between the barrier and passenger compartment.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/ind_mass_veh.png}
+    \caption{Vehicle Model with Intermediate Mass, m}
+    \label{fig:ind_mass_veh}
+\end{figure}
+
+\begin{derivation}
+    
+
+Equations of motion:
+
+\begin{equation}
+    M\ddot X = -K_3 (X-x) - K_2 X
+\end{equation}
+\begin{equation}
+    m\ddot x = K_3 (X-x) - K_1 |x-\delta|
+\end{equation}
+
+Summing:
+
+\begin{equation}
+    m\ddot x = - M\ddot X-(K_2 X+K_1|x-\delta |)
+\end{equation}
+\end{derivation}
+
+
+\begin{example}[35 mph test data]
+
+When compartment loading \(>\) barrier loading \(\rightarrow\) engine is accelerating.
+
+When compartment loading \(<\) barrier loading \(\rightarrow\) engine is decelerating.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/kin_frame_veh.png}
+    \caption{Kinematics of Frame Vehicle, Engine and Loadings in a 35mph Test}
+    \label{fig:kin_frame_veh}
+\end{figure}
+    
+\end{example}
+
+
+\subsection{Modeling the Vehicle-to-Vehicle Compatibility Test}
+
+\begin{example}[Models with Same Effective Stiffness]
+    
+
+
+Two models with different individual stiffnesses but same effective stiffness produce identical decelerations.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/eff_k_same.png}
+    \caption{Models I (top) and II (bottom) with Same Effective Structure Stiffness}
+    \label{fig:eff_k_same}
+\end{figure}
+
+Model 1 -- \(s_3 = 8.4\) klb/in, \(s_4 = 2.4\) klb/in \(\rightarrow\) \(s_e = 1.86\) klb/in
+
+Model 2 -- \(s_2 = 4.8\) klb/in, \(s_1 = 3.0\) klb/in \(\rightarrow\) \(s_e = 1.86\) klb/in
+
+
+\textbf{Results:}
+
+Car deceleration: 48 g (both models)
+
+Truck deceleration: 24 g (both models)
+
+Energy redistribution occurs but peak accelerations remain constant.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/eff_k_res.png}
+    \caption{Responses of Models I and II with Same Effective Structure Stiffness}
+    \label{fig:eff_k_res}
+\end{figure}
+
+\end{example}
+
+\subsection{Accident Reconstruction Methodology (CRASH3)}
+
+\subsubsection{Background}
+
+CRASH3 (Calspan Reconstruction of Accident Speeds on Highways) estimates impact speeds and speed changes from physical evidence.
+
+
+\begin{derivation}
+    
+
+Campbell's linear relationship between impact speed and residual crush:
+
+\begin{equation}
+    v=b_0+b_1 x
+\end{equation}
+
+Where
+\begin{itemize}
+    \item \(v\) -- impact speed (mph)
+    \item \(x\) -- residual crush (in)
+    \item \(b_0\), \(b_1\) -- vehicle specific constants
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/bis_res_crush.png}
+    \caption{Barrier Impact Speed vs. Residual Crush}
+    \label{fig:bis_res_crush}
+\end{figure}
+
+The positive intercept \(b_0\) reflects compliance with 5 mph bumper standards (no permanent damage below this speed).
+
+Force per unit width vs. residual crush:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/unit_crush_force_res_crush.png}
+    \caption{Unit Crush Force versus Residual Crush}
+    \label{fig:unit_crush_force_res_crush}
+\end{figure}
+
+Assuming zero restitution (\(e = 0\)), crush energy = initial kinetic energy:
+
+\begin{equation}
+    W\left(G+AC+\frac{B}{2}C^2\right)=\frac{M}{2}v^2 = \frac{M}{2}\left(b_0+b_1C\right)^2
+\end{equation}
+
+Matching terms yields:
+
+\begin{equation}
+    A = \frac{Mb_0b_1}{W}
+\end{equation}
+\begin{equation}
+    B = \frac{Mb_1^2}{W}
+\end{equation}
+\begin{equation}
+    G = \frac{Mb_0^2}{W}
+\end{equation}
+
+In conventional units (mph, in, lb):
+
+\begin{equation}
+    A = 0.8\frac{wb_0b_1}{W}
+\end{equation}
+\begin{equation}
+    B = 0.8\frac{wb_1^2}{W}
+\end{equation}
+\begin{equation}
+    G = 0.4\frac{wb_0^2}{W}
+\end{equation}
+
+\end{derivation}
+
+\subsubsection{Vehicle Size and Stiffness Coefficient Categories}
+
+\begin{table}[H]
+\centering
+
+\begin{tabularx}{\TableLargeWidth}{@{}Z{1.6cm}YYZ{1.8cm}YYYZ{1.25cm}@{}}
+\toprule
+\multirow{2}{*}{\textbf{\makecell{Size\\Category}}}
+& \textbf{1}
+& \textbf{2}
+& \textbf{3}
+& \textbf{4}
+& \textbf{5}
+& \textbf{6}
+& \textbf{7} \\
+&
+\textbf{Mini-Car}
+& \textbf{Sub-compact}
+& \textbf{Compact}
+& \textbf{Inter-mediate}
+& \textbf{Full-Size}
+& \textbf{Luxury}
+& \textbf{Vans} \\
+\midrule
+$W_b$ (in)     & 80.9--94.8 & 94.8--101.6 & 101.6--110.4 & 110.4--117.5 & 117.5--123.2 & 123.2--150 & 109--130 \\
+$T$ (in)       & 51.1 & 54.6 & 58.9 & 61.8 & 63.7 & 63.7 & 67.6 \\
+$L$ (in)       & 159.8 & 174.9 & 196.2 & 212.8 & 223.7 & 229.4 & 183.6 \\
+$W$ (in)       & 60.8 & 67.2 & 72.6 & 77.0 & 79.8 & 79.8 & 79.0 \\
+$a$ (in)       & 45.1 & 46.3 & 51.3 & 54.7 & 58.1 & 60.1 & 48.5 \\
+$b$ (in)       & 48.1 & 50.1 & 55.5 & 59.2 & 63.0 & 65.1 & 68.5 \\
+$x_f$ (in)     & 76.0 & 83.3 & 89.8 & 98.8 & 101.8 & 104.2 & 75.6 \\
+$x_r$ (in)     & -83.8 & -91.6 & -106.4 & -114.0 & -121.9 & -125.2 & -107.0 \\
+$y_s$ (in)     & 30.4 & 33.6 & 36.3 & 38.5 & 39.9 & 39.9 & 39.5 \\
+\textbf{RSQ} (in)
+               & 2006 & 2951 & 3324 & 3741 & 4040 & 4229 & 3713 \\
+\bottomrule
+\end{tabularx}
+
+\caption{Vehicle Size Categories}
+\label{tab:vehicle_size_categories}
+
+\end{table}
+Definitions:
+\begin{itemize}
+    \item $W_b$ = wheel base, in,
+    \item $T$ = track, in,
+    \item $L$ = length, in,
+    \item $W$ = width, in,
+    \item $a$ = distance from c.g. to front axle,
+    \item $b$ = distance from c.g. to rear axle,
+    \item $x_f$ = distance from c.g. to front of vehicle,
+    \item $x_r$ = distance from c.g. to rear of vehicle,
+    \item $y_s$ = distance from c.g. to side of vehicle,
+    \item \textbf{RSQ} = radius of gyration in yaw squared.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+
+\begin{tabularx}{\TableLargeWidth}{@{}Z{1.5cm}ccYcccccZ{1cm}@{}}
+\toprule
+& 
+& \textbf{1}
+& \textbf{2}
+& \textbf{3}
+& \textbf{4}
+& \textbf{5}
+& \textbf{6}
+& \textbf{7}
+& \textbf{8} \\
+\multicolumn{2}{c}{\textbf{\makecell[t]{Stiffness\\Category}}}
+& \textbf{\makecell[t]{Mini-\\Car}}
+& \textbf{\makecell[t]{Sub-\\compact}}
+& \textbf{Compact}
+& \textbf{\makecell[t]{Inter-\\mediate}}
+& \textbf{Full-Size}
+& \textbf{Luxury}
+& \textbf{Vans}
+& \textbf{\makecell[t]{Pick\\-up}} \\
+\midrule
+\multirow{3}{*}{(F) Front}
+& A & 302 & 259 & 317 & 356 & 325 & 325 & 383 & 480 \\
+& B & 47 & 43 & 56 & 34 & 37 & 37 & 126 & 50 \\
+& G & 967 & 778 & 901 & 1874 & 1429 & 1429 & 580 & 2315 \\
+\midrule
+\multirow{3}{*}{(B) Rear}
+& A & 366 & 391 & 410 & 357 & 297 & 297 & 300 & 346 \\
+& B & 38 & 41 & 44 & 13 & 70 & 70 & 55 & 25 \\
+& G & 1755 & 1874 & 1931 & 4986 & 628 & 628 & 818 & 2373 \\
+\midrule
+\multirow{3}{*}{(R,L) Side}
+& A & 77 & 140 & 173 & 143 & 177 & 177 &
+\multirow{3}{*}{\makecell{See\\Note\\1}} &
+\multirow{3}{*}{\makecell{See\\Note\\1}} \\
+& B & 37 & 67 & 57 & 50 & 47 & 47 & & \\
+& G & 81 & 148 & 263 & 203 & 331 & 331 & & \\
+\bottomrule
+\end{tabularx}
+
+\textbf{Note 1}: For side damage, pick a size category (1 to 6) by wheelbase.
+
+\caption{Vehicle Stiffness Categories}
+\label{tab:vehicle_stiffness_categories}
+\end{table}
+
+\begin{example}[Case Study F150 Truck]
+
+Test data regression: \(V=5.07+1.0X\) (Ford)
+
+NHTSA database: \(V = 9.27+0.97X\)
+
+\begin{table}[H]
+\centering
+
+\begin{tabularx}{\TableMediumWidth}{@{}Z{2cm}lYY@{}}
+\toprule
+\multirow{2}{*}{\textbf{Vehicle}} & \multirow{2}{*}{\makecell{\textbf{Barrier Speed, mph as a }\\\textbf{Function of Residual Crush, in}}} & \multicolumn{2}{c}{\textbf{Front}} \\
+& & \textbf{A (lb/in)} & \textbf{B (lb/in$^2$)} \\
+\midrule
+\multirow{2}{*}{\makecell{Light Truck\\(F-150)}} & NHTSA $V = 9.27 + 0.97X$ & 480 & 50 \\
+ & FORD $V = 5.07 + X$ & 271 & 53 \\
+\midrule
+\multirow{2}{*}{Car (Taurus)} & NHTSA $V = 9.33 + 0.89X$ & 356 & 34 \\
+ & FORD $V = 3.53 + 1.27X$ & 193 & 70 \\
+\bottomrule
+\end{tabularx}
+
+\caption{Stiffness Coefficient Comparison Between Data Base and Test}
+\label{tab:stiffness_comparison}
+
+\end{table}
+
+NHTSA CRASH3 overestimates impact speed for low crush levels in both vehicles
+
+\end{example}
+
+
+\subsubsection{Non-Linear Crush Profile}
+
+For non-uniform damage profiles:
+
+\begin{equation}
+    E_c = \left[\alpha AC + \frac{\beta CB^2}{2}+\frac{A^2}{2B}\right]W
+\end{equation}
+
+Where \(
+\alpha
+\) and \(\beta\) depend on damage profile geometry:
+
+\begin{itemize}
+    \item Perpendicular barrier (\(k=0\)): \(\alpha=1\), \(\beta=1\)
+
+    \item Angular barrier (\(k=1\)): \(\alpha=1/2\), \(\beta=1/3\) 
+
+    \item Offset damage \(0<k<1\)): \(\alpha=1/(1+k)\), \(\beta=1/(1+k+k^2)\)
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/non_lin_damage_prof.png}
+    \caption{Non-Linear Damage Profiles}
+    \label{fig:non_lin_damage_prof}
+\end{figure}
+

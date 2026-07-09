@@ -1,0 +1,838 @@
+\section{Impulse Momentum and Energy}
+
+Momentum (\(P\)): Vector quantity; magnitude = \(\text{mass}\times\text{velocity}\). Units: \(kg\cdot m/s\)
+
+Impulse (\(I\)): Vector quantity; integral of force over time. Units: same as momentum
+
+For a single particle acted upon by several forces:
+
+\begin{equation}
+    m \vec v_1
+= \sum\int_{t_1}^{t_2}\vec F_i dt=m\vec v_2\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/res_force_accel.png}
+    \caption{Resultant Force and Acceleration}
+    \label{fig:res_force_accel}
+\end{figure}
+
+\begin{example}[Batting a Baseball]
+
+Given:
+
+\begin{itemize}
+    \item Weight of ball = \(4 \text{ oz}\)
+    \item Incoming speed = \(80 \text{ ft/s}\)
+    \item Weight of ball = \(120 \text{ ft/s at } 40^\circ \)
+    \item Contact duration = \(0.015 \text{ s}\)
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/baseball_batting.png}
+    \caption{Batting a Baseball}
+    \label{fig:baseball_bat}
+\end{figure}
+\begin{equation*}
+    \tan{(\alpha)} = \frac{v_2 \sin(40^\circ)}{v_1 +v_2\cos(40^\circ)} = 24.2^\circ
+\end{equation*}
+\begin{equation*}
+    a = \frac{v_2 \sin40^\circ}{\Delta t \sin \alpha}  = 12545 \text{ft/s\(^2\)}=390g
+\end{equation*}
+\begin{equation*}
+    F=ma = (0.5\text{ lb})\times 390 \text{ g}=97.4 \text{ lb}
+\end{equation*} 
+
+Decision time for batter is only \(\approx 0.13s\) (\(\frac{1}{3}\) of ball flight time).
+\end{example}
+
+\subsection{Center of Gravity (CG) Motion Theorem}
+
+In the absence of external forces, the center of mass of a system of particles moves in a straight line at constant speed, regardless of any collisions between particles.
+
+Proof: Internal forces cancel via Newton's Third Law (action-reaction pairs). With no net external force:
+
+\begin{equation}
+    M = \frac{d^2 \vec r_{Cm}}{dt^2}=0 \quad \rightarrow \quad \vec r_{CM} = \vec r_{CM}(0)+ \vec v_{CM}(0)t
+\end{equation}
+
+\begin{example}[Three-Car Collision Analysis]
+    Problem: Police car A (east, 60 mph, 3000 lb) hit by car B (south, speed unknown, 3600 lb) at intersection. Cars A and B slid together and collided with car C (north, 45 mph, 3000 lb). All three stuck together and skidded to point D (42 ft east, 46.5 ft south of intersection). Find speed of car B and time to stop.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/3_coll.png}
+        \caption{Three-Car Collision}
+        \label{fig:3_coll}
+    \end{figure}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/3_coll_traj.png}
+        \caption{Three-Car Collision Trajectory}
+        \label{fig:3_coll_traj}
+    \end{figure}
+    \begin{equation*}
+        \begin{array}{ccc}
+            m_a = 93.2 \text{ slugs} & m_b = 111.8 \text{ slugs} & m_c = 93.2 \text{ slugs}\\ 
+        \end{array}
+    \end{equation*}
+    \begin{equation*}
+        \begin{array}{ccc}
+            v_a = 88 \text{ ft/s (east)} &v_b = ? \text{ ft/s (south)} & v_c = 66 \text{ ft/s (north)}\\ 
+        \end{array}
+    \end{equation*}
+
+    \textbf{CG motion Theorem}
+
+    Position vectors:
+
+    \begin{equation*}
+        \begin{array}{ccc}
+            \vec r_A = 88\vec i & \vec r_B = -vbt \vec j & \vec r_c = (20\vec i-62 \vec j)+(66t) \vec j\\
+             & 
+        \end{array}
+    \end{equation*}
+    CG position formula: \begin{equation*}
+        M\vec r_G = m_a \vec r_A = m_B \vec r_B + m_C\vec r_C
+    \end{equation*}
+
+    Solve:
+\begin{equation*}
+        T = 1.3 \text{ sec}
+    \end{equation*}
+    \begin{equation*}
+        v_v = 110 \text{ ft/s} = 75mph 
+    \end{equation*}
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/3_car_traj_CG_loc.png}
+        \caption{Three-Car Collision Trajectory and CG Locations \cite{huang2002vehicle}}
+        \label{fig:3_car_traj_CG_loc}
+    \end{figure}
+
+    \begin{center}
+        \begin{tabularx}{\TableMediumWidth}{@{}cccYYY@{}}
+\toprule
+\textbf{Event} &
+\textbf{$v'$, ft/s (O--E)} &
+\textbf{$v''$, ft/s (E--D)} &
+\textbf{$\Delta x$ (ft)} &
+\textbf{$\Delta y$ (ft)} &
+\textbf{$\Delta t$ (s)} \\
+\midrule
+O--E & 40 & --- & 20.0 & $0.273\,v_B$ & 0.5 \\
+
+E--D & --- & 27.5 & 22.0 & 16.5 & 0.8 \\
+\bottomrule
+\end{tabularx}
+    \end{center}
+
+The CG of all three cars moves along straight line F–E–D at constant speed = \(34.4 \text{ ft/s}\).
+\end{example}
+
+\subsection{Circle of Constant Acceleration (COCA)}
+
+For a rigid body subjected to an impulse not passing through the CG:
+
+\begin{itemize}
+    \item Body undergoes both linear and angular acceleration
+
+    \item Sets of points with same acceleration magnitude lie on circles
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/imp_rig_bdy.png}
+    \caption{An Impulse Acting on a Rigid Body}
+    \label{fig:imp_rig_bdy}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/ptQ_COCA.png}
+    \caption{A Point Q on a COCA}
+    \label{fig:ptQ_COCA}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/accel_ptQ.png}
+    \caption{Acceleration Components at Point Q}
+    \label{fig:accel_ptQ}
+\end{figure}
+
+Key parameters:
+
+\begin{itemize}
+    \item \(m\) -- mass of body
+    \item \(G\) -- CG at origin
+    \item \(p\) -- moment arm (perpendicular distance from G to line of force)
+    item \(k\) -- radius of gyration (\(I_G==mk^2\))
+    \item \(\alpha\) -- angular acceleration
+\end{itemize}
+
+\begin{equation}
+    a_x =\alpha r \sin\theta = \frac{pa_G}{k^2} r \sin\theta 
+\end{equation}
+\begin{equation}
+    a_y = a_G - \alpha r \cos\theta = a_G \left[1-\frac{p}{k^2}r\cos\theta \right]
+\end{equation}
+
+COCA equation: 
+
+\begin{equation}
+    \left(x-\frac{k^2}{p}\right)^2+y^2 = \left(c \frac{k^2}{p}\right)^2
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item  \(c = a_Q / a _G\)
+\end{itemize}
+
+Properties 
+
+\begin{itemize}
+    \item Center of COCA: \(GC = k^2/p\)
+    \item Radius: \(\rho = c\cdot GC\)
+    \item Acceleration at center \(=0\)
+    \item Acceleration direction is tangent to COCA
+\end{itemize}
+
+\begin{example}[40\% Offset Barrier Test (Light Truck)]
+
+\begin{equation*}
+    k = 66 \text{ in}
+\end{equation*}
+\begin{equation*}
+    p = 20\text{ in}
+\end{equation*}  
+\begin{equation*}
+    \gamma = 0.92 \rightarrow 1/\gamma = 1.09
+\end{equation*}
+
+Acceleration at impacted side is 9\% higher than at CG
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/IP_COCA.png}
+    \caption{Relationship between Impact Point and Location of COCA 
+}
+    \label{fig:IP_COCA}
+\end{figure}
+\end{example}
+
+\begin{example}[Right Front Impact and COCA]
+
+
+\begin{equation*}
+    c = 0.7, 1.0, \text{ and } 1.3 \text{ } (k^2 = 3, p = 1)
+\end{equation*}
+
+\begin{figure}[H]
+    \centering
+\includegraphics[width=\FigureSmallWidth]{crash_mech/figures/frb_impact.png}
+    \caption{Right Front Impact and COCA
+with c=0.7, 1, and 1.3 (\(k^2\)
+=3, p=1)}
+    \label{fig:frb_impact}
+\end{figure}
+
+Outer circle (c = 1.3) passes through point N on right side
+
+Acceleration at N is 30\% higher than at CG, 2× higher than opposite side
+
+Explains why crash sensor on impacted side activates even at low impact velocity
+\end{example}
+
+
+Distributed loading by superposition:
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/rhi_COCA.png}
+    \caption{Right Front Impact and COCA
+with \(Q_1(1, -1)\) and \(Q_2(-1, -1)\)}
+    \label{fig:rfi_COCA}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/lci_COCA.png}
+    \caption{Left Near-Center Impact and
+COCA with \(Q_1(1, -1)\) and \(Q_2 (-1, -1)\)}
+    \label{fig:lci_COCA}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/rfi_res_force.png}
+    \caption{Right Front Impact with Resultant
+Force of Right Front and Front Center}
+    \label{fig:rfi_res_force}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/fr_dist_imp.png}
+    \caption{Right Front Distributed Impact
+(\(p=p_1+p_2\)) and COCA}
+    \label{fig:fr_dist_imp}
+\end{figure}
+
+\subsection{Principle of Work and Energy}
+
+Newton's Second Law:
+
+\begin{equation}
+    T_1 \sum U_{1-2}=T_2
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item \(U_{1-2} = W_f + \Delta E_g +\Delta E_e+E_f\)
+\end{itemize}
+
+Conservation of energy (no friction or external work):
+
+\begin{equation}
+    T_1 + U_1 =T_2 +U_2 
+\end{equation}
+
+\begin{derivation}[Vehicle Skidding to Stop]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/veh_skid_stop.png}
+    \caption{Vehicle Skidding to Stop}
+    \label{fig:veh_skid_stop}
+\end{figure}
+\begin{equation*}
+    \frac{1}{2}mv^2 -\mu mgx_s =0 \rightarrow x = \frac{v^2}{2\mu g}
+\end{equation*}
+Conventional units: \(x_s(ft) = \frac{1}{\mu} \left(\frac{v(mph)}{5.5}\right)^2\) or \(v = 5.5 \sqrt{\mu x_s}\)
+\end{derivation}
+
+\begin{example}[Intersection Collision with Skid Marks]
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/coll_inter.png}
+        \caption{Collision at an Intersection}
+        \label{fig:coll_inter}
+    \end{figure}
+
+Given: Two \(4000\) lb cars on ice (\(\mu = 0.15\)). Car A skidded 10 ft before collision, claimed speed = 30 mph.
+
+Car A ceperation velocity: \(V_{A1}=9.84 \text{ ft/s}=6.71\text{ mph}\)
+
+from momenum equation: \begin{equation*}
+    v_{B0}=29.3 \text{ ft/s}=20 \text{ mph}
+\end{equation*}
+\end{example}
+
+
+Dynamic Amplification Factor (DAF):
+
+\begin{equation}
+    DAF = 1 +\  \sqrt{1 + \frac{2h}{\delta_{ss}}}
+\end{equation}
+\begin{equation}
+    a = DAF \cdot g
+\end{equation}
+
+Coefficient of Restitution (COR) in Two-Car Crashes:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/vel_def_rebound.png}
+    \caption{Velocity Changes in the
+Deformation and Rebound Phases}
+    \label{fig:vel_def_rebound}
+\end{figure}
+
+\begin{itemize}
+    \item Combined COR from individual barrier tests:
+\end{itemize}
+
+\begin{equation}
+    e = \sqrt{\frac{e_1^2 k_2 + e_2^2 k_1}{k_1 +k_2}}
+\end{equation}
+\begin{equation}
+    \frac{e}{e_2} = \sqrt\frac{(e_1/e_2)^2+(k_1/k_2)}{1+(k_1/k_2)}
+\end{equation}
+
+For a fleet of 4 vehicles, only 4 car-barrier tests needed instead of 6 car-car tests.
+
+\subsection{Vehicle Inertia Properties and Critical Sliding Velocity}
+
+\subsubsection{CG Height Determination (Three Methods)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/veh_CG.png}
+    \caption{Vehicle CG Location}
+    \label{fig:veh_CG}
+\end{figure}
+
+The methods, based on rigid body static
+equilibrium, generally yield an accurate CG height estimate, if the rotation angle is small. 
+
+\begin{derivation}[Method 1]
+
+the vehicle is
+positioned horizontally on a platform which is supported by a knife edge at the previously obtained
+horizontal CG location of the vehicle. 
+
+The vehicles is titled at a small angle \(\theta\); a force \(F\) is applied at the rear bumper area such that the vehicle is in equilibrium at the titled position
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/veh_horz_eq.png}
+    \caption{Vehicle in Horizontal Equilibrium}
+    \label{fig:veh_horz_eq}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/veh_inc_eq.png}
+    \caption{Vehicle in Inclined Equilibrium}
+    \label{fig:veh_inc_eq}
+\end{figure}
+
+\begin{equation}
+    \sum M_{\text{knife edge}} =0 \rightarrow WH \sin\theta   = FL \cos \theta  
+\end{equation}
+\begin{equation}
+    \frac{H}{L} = \frac{F}{W}\frac{1}{\tan\theta}
+\end{equation}
+
+\end{derivation}
+
+\begin{derivation}[Method 2]
+
+
+The rear axle of a vehicle on a horizontal surface is lifted up to a height of \(h1\) from the ground.
+
+The load transfer to the front axle \(W3-W1\) is measured. The CG height H can then be obtained
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/CG_height_mea.png}
+    \caption{CG Height Measurement}
+    \label{fig:CG_height_mea}
+\end{figure}
+
+\begin{equation}
+    \sum M_F = 0 \rightarrow \overline{FB} = \frac{W2}{W}L
+\end{equation}
+\begin{equation}
+    \sum M_A = 0 \rightarrow \overline{FA} = \frac{W4}{W3+W4}L = \frac{W4}{W}L
+\end{equation}
+\begin{equation}
+    \overline{FB}-\overline{FA} = (W2-W4)\frac{L}{W} =(W2-W1)\frac{L}{W} 
+\end{equation}
+\begin{equation}
+    \tan\theta = \frac{\overline{FB}-\overline{FA}}{H-T_r}
+\end{equation}
+\begin{equation}
+    H = T_r + \frac{\overline{FB}-\overline{FA}}{\tan\theta}
+\end{equation}
+\begin{equation}
+    H = T_r + \frac{(W3-W1)L\sqrt{L^2 -(h1-T_r)^2}}{W(h1-T_r)}
+\end{equation}
+
+\end{derivation}
+\begin{derivation}[Method 3]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/CG_height_meas_3.png}
+    \caption{Method 3: CG Height Measurement}
+    \label{fig:CG_height_meas_3}
+\end{figure}
+
+\begin{equation}
+    L_r' = L_r -R\theta 
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item \(R\) -- tire radius
+\end{itemize}
+
+\begin{equation}
+    \sum M=0 \rightarrow WH\sin\theta +W_4 l_r;\cos\theta -W_3 (L-L_r') \cos\theta =0
+\end{equation}
+\begin{equation}
+    W_4 = W-W-3
+\end{equation}
+\begin{equation}
+    H = \frac{W_3L - W L_r'}{W\tan\theta}
+\end{equation}
+
+    \centering 
+    for small \(\theta \): \(L_r'\approx L_r\)
+\end{derivation}
+
+
+\subsubsection{Moment of Inertia Using Trifilar Pendulum Method}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/trifilar_pendulum_method.png}
+    \caption{A Trifilar Pendulum
+Method}
+    \label{fig:trifilar_pendulum_method}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/rot_trifilar_platform.png}
+    \caption{Rotation of
+Trifilar Platform}
+    \label{fig:rot_trifilar_platform}
+\end{figure}
+
+\begin{derivation}[Moment of Inertia Using Trifilar Pendulum Method]
+    
+
+
+\begin{equation}
+    h = \text{height rasied} = \frac{R^2 \theta ^2}{2L}
+\end{equation}
+\begin{equation}
+    V = \text{potential energy} = Wh = W\frac{R^2 \theta^2}{2L}
+\end{equation}
+\begin{equation}
+    T = \text{Kinetic Energy} = (I_p+I_0)\frac{\dot \theta^2}{2}
+\end{equation}
+
+Equation of Motion:
+
+\begin{equation}
+    (I_p +c)\ddot \theta + \frac{WR^2}{L}\theta =0
+\end{equation}
+\begin{equation}
+    I_o = \left(\frac{\Gamma R}{2\pi }\right)^2 \frac{W}{L}-I_p
+\end{equation}
+
+Where
+
+\begin{itemize}
+    \item \(\Gamma \) --  period of oscillation
+\end{itemize}
+
+\end{derivation}
+
+\subsubsection{Critical Sliding Velocity (CSV)}
+
+Minimum lateral velocity to initiate a quarter-turn rollover when tripped.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/swing_plt_car.png}
+    \caption{A Swinging Platform and a Car}
+    \label{fig:swing_plt_car}
+\end{figure}
+
+\begin{derivation}[Critical Sliding Velocity]
+
+\begin{equation}
+    \text{Angular momentum before impact: } L = mvh
+\end{equation}
+\begin{equation}
+\text{Angular momentum after impact} = L = I_B\omega    
+\end{equation}
+\begin{equation}
+    v_{cr} = \frac{I_B\omega}{mh} = \frac{k^2 d^2}{h}\omega
+\end{equation}
+\begin{equation}
+    \omega = \sqrt{\frac{2gd\left[1-\sin(\theta+\alpha)\right]}{k^2+d^2}}
+\end{equation}
+\begin{equation}
+    CSV = \frac{1}{h}\sqrt{2gd(k^2+d^2)}\left[1-\sin(\theta+\alpha)\right]
+\end{equation}
+Where
+\begin{itemize}
+    \item \(d = \sqrt{h^2 +(t/2)^2}\)
+    \item \(\alpha= \tan^{-1}(2h/t)\)
+\end{itemize}
+
+Normalized form:
+
+\begin{equation}
+    \frac{CSV}{\sqrt{2gh}} = \sigma \sqrt{1+\sigma^2}\left(\frac{1+\sigma^2}{\sigma^2}+\beta^2\right)\left[1-\sin{\left(\tan^{-1}\frac{1}{\sigma}+\theta\right)}\right]
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item stability index -- \(\sigma = t/(2h)\)
+    \item radius of gyration index -- \(\beta = 2k/t\)
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\TableMediumWidth}{@{}lYY@{}}
+\toprule
+\textbf{Parameter} & \textbf{SUV B (Bronco II)} & \textbf{Truck F (F-150)} \\
+\midrule
+$k$ (radius of gyration, in) & 25.0 & 25.0 \\
+
+$\sigma = \dfrac{t}{2h}$ & 1.03 & 1.17 \\
+
+$h$ (CG height, in) & 27.5 & 27.5 \\
+
+$\beta = \dfrac{2k}{t}$ & 0.97 & 0.85 \\
+
+$\mathrm{CSV}/\sqrt{2gh}$ (normalized) & $\sim 1.0$ & $\sim 1.2$ \\
+
+$V_{\mathrm{cr}}$ (mph) & $\sim 10$ & $\sim 12$ \\
+\bottomrule
+\end{tabularx}
+
+\caption{Rollover Stability Parameters for SUV B (Bronco II) and Truck F (F-150)}
+\label{tab:rollover_stability}
+\end{table}
+
+\end{derivation}
+
+\subsection{Rollover Crashes}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/dyn_eq_veh.png}
+    \caption{Dynamic Equilibrium of a Vehicle in a Steady Left Turn}
+    \label{fig:dyn_eq_veh}
+\end{figure}
+
+For small roll angles:
+
+\begin{equation}
+    \frac{a}{g} = \frac{t/2}{h} \text{ (rollover threshold)}
+\end{equation}
+
+General case (with roll angle \(\theta\))
+
+\begin{equation}
+    \frac{a}{g} = \frac{(t/2)\cos\theta+h\sin\theta}{h\cos\theta -(t/2)\sin\theta}
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/veh_roll_angle.png}
+    \caption{Vehicle Rollover Attitude at a Roll Angle \(\theta\)}
+    \label{fig:veh_roll_angle}
+\end{figure}s
+
+From tilt table impact:
+
+\begin{equation}
+    \omega = \sqrt\frac{2gd\left[1-\sin(\theta+\alpha)\right]}{k^2+d^2}
+\end{equation}
+
+If actual roll rate exceeds this threshold deploy side curtain airbag.
+
+Equation of motion:
+
+\begin{equation}
+    \ddot \theta = \frac{a \cdot y - g \cdot x}{k^2}
+\end{equation}
+
+Where
+\begin{itemize}
+    \item a -- lateral acceleration
+    \item \(x,y\) -- distances fro mCG to trip point
+\end{itemize}
+
+
+\subsection{Eccentric Loading and Rollover Kinematics (Vector Method)}
+
+Vector relationships:
+
+\begin{equation}
+    \vec M = \vec p \times \vec F
+\end{equation}
+\begin{equation}
+    \vec \alpha = \frac{\vec M}{I_G}
+\end{equation}
+
+\begin{equation}
+    \vec a_Q = \vec a_G + \vec r_{GQ} \times \vec \alpha
+\end{equation}
+
+\begin{example}[FMVSS 208 Tilt Table Test]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/FMVSS208Tilt.png}
+    \caption{FMVSS 208 Tilt Table Rollover Test}
+    \label{fig:FMVSS}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \begin{tabularx}{\TableLargeWidth}{@{}YY@{}}
+        \includegraphics[width = 0.4\linewidth]{crash_mech/figures/right_roof_rail.png} & \includegraphics[width = 0.4\linewidth]{crash_mech/figures/left_roof_rail.png} \\
+        Right Roof Rail & Left Roof Rail
+    \end{tabularx}
+    \caption{Acceleration in a \(23^\circ\) Tilt Table Test}
+    \label{tab:RR_tilt}
+\end{figure}
+
+Table Angle - \(23^\circ\)
+
+Cart Impact Speed - \(30 \text{ mph}\)
+
+Left Roof Rail Acceleration - \(\approx 2.1\times CG\) acceleration
+
+Right Roof Rail Acceleration - \(\approx 1.6\times CG\) acceleration
+
+Ideal sensor location = roof rail (but practical location 
+= center tunnel)
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/RR_Lvl_imp.png}
+    \caption{Accelerations at L. and R. Roof Rail in a Level Impact}
+    \label{fig:RR_lvl}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/RR_quarter_turn_imp.png}
+    \caption{Accelerations at L. and R. Roof Rail in a Quarter Turn Impact}
+    \label{fig:RR_qt_turn}
+\end{figure}
+\end{example}
+
+\begin{derivation}[Conditions to Stop Rolling After Ground Impact]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/veh_rollover.png}
+    \caption{Vehicle Rollover Before Hitting the Ground}
+    \label{fig:veh_roll}
+\end{figure}
+
+Energy conservation from state 1 (before impact) to state 2 (after impact):
+\begin{equation}
+T_1 + U_{12} = T_2,
+\end{equation}
+with \(I_G = mK^2\) (\(K\) = radius of gyration).  
+\begin{equation}
+T_1 = \tfrac{1}{2}m(K^2+d^2)\omega_1^2,\qquad 
+U_{12} = mg\left[\tfrac{t}{2}\sin\theta + h(\cos\theta-1)\right],\qquad 
+T_2 = \tfrac{1}{2}m(K^2+d^2)\omega_2^2.
+\end{equation}
+Thus:
+\begin{equation}
+\omega_2^2 = \omega_1^2 + \frac{2g}{K^2+d^2}\left[\tfrac{t}{2}\sin\theta + h(\cos\theta-1)\right].
+\end{equation}
+
+\noindent\textbf{Special cases:}
+\begin{equation}
+\theta = 0^\circ \;\Rightarrow\; \omega_2 = \omega_1,\qquad 
+\theta = 90^\circ \;\Rightarrow\; \omega_2^2 = \omega_1^2 + \frac{2g}{K^2+d^2}\left(\tfrac{t}{2}-h\right).
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/stop_roll_assum.png}
+    \caption{Assuming Vehicle Stops Rolling after Impacting the Ground}
+    \label{fig:stop_roll_assum}
+\end{figure}
+
+After ground contact, let \(A_y, B_y\) be vertical impact forces at points \(A\) and \(B\), duration \(\Delta t\).  
+Velocity components at state 2:
+\begin{equation}
+v_2 = d\omega_2,\qquad v_{2x} = \omega_2 h,\qquad v_{2y} = \omega_2 \tfrac{t}{2}.
+\end{equation}
+
+Moment about \(B\) (CW+):
+\begin{equation}
+mv_{2x}h - mv_{2y}\tfrac{t}{2} + I\omega_2 + (A_y\Delta t)t = 0,
+\end{equation}
+\begin{equation}
+\Rightarrow A_y\Delta t = \frac{m\omega_2}{t}\left[\left(\tfrac{t}{2}\right)^2 - (h^2+K^2)\right].
+\end{equation}
+
+Vertical momentum (\( \uparrow+ \)):
+\begin{equation}
+A_y\Delta t + B_y\Delta t - mv_{2y} = 0,
+\end{equation}
+\begin{equation}
+\Rightarrow B_y\Delta t = \frac{m\omega_2}{t}\left[\left(\tfrac{t}{2}\right)^2 + (h^2+K^2)\right].
+\end{equation}
+
+\noindent\textbf{Condition for vehicle to stop after impact} (requires \(A_y\Delta t > 0\)):
+\begin{equation}
+\left(\tfrac{t}{2}\right)^2 > h^2 + K^2
+\quad\Longrightarrow\quad
+\boxed{\tfrac{t}{2} > \sqrt{h^2+K^2}}.
+\end{equation}
+\end{derivation}
+
+
+\begin{example}[Rectangular Block]
+
+Given:
+
+\begin{itemize}
+    \item \(t=0.6m\)
+    \item \(h = 0.2m\)
+    \item \(M = 50kg\)
+    \item \(K^2 = 0.043 m^2\)
+\end{itemize}
+
+\begin{equation*}
+    t/2 = 0.3
+\end{equation*}
+\begin{equation*}
+    \sqrt{h^2+K^2} = \sqrt{0.04+0.043}=0.29m
+\end{equation*}
+
+Since \(t/2>0.29\), block stops after impact
+
+Angular velocity at impact (\(\theta=40^\circ\), \(\omega_1=0\)):
+
+\begin{equation*}
+    \omega_2=4.07 \text{ rad/s}
+\end{equation*}
+
+Vertical Impulses
+
+\begin{equation*}
+    A_y\Delta t = 2.37 \text{ N\(\cdot\)s}
+\end{equation*}
+\begin{equation*}
+    B_y\Delta t = 58.6 \text{ N\(\cdot\)s}
+\end{equation*}
+
+Both positive \(\rightarrow\) solution physically valid; point A is on verge of lifting.
+\end{example}
+
+\begin{table}[H]
+\centering
+\caption{Rollover and Stop-Rolling Parameters}
+\label{tab:rollover_params}
+\begin{tabularx}{\TableLargeWidth}{@{}lYYl@{}}
+\toprule
+\textbf{Parameter} & \textbf{Symbol} & \textbf{Formula} & \textbf{Meaning} \\
+\midrule
+Stability index & $\sigma$ & $t/(2h)$ & Track width / (2 × CG height) \\
+
+Radius of gyration index & $\beta$ & $2k/t$ & 2 × roll gyradius / track width \\
+
+Critical sliding velocity & CSV & Eq. (6.112) & Minimum lateral speed for rollover \\
+
+Rollover threshold (steady) & $a/g$ & $(t/2)/h$ (approx) & Lateral accel. for incipient rollover \\
+
+Stop-rolling condition & — & $t/2 > \sqrt{h^2 + K^2}$ & Vehicle stops after ground impact \\
+\bottomrule
+\end{tabularx}
+\end{table}

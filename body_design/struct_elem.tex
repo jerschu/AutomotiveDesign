@@ -1,0 +1,272 @@
+\section{Automotive Body Structural Elements}
+
+A defining characteristic of automotive body structures is the extensive use of thin-walled beam sections. These differ significantly from civil engineering beams (e.g., I-beams) in their proportions, asymmetry, and fabrication (typically multiple stamped pieces spot-welded together), leading to unique structural behaviors.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{body_design/Figures_body/beam_sec.png}
+    \caption{Comparison of typical beam sections: (Left) Automotive rocker section, (Right) Civil engineering I-beam. Note the large width-to-thickness ratio and non-symmetrical nature of the automotive section \cite{malen_fundamentals_2011}}
+    \label{fig:beam_sections}
+\end{figure}
+
+\subsection{Classical Beam Theory Overview}
+
+As a foundation, classical beam theory assumes a symmetric (e.g., I-beam) section, loads applied along the axis of symmetry, and that plane sections remain plane. 
+
+\begin{derivation}[Bending Stress]
+The fundamental relationship between bending moment and shear force at a section is given by integration:
+\begin{equation}
+    M(x) = \int_{0}^{x} V \, dx
+\end{equation}
+The bending stress is calculated using the flexure formula:
+\begin{equation}
+    \sigma = \frac{Mz}{I}
+\end{equation}
+where:
+
+\begin{itemize}
+    \item z -- the distance from the neutral axis
+    \item I -- the area moment of inertia.
+\end{itemize}
+\end{derivation}
+
+
+
+\subsection{Bending of Non-Symmetric Beams}
+
+Automotive beams are typically non-symmetrical, meaning a symmetrically applied load will not produce a colinear deflection. The analysis requires the use of Principal Axes (u, v), which are orthogonal axes through the centroid for which a load applied along one axis produces deflection only along that same axis.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureLargeWidth]{body_design/Figures_body/nonsym_beam.png}
+    \caption{Principal axes (u, v) for a non-symmetrical beam section. A load applied along a principal axis results in a colinear deflection \cite{malen_fundamentals_2011}}
+    \label{fig:principal_axes}
+\end{figure}
+
+\begin{derivation}[Deflection Calculation Method]
+\begin{enumerate}
+    \item Resolve the applied load F into components along the principal axes u and v:
+    \begin{equation}
+    F_U = F \sin\theta, \quad F_V = F \cos\theta
+    \end{equation}
+    \item Compute deflections along each principal axis using standard beam formulas (e.g., for a cantilever):
+    \begin{equation}
+    \delta_U = \frac{F_U L^3}{3EI_U}, \quad \delta_V = \frac{F_V L^3}{3EI_V}
+    \end{equation}
+    \item The total deflection is the vector sum:
+    \begin{equation}
+    \delta_{\text{total}} = \sqrt{\delta_U^2 + \delta_V^2}
+    \end{equation}
+\end{enumerate}
+\end{derivation}
+
+
+
+\begin{derivation}[Stress Calculation Method:]
+\begin{enumerate}
+    \item Resolve the bending moment vector into components \(M_U\) and \(M_V\) about the principal axes.
+    \item Calculate the stress contribution from each moment component. Note that the distance is measured perpendicular to the respective neutral axis.
+    \begin{equation}
+    \sigma_U = \frac{M_U v}{I_U}, \quad \sigma_V = -\frac{M_V u}{I_V}
+    \end{equation}
+    \item The total normal stress at any point is the algebraic sum:
+    \begin{equation}
+    \sigma_{\text{total}} = \sigma_U + \sigma_V
+    \end{equation}
+\end{enumerate}
+\end{derivation}
+
+\subsection{Point Loading of Thin-Walled Sections}
+
+Classical beam theory assumes point loads only influence global bending. In thin-walled sections, a point load also causes significant local distortion of the cross-section, reducing overall stiffness.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{body_design/Figures_body/van_latch.png}
+    \caption{Deflection of a thin-walled beam under a point load, showing both idealized beam deflection and local distortion. The system can be modeled as two springs in series\cite{malen_fundamentals_2011}}
+    \label{fig:local_distortion}
+\end{figure}
+
+The local stiffness for a rectangular section under a central point load is given by:
+\begin{equation}
+    K_{\text{local}} = \frac{8E t^3 (h + b)}{b^2 (4h + b)}
+\end{equation}
+The total system stiffness, considering the idealized beam stiffness and the local distortion stiffness as springs in series, is:
+\begin{equation}
+    K_{\text{system}} = \frac{K_{\text{ideal}} \cdot K_{\text{local}}}{K_{\text{ideal}} + K_{\text{local}}}
+\end{equation}
+This often results in a system stiffness much lower than the idealized beam stiffness. To mitigate this, the load must be directly transferred to the shear webs of the section using strategies like moving the load point, adding local reinforcement, or using through-section attachments with bulkheads.
+
+\subsection{Torsion of Thin-Wall Members}
+
+\begin{derivation}[Closed Sections]
+
+Thin-walled closed sections (e.g., hollow tubes) are very efficient in torsion. The angle of twist and shear stress are given by:
+\begin{align}
+\theta &= \frac{TL}{G J_{\text{eff}}} \label{eq:closed_theta} \\
+\tau &= \frac{T}{2A t} \label{eq:closed_tau}
+\end{align}
+For a section with constant thickness t, the effective torsion constant is:
+\begin{equation}
+J_{\text{eff}} = \frac{4A^2 t}{S}
+\end{equation}
+where:
+\begin{itemize}
+    \item A: Area enclosed by the section's mid-line
+    \item S: Perimeter of the section's mid-line
+    \item T: Applied torque
+    \item G: Shear modulus
+\end{itemize}
+
+\end{derivation}
+
+\begin{derivation}[Open Sections]
+Open sections (e.g., C-channels, slotted tubes) are much weaker and more flexible in torsion.
+\begin{align}
+J_{\text{eff}} &= \frac{1}{3} t^3 S \label{eq:open_jeff} \\
+\tau &= \frac{T t}{J_{\text{eff}}} \label{eq:open_tau}
+\end{align}
+where 
+:
+\begin{itemize}
+    \item S is the total developed length of the section
+\end{itemize}
+
+Warping and Its Constraint
+
+Open sections under torsion exhibit warping (longitudinal out-of-plane displacement). If this warping is restrained at the ends (e.g., by a stiff bracket), the torsional stiffness can be significantly increased. The angle of twist for a beam with warping constrained at both ends is:
+\begin{equation}
+    \theta = \frac{TL}{GJ} \left[ 1 - \frac{\tanh(kL/2)}{kL/2} \right], \quad \text{where} \quad k = \sqrt{\frac{GJ}{C_w E}}
+\end{equation}
+where:
+
+\begin{itemize}
+    \item \(C_w\) is the warping constant.
+\end{itemize} 
+
+The effectiveness of warping restraint diminishes as the beam length increases.
+
+\end{derivation}
+
+\subsection{Effect of Spot Welds on Structural Performance}
+
+Automotive sections are fabrications joined by spot welds, which introduce local flexibility.
+
+Loading Conditions
+\begin{itemize}
+    \item Shear Loading: Preferred. Loads act in-plane, minimizing moment at the weld.
+    \item Peel Loading: Undesirable. Creates a large moment, significantly reducing fatigue strength and ultimate load capacity. Design should aim to place welds in shear.
+\end{itemize}
+
+\begin{derivation}[Longitudinal Stiffness of a Welded Flange]
+The deflection along the length of a spot-welded flange due to shear flow is:
+\begin{equation}
+    \displaystyle \delta = \frac{3p^2}{2E \pi^2 w t} q
+\end{equation}
+where:
+\begin{itemize}
+    \item p: Weld pitch (distance between welds)
+    \item w: Flange width
+    \item t: Flange thickness
+\end{itemize}
+This deflection, proportional to the square of the weld pitch, reduces the overall torsional stiffness of a section. For a closed tube with one spot-welded flange, the torsional stiffness is reduced by a factor:
+\begin{equation}
+    \displaystyle \psi = \frac{1}{1 + \displaystyle \frac{3}{4\pi^2(1+\mu)} \frac{p^2}{w S}}
+\end{equation}
+where:
+\begin{itemize}
+    \item S is the perimeter of the section.
+\end{itemize}
+\end{derivation}
+
+
+
+\subsection{Thin-Wall Beam Section Design and Plate Buckling}
+
+For a given cross-sectional area (constant mass), moving material away from the neutral axis increases stiffness (I) and strength. However, very thin-walled sections are susceptible to plate buckling of their compressive elements.
+
+Plate Buckling Stress
+
+The critical buckling stress for a simply supported plate under uniform compression is:
+\begin{equation}
+    \sigma_{CR} = \frac{k E \pi^2}{12(1-\mu^2)(b/t)^2}
+\end{equation}
+where k is the buckling coefficient. For a simply supported plate, k = 4.
+
+\begin{table}[H]
+\centering
+\caption{Buckling Coefficient k for Various Plate Boundary Conditions and Loading \cite{malen_fundamentals_2011}}
+\label{tab:buckling_coeff}
+\begin{tabular}{ccc}
+\toprule
+Loading & Boundary Conditions & Coefficient k \\ \midrule
+Compression & All edges simply supported & 4.0 \\ 
+Compression & Unloaded edges simply supported, loaded edges fixed & 6.97 \\ 
+Compression & One long edge free, other simply supported & 0.425 \\ 
+Shear & All edges simply supported & 5.34 \\ 
+Bending & All edges simply supported & 23.9 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+Post-Buckling Behavior and Effective Width
+
+Unlike a slender column, a plate can carry load beyond its buckling stress. The concept of effective width is used to calculate the load capacity in the post-buckling regime.
+\begin{equation}
+    w = \frac{1}{2} \left( 1 + \frac{\sigma_{CR}}{\sigma_s} \right) b
+\end{equation}
+The ultimate load for a maximum stress is then:
+\begin{equation}
+    P = \sigma_s w t
+\end{equation}
+The ultimate failure load for a thin-walled section is best predicted by the yield of this effective section.
+
+Techniques to Inhibit Buckling
+\begin{itemize}
+    \item Beads: Reduce the effective plate width b, increasing critical stress proportionally to \(1/b^2\).
+    \item Flange Curls: Change a free edge to a fixed or simply supported boundary, increasing the buckling coefficient k.
+    \item Foam Filling: Increases the normal stiffness of the plate, modeled as an elastic foundation, which raises the buckling load.
+    \item Using High-Strength Steel: Direct substitution may not yield proportional strength gains if the section buckles elastically. Buckling inhibitors become more critical.
+\end{itemize}
+
+\subsection{Body Panels: Plates and Membranes}
+
+Automotive panels (e.g., doors, hoods, floor pans) have high in-plane stiffness but low bending stiffness.
+
+Normal Loading of Curved Panels
+\begin{itemize}
+    \item Normal Stiffness: The stiffness of a curved panel under a point load is:
+    \begin{equation}
+        K = \frac{B}{R_{EQ}} \cdot \frac{E t^2}{\sqrt{1 - \mu^2}}
+    \end{equation}
+    \item For a doubly curved panel, the equivalent radius is found from the crown height:
+    \begin{equation}
+        \frac{1}{R_{EQ}} = \frac{4H_c}{L_1 L_2}, \quad \text{where} \quad H_c = \frac{L_1^2}{8R_1} + \frac{L_2^2}{8R_2}
+    \end{equation}
+    \item Oil-Canning Load: The critical load at which the panel snaps through to an inverted shape.
+    \begin{equation}
+        P_{CR} = \frac{C R_{CR} \pi^2 E t^4}{L_1 L_2 (1 - \mu^2)}
+    \end{equation}
+    \item Dent Resistance: The energy required to cause a permanent dent.
+    \begin{equation}
+        W = 56.8 \frac{(\sigma_{YD} t^2)^2}{K}
+    \end{equation}
+    where dynamic yield strength is higher than static due to strain rate effects.
+\end{itemize}
+
+\begin{derivation}[In-Plane Loading and Membrane Panels]
+
+For highly efficient structures, panels can be designed as membranes, carrying loads primarily through in-plane (direct) stresses rather than bending. The equilibrium of a membrane element is governed by:
+\begin{equation}
+    \frac{p}{t} = \frac{\sigma_{\text{tan}}}{R_T} + \frac{\sigma_{\text{long}}}{R_L}
+\end{equation}
+For an axisymmetric membrane, the axial force balance is:
+\begin{equation}
+    F = 2\pi t x (\sigma_{\text{long}} \sin \alpha)
+\end{equation}
+The geometry of the generating line relates to the curvatures:
+\begin{equation}
+    R_T = \frac{x}{\sin \alpha}, \quad R_L = \frac{\left[1 + \left(\frac{dy}{dx}\right)^2\right]^{3/2}}{\frac{d^2y}{dx^2}}, \quad \sin \alpha = \frac{dy/dx}{\sqrt{1+(dy/dx)^2}}
+\end{equation}
+By solving the differential equations that result from combining equilibrium and geometry, one can find the ideal membrane shape (e.g., spherical for uniform pressure, catenary/horn-shaped for a central point load) that carries load with uniform stress and no bending, resulting in a minimum-mass, high-stiffness design. The membrane analogy (using soap films or stretched fabric) is a practical tool for finding these shapes for complex boundaries.
+
+\end{derivation}

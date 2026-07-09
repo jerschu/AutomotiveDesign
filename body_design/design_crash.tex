@@ -1,0 +1,478 @@
+\section{Design for Crashworthiness}
+
+Primary function of automobile body: protect occupants in collision
+
+Government standards define minimum performance levels
+
+FMVSS (USA), similar standards in EU, Japan, Korea, Australia
+
+Four major impact test categories: front, side, rear, roll-over
+
+\subsection{Standardized Safety Test Conditions and Requirements}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\FigureSmallWidth]{body_design/Figures_body/prim_mand_crash.png}
+\caption{Primary mandated crashworthiness requirements: Front and side impact\cite{malen_fundamentals_2011}
+    \label{fig:design_crash_1}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\FigureSmallWidth]{body_design/Figures_body/prim_mand_crash2.png}
+\caption{Primary mandated crashworthiness requirements: Rear and roof impacts\cite{malen_fundamentals_2011}
+    \label{fig:design_crash_2}}
+\end{figure}
+
+Government standards establish minimum performance levels
+
+Insurance industry and consumer groups developed additional tests
+
+New Car Assessment Program (NCAP) uses star rating system
+
+Five stars: lower probability of injury
+
+One star: higher probability of injury
+
+
+Focus on two important conditions: full front barrier and side impact
+
+Develop general approaches applicable to other conditions
+
+\subsection{Front Barrier Impact}
+
+Test conditions: moving vehicle impacts rigid barrier
+
+Vehicle mass \( M \) at constant speed \( V \)
+
+Maximum deformation \( \Delta \) occurs when velocity reaches zero
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\FigureSmallWidth]{body_design/Figures_body/front_impact.png}
+\caption{Full front impact: (a) prior to impact and (b) after impact\cite{malen_fundamentals_2011}
+    \label{fig:design_crash_3}}
+\end{figure}
+
+Sequence of events for typical midsized vehicle:
+\begin{itemize}
+\item t=0 msec: bumper touches barrier, V=55 km/h
+\item t=15 msec: bumper collapses, midrails loaded
+\item t=30 msec: midrails crumple, powertrain contacts barrier
+\item t=45 msec: continued crumpling, powertrain decelerates to zero
+\item t=90 msec: vehicle stops, motor compartment fully crumpled
+\end{itemize}
+
+Primary data: barrier face load and vehicle mass center acceleration
+
+Integration of acceleration gives velocity
+
+Barrier load vs. time shows characteristic spikes and constant load regions
+
+
+\subsubsection{Basic Kinematic Model of Front Impact}
+
+\begin{derivation}
+    
+Point mass \( M \) with constant collapse force \( F_0 \)
+Equations of motion:
+\begin{equation*}
+M\ddot{x} = -F_0
+\end{equation*}
+\begin{equation*}
+\frac{d^2x}{dt^2} = -\frac{F_0}{M}
+\end{equation*}
+\begin{equation*}
+\frac{dx}{dt} = -\frac{F_0}{M}t + V_0
+\end{equation*}
+\begin{equation*}
+x = -\frac{F_0}{2M}t^2 + V_0 t
+\end{equation*}
+Final time when velocity reaches zero:
+\begin{equation}
+t_{\text{FINAL}} = \frac{MV_0}{F_0}
+\end{equation}
+\end{derivation}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\FigureSmallWidth]{body_design/Figures_body/pt_mass_mod.png}
+\caption{Point mass model for front impact analysis\cite{malen_fundamentals_2011}
+    \label{fig:design_crash_4}}
+\end{figure}
+
+\begin{example}[Frontal Impact Example]
+
+Vehicle mass: 1580 kg, impact speed: 55 kph, average crush load: 300 kN.
+
+Resulting average acceleration: 19.37g, final impact time: 0.0805 s, total deformation: 0.614 m.
+
+A refined model introduces a crush efficiency factor:
+\begin{equation}
+\eta = \frac{F_{AVG}}{F_{MAX}} = \frac{a_{AVG}}{a_{MAX}}
+\end{equation}
+
+An ideal square-wave acceleration pulse (\(\eta \to 1\)) minimizes occupant injury.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\FigureSmallWidth]{body_design/Figures_body/eff_inj_accel.png}
+\caption{Effect of acceleration pulse shape on injury response \cite{malen_fundamentals_2011}}
+\label{fig:design_crash_5}
+\end{figure}
+
+Design targets therefore specify peak cabin acceleration of approximately 20g, based on benchmark data, and aim for \(\eta \sim 1\) to promote uniform deceleration.
+
+Crushable space in the motor compartment becomes a critical design variable. The cabin zone is designed for minimal deformation, while the crush zone is intended to absorb impact energy.
+
+Available crush space \(\Delta\) is defined as the fore-aft package dimension minus rigid structural elements.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\FigureSmallWidth]{body_design/Figures_body/avail_crush.png}
+\caption{Definition of available crush space in vehicle front structure \cite{malen_fundamentals_2011}}
+\label{fig:design_crash_6}
+\end{figure}
+
+\end{example}
+
+\subsubsection{Structural Requirements for Front Barrier}
+
+    Three key requirements:
+    \begin{enumerate}
+    \item Maximum cabin acceleration \( a_{MAX} \)
+    \item Necessary crushable space \(\Delta\)
+    \item Average crush force \( F_{AVG} \)
+    \end{enumerate}
+    
+    Work-energy balance:
+    \begin{equation}
+    \frac{1}{2}MV_0^2 = F_{AVG}\Delta
+    \end{equation}
+    Substituting \( F_{AVG} = \eta F_{MAX} \) and \( F_{MAX} = Ma_{MAX} \):
+    \begin{equation}
+    a_{MAX} = \frac{V_0^2}{2\eta\Delta}
+    \end{equation}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\FigureLargeWidth]{body_design/Figures_body/30mph_barr.png}
+\caption{30 mph barrier benchmarking showing inverse relationship between acceleration and crush space\cite{malen_fundamentals_2011}
+    \label{fig:design_crash_7}}
+\end{figure}
+
+Force allocation rules:
+\begin{itemize}
+\item 20\% upper structure load path
+\item 50\% mid-rail structure
+\item 20\% lower cradle
+\item 10\% hood and fenders
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/typ_barr_load.png}
+\caption{Typical barrier load partition among structural elements\cite{malen_fundamentals_2011}
+    \label{fig:design_crash_8}}
+\end{figure}
+
+Two classes of structural elements:
+\begin{itemize}
+\item Crush zone elements: dissipate energy by deforming
+\item Cabin reaction structure: react loads with minimal deformation
+\end{itemize}
+
+\subsubsection{Beam Sizing for Energy Absorption}
+
+Mid-rail as major load path
+
+Progressive column crush of thin-walled sections
+
+Empirical relationships for square steel sections
+\begin{equation}
+P_M = 3861.86 \cdot t^{1.40} \cdot b^{0.14} \cdot \sigma_Y^{0.57}
+\end{equation}
+\begin{equation}
+P_{MAX} = 2.87 P_M
+\end{equation}
+\begin{equation}
+P_1 = 1.42 P_M
+\end{equation}
+\begin{equation}
+P_2 = 0.57 P_M
+\end{equation}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/square_sec_axial_comp.png}
+\caption{Square section under axial compressive load showing progressive crush behavior\cite{malen_fundamentals_2011}
+    \label{fig:design_crash_9}}
+\end{figure}
+
+Flange position and section shape affect average crush force
+
+Dynamic loading increases crush force due to strain rate sensitivity
+
+Unmodified square section: \(\eta = 0.35\)
+
+Crush initiators (darts or beads) improve efficiency to \(\eta = 0.7\)
+
+
+\subsubsection{Beam Sizing for Cabin Reaction Structure}
+
+Under-floor structure reacts crush loads
+
+Must withstand \( F_{MAX} \) without excessive cabin deformation
+
+Allowable deformation: 50-120 mm into cabin zone
+
+Use limit analysis with plastic hinges
+
+
+\subsubsection{Limit Analysis Design}
+
+Structure reaches load capacity when behaving as mechanism with plastic hinges
+
+Limit load: ultimate load-carrying ability
+
+Analysis uses rigid links connected by plastic hinges
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/reaction_mem_plastic_hinge.png}
+\caption{Reaction member showing plastic hinge locations\cite{malen_fundamentals_2011}
+    \label{fig:design_crash_10}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/limit_struct.png}
+\caption{Limit analysis of structures using plastic hinge concept\cite{malen_fundamentals_2011}
+    \label{fig:design_crash_11}}
+\end{figure}
+
+\subsubsection{Plastic Hinge Behavior}
+
+Cantilever beam example:
+\begin{itemize}
+\item Small loads: linear elastic stress distribution
+\item Outer fiber yield: permanent deformation begins
+\item Full section yield: plastic hinge forms
+\item Limit load: structure behaves as rigid bar with pinned joint
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/limit_ex.png}
+\caption{Limit analysis example: Cantilever beam showing stress distributions\cite{malen_fundamentals_2011}
+    \label{fig:design_crash_12}}
+\end{figure}
+
+    
+joints are idealized as pinned connections with a uniform resisting plastic moment \( M_p \).
+
+For thin-walled sections, the plastic moment is given by:
+\begin{equation}
+M_p = \sigma_y (A_U y_U + A_L y_L)
+\end{equation}
+
+where the plastic neutral axis is defined such that the areas above and below it contribute equally to plastic resistance.
+
+Section reinforcement delays local buckling and increases plastic moment capacity. Cold forming and high strain-rate effects can further increase the effective yield stress used in design.
+
+\begin{derivation}[Application to Cabin Structure]
+
+The cabin longitudinal structure is modeled as a mechanism with two plastic hinges. The ultimate load is obtained using the virtual work method.
+
+Equating external and internal work:
+\begin{equation}
+F_{ULT} \delta = M_{p1}d\phi_1 + M_{p2}(d\phi_1 + d\phi_2)
+\end{equation}
+
+The corresponding geometric compatibility relations for hinge rotations are:
+\begin{equation}
+d\phi_1 = \frac{\delta}{L_1 \sin(\phi_1)}, \quad
+d\phi_2 = \frac{\cos(\phi_1)\delta}{L_2 \sin(\phi_1)}
+\end{equation}
+
+Substituting these expressions into the work balance yields the ultimate load capacity:
+\begin{equation}
+F_{ULT} = M_{p1}\left(\frac{1}{L_1 \sin(\phi_1)}\right)
++ M_{p2}\left(\frac{1}{L_1 \sin(\phi_1)} + \frac{\cos(\phi_1)}{L_2 \sin(\phi_1)}\right)
+\end{equation}
+\end{derivation}
+
+\subsubsection{Design for Reducing Vehicle Pitch During Impact}
+
+\begin{derivation}
+
+Moment about CG from force couple:
+\begin{equation}
+F_B (h - h_L) = I \alpha
+\end{equation}
+\begin{equation}
+\frac{Ma}{I} (h - h_L) = \alpha
+\end{equation}
+
+Add upper crushable load path to balance moments:
+\begin{equation}
+F_{UP}(h_{UP} - h) - F_L(h - h_L) = 0
+\end{equation}
+\begin{equation}
+\frac{F_{UP}}{F_L} = \frac{h - h_L}{h_{UP} - h}
+\end{equation}
+\end{derivation}
+
+\subsubsection{Summary: Structure for Front Barrier Impact}
+
+Preliminary structure sizing procedure:
+\begin{enumerate}
+\item Select maximum allowable cabin acceleration \( a_{MAX} \) based on injury criteria
+\item Determine structural efficiency \( \eta \) and crush space \( \Delta \) using work-energy relationship
+\item Compute average and maximum crush forces \( F_{AVG}, F_{MAX} \)
+\item Allocate forces to structural elements
+\item Size crushable midrail using empirical relationships
+\item Add crush initiators if peak load exceeds requirement
+\item Ensure cabin reaction structure capacity exceeds maximum crush load using limit analysis
+\item Size reaction structure sections for required plastic moments
+\end{enumerate}
+
+\subsection{Side Impact}
+
+Side-impact performance is an important consideration in vehicle structural sizing and follows a different load-management strategy than frontal impacts.
+
+FMVSS and NCAP side-impact tests involve a moving deformable barrier impacting a stationary target vehicle. The barrier approaches at an angle of \(27^\circ\) to the vehicle lateral axis, and its deformable face crushes at an approximately uniform pressure of \(0.31\,\text{N/mm}^2\).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/side_impact.png}
+\caption{Side impact test configuration\cite{malen_fundamentals_2011}
+    \label{fig:design_crash_13}}
+\end{figure}
+
+
+The primary injury metric for side impacts is the Thoracic Trauma Index (TTI), with values below 57 generally considered desirable. Higher TTI values correspond to increased injury severity.
+
+Occupant response is evaluated using velocity--time histories, where both door intrusion velocity and dummy lateral velocity are measured. These responses are often idealized as linear relationships, revealing a strong correlation between TTI and the occupant velocity change, \( V_{TF} \).
+
+Consequently, minimizing \( V_{TF} \) is a primary objective in side-impact structural design, as it directly reduces injury risk.
+
+\begin{derivation}[Kinematic and Load Path Analysis of Side Impact using Point Mass Model]
+
+Momentum conservation:
+\begin{equation}
+M_1 V_0 = (M_1 + M_2) V_2
+\end{equation}
+\begin{equation}
+V_2 = \frac{M_1}{M_1 + M_2} V_0
+\end{equation}
+
+Vehicle acceleration:
+\begin{equation}
+a_2 = \frac{F_2}{M_2}
+\end{equation}
+
+Impact event time:
+\begin{equation}
+t_2 = \frac{V_2}{a_2}
+\end{equation}
+
+Relative crush calculation:
+Area between velocity-time histories gives crush distance
+\begin{equation}
+\text{crush} = \frac{1}{2} V_0 t_2
+\end{equation}
+
+
+An occupant--door interaction model is used to relate structural deformation to occupant response. Let \( \Delta_0 \) denote the initial clearance between the door inner panel and the occupant's shoulder, and \( \Delta \) the available door crush space.
+
+The time at which the intruding door first contacts the occupant, \( t_1 \), is given by:
+
+\begin{equation}
+\frac{1}{2} [V_0 + (V_0 + a_1 t_1)] t_1 = \Delta_0
+\end{equation}
+Solving the resulting quadratic equation yields the contact time \( t_1 \). After contact, the intruding door accelerates the occupant until their lateral velocities become equal.
+
+The time at which this interaction ends, denoted \( T_F \), is given by:
+
+\begin{equation}
+\frac{1}{2} (T_F - t_1) V_1 = \Delta
+\end{equation}
+\begin{equation}
+T_F = \frac{2\Delta}{V_1} + t_1
+\end{equation}
+
+Occupant velocity change:
+\begin{equation}
+V_{TF} = V_0 + a_1 T_F
+\end{equation}
+
+Occupant acceleration:
+\begin{equation}
+a_{OCC} = \frac{V_{TF}}{T_F - t_1}
+\end{equation}
+
+\end{derivation}
+\subsubsection{Flow Down of Requirements for Side Impact}
+
+Three key structural parameters influencing \( V_{TF} \):
+\begin{enumerate}
+    \item Body side crush load \( F_2 \):
+   High crush force decelerates barrier quickly
+   Occupant struck at lower velocity
+   Achieved with rigid side-to-side structural members
+
+    \item Clearance between occupant and door panel \( \Delta_0 \):
+   Increased space decreases occupant acceleration slope
+   Lower door impact force applied to occupant
+
+    \item Door inner crush characteristic:
+   Square wave force minimizes peak acceleration
+   Use crushable foam in door trim area
+\end{enumerate}
+1. Body side crush load \( F_2 \):
+   High crush force decelerates barrier quickly
+   Occupant struck at lower velocity
+   Achieved with rigid side-to-side structural members
+
+2. Clearance between occupant and door panel \( \Delta_0 \):
+   Increased space decreases occupant acceleration slope
+   Lower door impact force applied to occupant
+
+3. Door inner crush characteristic:
+   Square wave force minimizes peak acceleration
+   Use crushable foam in door trim area
+
+\subsection{Note on Rear Impact}
+
+Rear-impact testing involves a stationary vehicle struck by a moving barrier. The primary design criterion is minimizing fuel system leakage by ensuring impact energy is absorbed by structures located rearward of the fuel system.
+
+The equivalent fixed-barrier impact velocity is:
+\begin{equation}
+V_{EQ} = V_0 \sqrt{\frac{M_2}{M_1 + M_2}}
+\end{equation}
+
+Assuming an available rear crush space \( \Delta \), the required average crush force is:
+\begin{equation}
+F_{AVG} = \frac{M_1 V_{EQ}^2}{2\Delta}
+\end{equation}
+
+The sizing procedure is similar to that used for frontal impacts, except that all energy absorption must occur behind the fuel tank. The available crush space \( \Delta \) is typically defined as the distance between the rear wheel centerline and the rear end of the vehicle.
+
+\subsection{Note on Roof Crush}
+
+A static roof crush test applies a rigid platen to the front corner of the roof. FMVSS 216 requires the structure to withstand 1.5 times the vehicle weight with less than 125 mm of deformation.
+
+Preliminary sizing is performed using limit analysis. The structure is idealized as an A-pillar and roof side rail mechanism with three plastic hinges located at the belt line, windshield top, and roof rail-to-B-pillar junction.
+
+The windshield provides a significant contribution to lateral load resistance.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/roof_crush.png}
+\caption{Limit analysis of roof crush using plastic hinge model\cite{malen_fundamentals_2011}
+    \label{fig:design_crash_14}}
+\end{figure}

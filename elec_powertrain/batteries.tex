@@ -1,0 +1,395 @@
+\section{Batteries}
+
+An electric battery stories and converts electrochemical energy to electrical energy.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = \FigureMediumWidth]{elec_powertrain/figures/battery_syms.png}
+    \caption{(a) Battery symbol; batteries in (b) series, (c) parallel, and (d) series-parallel.}
+    \label{fig:battery_sym}
+\end{figure}
+
+Automotive powertrains use \textit{secondary batteries}, which can be repeatedly charged and discharged. 
+
+(\ce{PbA}), nickel-metal hydride (\ce{NiMH}), and lithium-ion (Li-ion)
+
+In contrast, \textit{primary batteries} cannot be recharged and include alkaline batteries commonly used in household electronics.
+
+A battery cell is the fundamental electrochemical unit of a battery. Multiple cells are combined into a battery pack to achieve the required voltage, energy storage, and power capability. 
+
+Cells may be connected in:
+
+\begin{itemize}
+\item \textbf{Series} to increase voltage,
+\item \textbf{Parallel} to increase current capability and energy capacity,
+\item \textbf{Series-parallel} configurations to achieve the desired voltage, power, and energy requirements.
+\end{itemize}
+
+
+\begin{example}[Tesla Model S]
+    The Tesla model S with a 85 kWh battery back has 16 modules in series.  Each  model has 6 strings of submodules in series which each sub-module having 74 cells in parallel.
+
+    The battery pack has a total of 7104 cells an effectively a matrix of cells with 96 in series and 74 in parallel.
+
+    Many automotive batteries have 96 Li-ion cells in series and the battery back voltage is close to 400 V as the no load voltage of each Li-ion cell is just over 4V.
+
+    400V is common level for many power converters and many technologies have been developed to efficiently and safely convert power at this voltage. 
+
+\end{example}
+
+Many battery chemistries have been developed, each offering different trade-offs in energy density, power capability, cycle life, safety, and cost. As a result, battery materials are selected and optimized for specific applications.
+
+The earliest rechargeable electric vehicles relied on lead-acid (PbA) batteries. While inexpensive and reliable, PbA batteries suffer from low energy density and limited cycle life due to their heavy lead electrodes.
+
+Nickel-metal hydride (NiMH) batteries improved energy density, durability, and cycle life, making them widely used in early hybrid and electric vehicles during the late 1990s and early 2000s.
+
+Today, lithium-ion (Li-ion) batteries dominate electrified transportation because they provide higher energy density, higher cell voltage, and longer service life than previous chemistries. Continuous improvements in materials and manufacturing have further increased performance while reducing cost.
+
+The performance of a Li-ion battery is largely determined by its cathode chemistry. Common lithium-ion chemistries include:
+
+\begin{itemize}
+\item \textbf{Lithium Cobalt Oxide (LCO, \ce{LiCoO2})}: High energy density but relatively expensive with limited thermal stability.
+
+\item \textbf{Nickel Cobalt Aluminum (NCA)}: High nickel content provides excellent energy density and long cycle life.
+
+\item \textbf{Nickel Manganese Cobalt (NMC, \ce{LiNiMnCoO2})}: Balances energy density, cost, thermal stability, and cycle life.
+
+\item \textbf{Lithium Manganese Oxide (LMO, \ce{LiMn2O4})}: Good thermal stability, safety, and power capability, but lower energy density.
+
+\end{itemize}
+
+Representative battery cell and pack parameters are presented in \autoref{tab:batt_cell_param}.
+
+\begin{table}[H]
+\centering
+\tiny
+\begin{tabularx}{\TableLargeWidth}{@{}Xcccccccccc@{}}
+\toprule
+\textbf{Vehicle} &
+\makecell{\textbf{Vehicle}\\\textbf{weight}\\\textbf{(kg)}} &
+\makecell{\textbf{Battery}\\\textbf{weight}\\\textbf{(kg)}} &
+\makecell{\textbf{Battery}\\\textbf{manufacturer}} &
+\makecell{\textbf{Battery}\\\textbf{type}} &
+\makecell{\textbf{Rated}\\\textbf{energy}\\\textbf{(kWh)}} &
+\makecell{\textbf{Specific}\\\textbf{energy}\\\textbf{(Wh/kg)}} &
+\makecell{\textbf{Cell/pack}\\\textbf{nominal}\\\textbf{voltage (V)}} &
+\makecell{\textbf{Rated}\\\textbf{power}\\\textbf{(kW)}} &
+\makecell{\textbf{Specific}\\\textbf{Power}\\\textbf{(W/kg)}} & 
+\makecell{\textbf{P/E}}\\
+\midrule
+1996 GM EV1      & 1400 & 500 & Delphi    & PbA   & 17  & 34  & 2/312      & 100 & 200 & 6\\
+1999 GM EV1      & 1290 & 480 & Ovonics   & NiMH  & 29  & 60  & 1.2/343    & 100 & 208 & 3\\
+1997 Toyota Prius& 1240 & 53  & Panasonic & NiMH  & 1.8 & 34  & 1.2/274    & 20  & 377 & 11\\
+2008 Tesla Roadster
+                 & 1300 & 450 & Panasonic & Li-ion& 53  & 118 & 4/411      & 111 & 247 & 3\\
+2011 Nissan Leaf & 1520 & 294 & AESC      & Li-ion& 24  & 82  & 3.75/360   & 80  & 272 & 3\\
+2011 Chevy Volt  & 1720 & 196 & LG Chem   & Li-ion& 17  & 87  & 3.75/360   & 110 & 560 & 6\\
+2012 Tesla Model S
+                 & 2100 & 540 & Panasonic & Li-ion& 85  & 157 & --         & 270 & 500 & 3\\
+2017 Chevy Bolt  & 1624 & 440 & LG Chem   & Li-ion& 60  & 136 & 3.75/360   & 150 & 341 & 3\\
+\bottomrule
+\end{tabularx}
+\caption{Representative battery cell and pack parameters for various vehicles.}
+\label{tab:batt_cell_param}
+\end{table}
+
+Alessandro Volta demonstrated that an electrical potential is generated when two dissimilar electrodes are immersed in an electrolyte, establishing the foundation of modern electrochemical batteries.
+
+A battery cell consists of:
+
+\begin{itemize}
+\item a \textbf{cathode} (typically a lithium metal oxide),
+\item an \textbf{anode} (typically graphite or a conductive metal),
+\item an \textbf{electrolyte},
+\item \textbf{current collectors}, and
+\item a \textbf{separator}.
+\end{itemize}
+
+The separator prevents internal short circuits while allowing ionic transport through the electrolyte.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = \FigureMediumWidth]{elec_powertrain/figures/simp_batt_cell}
+    \caption{Simplified Battery cell}
+\end{figure}
+
+During discharge, oxidation occurs at the anode (negative electrode) and reduction occurs at the cathode (positive electrode). Electrons flow through the external circuit from anode to cathode, while ions migrate through the electrolyte to maintain charge balance. During charging, these processes are reversed.
+
+\subsection{Electrochemistry}
+
+Electrochemistry is the study of the relationship between chemical reactions and electricity. Battery operation is based on oxidation-reduction (\textit{redox}) reactions, in which electrons are transferred between chemical species.
+
+\begin{itemize}
+\item \textbf{Oxidation}: loss of electrons.
+\item \textbf{Reduction}: gain of electrons.
+\end{itemize}
+In a redox reaction, the reducing agent loses electrons and is oxidized, while the oxidizing agent gains electrons and is reduced. The resulting electron flow through an external circuit produces electrical energy.
+
+An electrolyte contains mobile ions that enable charge transport within the battery:
+\begin{itemize}
+\item \textbf{Cations} are positively charged ions.
+\item \textbf{Anions} are negatively charged ions.
+\end{itemize}
+
+A battery therefore converts chemical energy into electrical energy through controlled electrochemical reactions occurring within one or more interconnected cells.
+
+\begin{table}[H]
+
+    \footnotesize
+
+\begin{tabularx}{\textwidth}{@{}p{2cm}XXp{6.5cm}c@{}}
+\toprule
+\textbf{Chemistry} &
+\textbf{Electrode} &
+\textbf{Reaction} &
+\textbf{Equation} &
+\textbf{Voltage (V)} \\
+\midrule
+
+\multirow{3}{*}{\parbox{\linewidth}{Lead-acid\\charge}}
+& Cathode & Oxidation &
+\ce{PbSO4 + 2H2O -> PbO2 + H2SO4 + 2H+ + 2e-}
+& 1.69 \\ 
+
+& Anode & Reduction &
+\ce{PbSO4 + 2H+ + 2e- -> Pb + H2SO4}
+& -0.36 \\
+
+& Cell & &
+\ce{2PbSO4 + 2H2O -> Pb + PbO2 + 2H2SO4}
+& 2.05 \TableRowSpace
+
+\multirow{3}{*}{\parbox{\linewidth}{Lead-acid\\discharge}}
+& Cathode & Reduction &
+\ce{PbO2 + H2SO4 + 2H+ + 2e- -> PbSO4 + 2H2O}
+& 1.69 \\
+
+& Anode & Oxidation &
+\ce{Pb + H2SO4 -> PbSO4 + 2H+ + 2e-}
+& -0.36 \\
+
+& Cell & &
+\ce{Pb + PbO2 + 2H2SO4 -> 2PbSO4 + 2H2O}
+& 2.05 \TableRowSpace
+
+\multirow{3}{*}{\parbox{\linewidth}{NiMH\\charge}}
+& Cathode & Oxidation &
+\ce{Ni(OH)2 + OH- -> NiOOH + H2O + e-}
+& 0.45 \\
+
+& Anode & Reduction &
+\ce{MH + OH- + e- -> M + H2O}
+& -0.83 \\
+
+& Cell & &
+\ce{Ni(OH)2 + M -> NiOOH + MH}
+& 1.28 \TableRowSpace
+
+\multirow{3}{*}{\parbox{\linewidth}{NiMH\\discharge}}
+& Cathode & Reduction &
+\ce{NiOOH + H2O + e- -> Ni(OH)2 + OH-}
+& 0.45 \\
+
+& Anode & Oxidation &
+\ce{M + H2O -> MH + OH- + e-}
+& -0.83 \\
+
+& Cell & &
+\ce{NiOOH + MH -> Ni(OH)2 + M}
+& 1.28 \TableRowSpace
+
+\multirow{3}{*}{\parbox{\linewidth}{Li-ion\\charge}}
+& Cathode & Oxidation &
+\ce{LiMO2 -> MO2 + Li+ + e-}
+& 1 \\
+
+& Anode & Reduction &
+\ce{C6 + Li+ + e- -> LiC6}
+& -3 \\
+
+& Cell & &
+\ce{LiMO2 + C6 -> MO2 + LiC6}
+& 4 \TableRowSpace
+
+\multirow{3}{*}{\parbox{\linewidth}{Li-ion\\discharge}}
+& Cathode & Reduction &
+\ce{MO2 + Li+ + e- -> LiMO2}
+& 1 \\
+
+& Anode & Oxidation &
+\ce{LiC6 -> C6 + Li+ + e-}
+& -3 \\
+
+& Cell & &
+\ce{MO2 + LiC6 -> LiMO2 + C6}
+& 4 \\
+\bottomrule
+\end{tabularx}
+\caption{Cell parameters for Various Batteries}
+\label{tab:cell_params_battery}
+\end{table}
+
+\subsection{Lead-Acid Battery}
+
+Anode is made of lead (\ce{Pb}).
+
+Cathode is made of lead dioxide (\ce{PbO2}).
+
+Electrolyte consists of water and sulfuric acid (\ce{H2SO4}).
+
+Voltage drops during discharge due to sulfation (lead sulfate coats the plates).
+
+Lead sulfate is soft and converts back on recharge.
+
+If left uncharged, lead sulfate forms crystals that can damage the battery irreversibly.
+
+Batteries should periodically undergo charge equalization to ensure each cell has similar charge levels.
+
+Used for starter batteries in conventional vehicles due to low internal resistance, high cranking current, low cost, and recyclability.
+
+\subsection{Nickel-Metal Hydride (\ce{NiMH})}
+
+Similar to nickel-cadmium (\ce{NiCad}) but replaces toxic and expensive cadmium with metal hydride.
+
+Metal hydride is a compound where hydrogen is bonded to the metal.
+
+The metal mix is proprietary but includes common metals like nickel and cobalt.
+
+Nominal cell voltage is about 1.2 V (similar to \ce{NiCad}) — this differs slightly from the table's 1.28 V.
+
+Has a very high self-discharge compared to other chemistries.
+
+Can suffer from "memory" effects (loss of capacity due to multiple partial charges).
+
+Must be equalized periodically to ensure each cell is equally charged.
+
+\subsection{Lithium-Ion (Li-ion)}
+
+Cathode formed from lithium metal oxide (\ce{LiMO2}).
+
+Anode formed from carbon in the form of graphite.
+
+Operates differently: during charging, lithium itself is released as a positive ion from the cathode, travels through the electrolyte, and combines with carbon to form lithiated carbon.
+
+Electrolyte is a high-conductivity lithium salt that facilitates movement of \ce{Li+} cations.
+
+Lithium metal can deposit on the anode at low temperatures, forming dendrites that can penetrate the separator and cause a short circuit.
+
+Does not have a memory effect.
+
+Loses capacity with time and cycling because active lithium decreases.
+
+Higher cell voltages can accelerate capacity loss.
+
+Cycling causes mechanical fracturing of electrodes, reducing lifetime (effects increase with temperature).
+
+Lithium-titanate (\ce{LiT}) is a variant using titanium instead of graphite in the anode — improves lifetime, power capability (especially at low temperatures), but has disadvantages of higher cost, lower voltage, and lower specific energy.
+
+Newer Li-ion batteries use silicon-based alloys to replace carbon for higher energy density.
+
+\subsection{Units of Battery Energy Storage}
+
+A battery stores energy, and energy is the capacity to do work, measured in joules (J).
+
+Power is the work done per second, measured in Watts (W).
+
+\begin{equation}
+    \text{Energy} = \text{Power}\times \text{Time}
+\end{equation}
+\begin{equation*}
+    1J = 1W *1s
+\end{equation*}
+\begin{equation*}
+    1 Wh = 3600 Ws = 3600 J
+\end{equation*}
+\begin{equation*}
+    1 kWh = 3,600,000 Ws = 3,600,000 J
+\end{equation*}
+
+capacity -- measure related to battery energy storage, measured with ampere-hour (Ah).
+
+The unit of current \(I\) is the ampere (A)
+
+The standard SI unit for charge \(Q\) is the Coulomb (C).
+
+\begin{equation}
+    Q \text{ (charge)} = I \text{ (current)} \times t \text{ (time)}
+\end{equation}
+\begin{equation*}
+    1Ah = 3600As = 3600C
+\end{equation*}
+
+The capacity in ampere-hours can be related to the energy in watt-hours by multiplying the cpacity of the battery voltage \(V\):
+
+\begin{equation}
+    \text{energy} = \text{capacity} \times \text{voltage}
+\end{equation}
+\begin{equation*}
+    1J = 1As \times V
+\end{equation*}
+
+\subsection{Capacity Rate}
+
+the C rate is commonly used to describe batteries where C states for capacity rate.
+
+C rate is a measure of how quickly the battery is charged or discharged relative to its maximum capacity
+
+\begin{example}[Capacity Rate]
+    1 C rate discharges the battery pack at a fixed given current in one hour
+
+    10C rate discharges the battery pack at 10X the 1C current
+
+    C/3 rate discharged the battery pack at one-third of the 1C current
+\end{example}
+
+State of charge (SOC) -- the portion of the total battery capacity that is available
+for discharge. It is often expressed as a percentage, and can be seen as a measure of how
+much energy remains in the battery.
+
+ depth of discharge (DOD) -- the portion of electrical energy stored in a battery
+that has been discharged. It is often expressed as a percentage.
+
+\begin{example}[SOC and DOD]
+If a pack capacity is 24 kWh and 6 kWh has been discharged.
+
+\begin{equation*}
+    DOD = \frac{6}{24}=25\%
+\end{equation*}
+\begin{equation*}
+    SOC = \frac{24-6}{24} =\frac{18}{24}= 75\%
+\end{equation*}
+
+\end{example}
+
+\subsection{Cell Voltage}
+
+function of the chemical reaction within the battery that can vary with SOC range, temperature and charging/discharging rate.  Nominal Cell Voltages are shown in \autoref{tab:batt_param_var}
+
+
+\begin{table}[H]
+\begin{tabularx}{\TableLargeWidth}{@{}XlZ{1.5cm}Z{1.8cm}Z{1.5cm}Z{2cm}Z{2.5cm}@{}}
+
+    \toprule
+    Chemistry & Symbol & Cell Voltage (V) & Specific Energy (Wh/kg) & Cycle Life & Specific Power (W/kg) & Self-discharge (\% per month) \\
+    \midrule
+    Lead-acid & \ce{PbA} & 2 & 35 & \(\approx 500\) & 250-500 & 5\\
+    Nickel-metal hydride & \ce{NiMH} & 1.2 & 30--1000 & \(> 1000\) & 200--600 & \(>10\)\\
+    Lithium-ion & Li-ion & 3.8 & 80--160 & \(>1000\) & 250--600 & \(<2\)\\
+    Lithium-titanate & \ce{liT} & 2.5 & 50--100 & \(>20000\) & NA & NA\\
+    Alkaline & \ce{ZnMnO2} & 1.5 & 110 & NA & & \(<0.3\)\\
+    \bottomrule
+    
+\end{tabularx}
+\caption{Representative Parameters for Various Batteries}
+\label{tab:batt_param_var}
+\end{table}
+
+The rated voltage of a battery cell is the average voltage over a full discharge cycle.
+
+
+\begin{figure}[H]
+    \includegraphics[width = \FigureMediumWidth]{elec_powertrain/figures/li_ion_discharge.png}
+    \caption{Representative discharges curves for a 33.3 Ah Li-ion cell.}
+    \label{fig:li_ion_discharge}
+\end{figure}

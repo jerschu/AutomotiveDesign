@@ -1,0 +1,1135 @@
+\section{Crash Pulse Prediction by Convolution Methods}
+
+Crash Pulse describes how acceleration, velocity, or displacement change over time during a crash.
+
+Determines:
+
+\begin{itemize}
+    \item Vehicle structural response
+    \item occupant motion
+    \item effectiveness of restraint systems (seat belts, airbags, etc)
+\end{itemize}
+
+Vehicle crash response can be modeled through hardware or software.
+
+Hardware Model -- physical representation of system using mechanical components
+
+\begin{itemize}
+    \item Based on physical components
+
+
+\begin{itemize}
+    \item mass -- represents vehicle parts
+    \item springs -- represent structural stiffness
+    \item dampers -- represent energy dissipation
+\end{itemize}
+
+\item Often used in mechanical system modeling
+\end{itemize}
+
+
+
+Software Model -- mathematical representation of the system.
+
+\begin{itemize}
+    \item The system is treated like a signal-processing system.
+
+    \item Utilizes
+
+    \begin{itemize}
+        \item Signals
+        \item Input-output relationships
+        \item transfer functions
+    \end{itemize}
+\end{itemize}
+
+
+\begin{figure}[H]
+    \centering
+\begin{ScaledTikz}[\FigureSmallWidth]
+    \node[fill = col1!50, draw= col1] (T) at (0,0) {System H(s)};
+
+    \draw[<-] (T) -- ++(-3,0) node[above] {Input \(R(s)\)};
+
+    \draw[->] (T) -- ++(3,0) node[above] {Output \(Y(s)\)};
+\end{ScaledTikz}
+    \caption{System Diagram}
+    \label{fig:sys_dia}
+\end{figure}
+
+Transfer function (\(H(s)\) -- describes how a system converts an input signal into an output signal)
+
+\begin{equation}
+    Y(s) = T(s)*R(s)
+\end{equation}
+
+The relationship between input and output can be described in two domains
+
+\begin{itemize}
+    \item Time Domain
+
+    \begin{itemize}
+        \item Uses the convolution integral
+        \item directly relates input and output over time
+    \end{itemize}
+
+    \item S Domain (Laplace Transform)
+
+    \begin{itemize}
+        \item Uses laplace to simplify system equations into algebraic expressions
+        \item often used in control and dynamic system analysis
+    \end{itemize}
+\end{itemize}
+
+convolution process describes how past inputs influence the current output. The output at a given time depends on:
+
+\begin{itemize}
+    \item current input
+    \item previous inputs
+    \item system characteristics
+\end{itemize}
+
+\begin{equation}
+    y(t) = \int_\infty ^t h(t-\tau)x(\tau) d\tau
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(x(t)\) -- input signal
+    \item \(h(t)\) -- system response (impulse response) determines how input signals are transformed into outputs.
+    \item \(y(t)\) -- output signal
+\end{itemize}
+
+Real vehicles have multiple load paths
+
+\begin{itemize}
+    \item  \(\text{Frame} \rightarrow \text{body mounts} \rightarrow \text{body}\)  
+    \item  \(\text{Steering column} \rightarrow \text{driver torso}\)  
+    \item  \(\text{knee bolsters} \rightarrow \text{occupant legs}\)  
+\end{itemize}
+
+So the overall response is a combination of multiple transfer functions
+
+transfer functions and convolution methods allows engineers to:
+
+\begin{itemize}
+    \item Predict crash pulses
+
+    \item Analyze occupant response
+
+    \item Model restraint system performance
+
+    \item Simulate crashes without full vehicle tests
+\end{itemize}
+
+This reduces testing costs improves design efficiency and allows system level analysis
+
+\subsection{Determination of Transfer Functions Using FIR Coefficients}
+
+In real vehicle structures, multiple load paths exist between the impact point and the occupant compartment.
+
+\begin{example}[Frontal Crash]
+
+Bumper contacts barrier
+
+Front rails deform
+
+Upper structures (shotgun, fender, etc.) engage
+
+Loads are transferred to the vehicle body/occupant compartment
+    
+\end{example}
+
+To determine a specific transfer function (for example a body mount transfer function), the correct input (frame acceleration) and output (body acceleration) signals associated with that load path must be isolated first.
+
+Transfer function in crash analysis is often represented by a set of Finite Impulse Response (FIR) coefficients.
+
+hese coefficients describe how an input signal influences the output over time.
+
+The predicted output is computed using digital convolution.
+
+\begin{equation}
+    \hat{y}(n) = \sum_{m=1}^M h(m) x(n-m)
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(\hat y (n)\) -- predicted output at time point \(n\)
+
+    \item \(y(n)\) -- actual measured output
+    \item \(x(x-m)\) -- input signal at previous times
+    \item \(h(m)\) -- FIR coefficient
+    \item \(M\) -- number of FIR coefficients
+    \item \(N\) -- total number of data points
+\end{itemize}
+
+The convolution process work by overlapping FIR coefficients with input data points, multiplying corresponding values and summing the results.  This produces the predicted output at a specific time step
+
+FIR coefficients are numbers \(1\rightarrow M\)
+
+Input data points are \(\left[n-m\right]\rightarrow\left[n-1\right]\)
+
+Each overlapping pair contributes to the predicted output
+
+At the beginning and end of the signal, fewer overlapping points exist, which slightly modifies the calculation.
+
+\begin{derivation}[Error Calculation]
+    
+
+
+The FIR coefficients are calculated using a least-square error approach.  By minimizing the difference between \(y(n) \text{ (actual output)}\) and \(\hat y(n) \text{ (predicted output)}\)
+
+Because the prediction will not be perfect, we define an error signal:
+
+\begin{equation}
+    e(n) = y(n) - \hat y (n) = y(n) - \sum_{m=1}^M h(m) x(n-m)
+\end{equation}
+
+The objective is to minimize the total squared error over all data points.
+
+\begin{equation}
+    E = \sum_{n=1}^Ne^2 (n) = \sum_{n=1}^N \left[y(n) - \sum_{m=1}^M h(m) x(n-m)\right]^2
+\end{equation}
+
+Now the error is expressed entirely in terms of the unknown coefficients \(h(m)\)
+
+To find the best FIR coefficients, we differentiate the error with respect to each coefficient and set the result equal to zero.
+
+For each coefficient \(h(k)\):
+
+\begin{equation}
+    \frac{\partial E}{\partial h(k)}=0
+\end{equation}
+
+This produces \(M\) equations (one for each FIR coefficient)
+
+
+Rearranging the differentiated equations results in 
+
+\begin{equation}
+    \sum_{j=1}^M A_{kj} h(j) = B_k
+\end{equation}
+
+Where
+\begin{equation}
+    A_{kj} = \sum_{n=1}^{N} x(n-k) x(n-j)
+\end{equation}
+\begin{equation}
+    B_k = \sum_{n=1}^N x(n-k)y(n)
+\end{equation}
+
+\(A_{kj}\) -- measures how the input signal correlates with itself at different time shifts
+
+\(B_k\) -- measures how strongly the input influences the output
+
+\begin{equation}
+    [A][h]=[B]
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item \(A\) -- auto-correlation matrix
+    \item \(h\) -- FIR coefficient vector
+    \item \(B\) -- cross correlation vector
+\end{itemize}
+
+Auto-Correlation Matrix \(A\):
+
+\begin{equation}
+    A = \begin{bmatrix}
+        A_{11} & A_{12} & A_{13} & \cdots & A_{1M}\\
+        A_{21} & A_{22} & {23} & \cdots & A_{2M}\\
+        A_{31} & A_{32} & A_{33} & \cdots & A_{3M}\\
+        \vdots & \vdots &\vdots &\ddots & \vdots\\
+        A_{M1} & A_{M2} & A_{M3} & \cdots & A_{MM}
+    \end{bmatrix}
+\end{equation}
+
+\begin{itemize}
+    \item The matrix is symmetric \(A_{ij} = A_{ji}\).
+\end{itemize}
+
+\end{derivation}
+
+FIR coefficients represent:
+
+\begin{itemize}
+    \item structural compliance
+    \item mount stiffness
+    \item energy transmission paths
+\end{itemize}
+
+\subsection{Transfer Function and a Spring-Damper Model}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/spring_damper.png}
+    \caption{A spring-damper model subjected to an input
+excitation, \(p(t)\)}
+    \label{fig:spring_damper}
+\end{figure}
+
+The spring mass model shown in \autoref{fig:spring_damper} is subjected to input excitation \(p(t)\)  and yields and output of \(q(t)\) 
+
+
+\begin{equation}
+    q(t) = \Delta \tau \sum_{\tau_i = 0}^t h(\tau_i)p(t-\tau _i)
+\end{equation}
+
+\begin{equation}
+    h(t) = \frac{\omega _o}{\sqrt{1-\zeta ^2}} e^{-\zeta \omega_o t} \sin{\left[\omega_o \sqrt{1-\zeta^2}t+\Psi\right]}
+\end{equation}
+\begin{equation}
+    \Psi = \tan{\left[\frac{2\zeta \sqrt{1-\zeta^2}}{1-2\zeta ^2}\right]}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(p(t)\) -- input deceleration at \(t\)
+    \item \(q(t)\) -- output deceleration at \(t\)
+    \item \(h(\tau_i)\) -- finite impulse response coefficient at time \(\tau_i\)
+    \item \(\Delta \tau \) -- fixed time step size
+    
+\end{itemize}
+
+In the S Domain
+
+\begin{figure}[H]
+    \centering
+\begin{ScaledTikz}[\FigureSmallWidth]
+    
+
+    \node[fill = col1!50, draw= col1] (T) at (0,0) {\parbox{2cm}{\centering H(s)\\ Transfer Function}};
+
+    \draw[<-] (T) -- ++(-2,0) node[above] {\(P(s)\)};
+
+    \draw[->] (T) -- ++(2,0) node[above] {\(Q(s)\)};
+\end{ScaledTikz}
+    \caption{Input \(P(s)\), Output \(Q(s)\), and Transfer Function \(H(s)\) in \(S\) Domain}
+    \label{fig:input_output_tf}
+\end{figure}
+
+\begin{equation}
+    H(s) = \frac{Q(s)}{P(s)} = \frac{2\zeta \omega_o s+\omega_o^2}{s^2 +2 \zeta \omega_o s + \omega _o ^2}
+\end{equation}
+
+\begin{equation}
+    \omega_o \text{ (undamped natural frequency)}= \sqrt{\frac{k}{m}}
+\end{equation}
+
+\begin{equation}
+    \zeta \text{ (damping factor)}= \frac{c}{c_o}
+\end{equation}
+
+\begin{equation}
+    c \text{ (critical damping coefficient)}= 2 m \omega _0 
+\end{equation}
+
+Since the output \(q(t)\) is the convolution of \(h(t)\) and \(p(t)\), it can be written in discrete form as:
+
+\begin{equation}
+    \displaystyle q(t) = \Delta \tau \sum^t _{\tau _i = 0} h (\tau _i) p (t-\tau_i)
+\end{equation}
+
+Where
+
+\begin{itemize}
+    \item \(\Delta \tau h(\tau_i)\) is the finite Impulse Repose (FIR) coefficient linking the physical model parameters (K and C) to the digital FIR coefficients used for prediction
+\end{itemize}
+
+\subsubsection{Undamped System (\(\zeta =0\))}
+
+Degenerates into a simple spring-mass model.
+
+FIR Coefficient Formula -- \(h(t)\) becomes a pure sine wave \(h(t) = \omega_o \sin{\left(\omega_o t\right)}\). The FIR coefficient is \(h(m) = \Delta \tau h(t)\)
+
+
+The magnitude of the FIR coefficient is proportional to the time step \(\Delta \tau\)
+
+
+\begin{example}[10 Hz System]
+
+Input: Constant deceleration of -15g.
+
+With a small time step (\(\Delta t = 0.8 ms\)), the peak FIR coefficient magnitude is small (\(0.05 \text{ radians}\)).
+
+The output deceleration \(q(t)\) is a haversine wave with a peak magnitude twice that of the input constant deceleration.
+    
+\end{example}
+
+\subsubsection{Damped system (\(\zeta \neq 0\))}
+
+\begin{example}[10 Hz System]
+
+Input: Constant deceleration of -15g.
+
+The FIR coefficients start with a higher magnitude than the undamped case.
+
+The resulting output response is a "shifted and modified haversine," starting higher due to the damping.
+    
+\end{example}
+
+
+\subsubsection{Damped system -- Constant Input and Triangular Output}
+
+Setup: The system is excited by a constant input, and the desired output is a triangular pulse (same peak and duration as the haversine from previous examples).
+
+Resulting Transfer Function: The transfer function effectively acts as an integrator.
+
+FIR Coefficients: The FIR coefficients become constant in magnitude but with opposite signs on either side of the triangle's midpoint. The magnitude is constant because the integration of a constant input yields a ramp (constant slope). The sign change at the midpoint allows the output to first ramp up and then ramp down.
+
+Key Observation: The magnitude of FIR coefficients for the triangular output (0.032) is less than that for the haversine output (0.05), even though both pulses result in the same total velocity change.
+
+\subsection{Belted and Unbelted Occupant Performance with Air Bag}
+
+\begin{example}[Test Vehicle and Occupant Responses]
+
+Two different trucks were tested in 31 mph rigid barrier impacts.
+
+Truck \#1: A pickup truck with a full-powered air bag and an unbelted occupant.
+
+Truck \#2: An SUV (Sport Utility Vehicle) with a depowered air bag and a belted (3-point) occupant.
+\vspace{\DocBlockSpace}
+
+\textbf{Key Findings:}
+\begin{itemize}
+    \item Stiffness: Truck \#1 is stiffer, with a higher Equivalent Square Wave (ESW) of 17.1g compared to Truck \#2's 14.7g.
+
+    \item Occupant Loads: The unbelted occupant in Truck \#1 experienced a much higher peak torso deceleration (51g) compared to the belted occupant in Truck \#2 (35g). The Dynamic Amplification Factor (DAF) reflects this (3.0 for Truck \#1 vs. 2.4 for Truck \#2).
+
+    \item Reason for Difference: The primary factor is the restraint slack. The unbelted occupant in Truck \#1 flew freely into the air bag, resulting in an effective slack of about 5 inches. The belted occupant in Truck \#2 had almost zero slack. This late engagement in Truck \#1 led to a low ridedown efficiency (7.4\% vs. 49.0\% for Truck \#2).
+
+    \item Steering Column Loading: The higher occupant load in Truck \#1 is correlated with significantly higher forces and moments on the steering column (e.g., Fx of -1937 lb vs. -1261 lb in Truck \#2). This high loading caused the column to stroke and rotate, leading to head-windshield contact.
+
+
+\end{itemize}
+
+Effective Weight \((W_{eff})\) -- From the column loading and torso deceleration, an effective torso weight was calculated for Truck \#1:
+
+\begin{equation*}
+    W_{eff} = \frac{\text{Column Load}}{\text{Torso Decel}} = \frac{1937 lb}{51 g} = 38 lb
+\end{equation*}
+
+This value can be used in simple occupant models for dynamic analysis.
+
+\end{example}
+
+\begin{example}[Truck \#1: Unbelted Occupant with Full-Powered Air Bag]
+
+FIR Model Development:
+
+\begin{itemize}
+    \item Input (\(x\)): Vehicle left rocker panel deceleration.
+
+    \item Output (\(y\)): Left front occupant torso deceleration.
+
+    \item Parameters: Data was window-averaged to reduce points. \(N = 125\) points, \(M \text{(number of FIR coefficients)} = 93\) (75\% of N).
+
+    \item The resulting FIR coefficients (\autoref{fig:fir_coeff}) for the air bag restraint system and knee bolster were computed.
+\end{itemize}
+
+
+\begin{figure}[H]
+    \centering
+    \begin{tabularx}{\FigureLargeWidth}{@{}YY@{}}
+\includegraphics[width=\linewidth]{crash_mech/figures/fir-airbag.png} & \includegraphics[width=\linewidth]{crash_mech/figures/fir_knee_bolster.png} \\
+            Truck \#1: Air Bag Restraint System & Truck \#1: Knee Bolster Restraint System
+    \end{tabularx}
+    \caption{Truck \#1 FIR  Coefficients}
+    \label{fig:fir_coeff}
+\end{figure}
+
+Model Validation:
+
+\begin{itemize}
+    \item The test vehicle pulse (x) was convolved with the derived FIR coefficients to predict the torso output (\(\hat y\))
+
+\end{itemize}
+
+
+
+\begin{figure}[H]
+    \centering
+    \begin{tabularx}{\FigureLargeWidth}{@{}YY@{}}
+\includegraphics[width=\linewidth]{crash_mech/figures/torso_G_1.png} & \includegraphics[width=\linewidth]{crash_mech/figures/femur_G_1.png} \\
+            Truck \#1/Torso G & Truck \#1/Femur G
+    \end{tabularx}
+    \caption{\(\text{Test}(x,y)\), \(\text{Validation}(x, \hat y)\), and FIR Prediction \((x_{TWA}, \hat y_{TWA})\)}
+    \label{fig:test_val_fir}
+\end{figure}
+
+\begin{itemize}
+
+    \item The predicted output was practically identical to the actual test output (\(y\)) (see \autoref{fig:test_val_fir}), validating the FIR model.
+\end{itemize}
+
+
+Filtering and Parameter Extraction:
+
+\begin{itemize}
+    \item The oscillatory FIR coefficients were filtered to extract the underlying signal (\autoref{fig:butterworth_fir}).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/butterwork_fir.png}
+    \caption{Butterworth-Filtered FIR Coefficients of Truck \#1}
+    \label{fig:butterworth_fir}
+\end{figure}
+
+\begin{itemize}
+
+    \item Using the closed-form formulas, the specific stiffness and damping factor for the restraints were estimated (e.g., damping factor for air bag = 0.04).
+\end{itemize}
+
+
+
+Response Prediction using TWA:
+
+\begin{itemize}
+    \item The validated transfer function was used to predict the occupant response when the input was a Trapezoidal Wave Approximation (TWA) of the crash pulse (\autoref{fig:test_val_pre2}).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/test_val_pre_2.png}
+    \caption{Truck \#2: Test, Validation, and Prediction of Torso Response using TWA}
+    \label{fig:test_val_pre2}
+\end{figure}
+
+\begin{itemize}
+
+    \item Result: The predicted peak torso deceleration using TWA (48g) was slightly lower than the test value (51g), showing that a simplified pulse can provide a reasonable but not perfect estimate.
+\end{itemize}
+
+
+
+\end{example}
+
+\subsection{Body Mount and Torso Restant Transfer Functions}
+
+
+In a body-on-frame vehicle the body or cab is fastened to the frame by body mounts 
+
+Type F body mounts (\autoref{fig:type_f}) \begin{itemize}
+    \item Two Butyl rubber bushings (top \& bottom)
+    \item Includes bolt + retainer
+    \item 4 mounts per side + 2 FESM mounts
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/type_f_body_mount.png}
+    \caption{Type F Body Mount}
+    \label{fig:type_f}
+\end{figure}
+
+Type T body mounts (\autoref{fig:type_t}) \begin{itemize}
+    \item Two concentric steel cylinders
+    \item Filled with natural rubber + carbon black
+    \item Operates in shear -- called shear mount
+    \item Inner cylinder can bottom out on outer cylinder
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{crash_mech/figures/type_t_body_mounts.png}
+    \caption{Type T Body Mount}
+    \label{fig:type_t}
+\end{figure}
+
+
+Body mounts are mechanically complex joints that experience multiple forms of loading during a crash (preloading from installation torque, shear forces, axial loads, and bending)
+
+Although it has been suggested that body mounts attenuate the transmission of acceleration from the frame to the body, the exact mechanism of this attenuation requires detailed analysis.
+
+The damping behavior of body mount materials can be understood through force transmissibility (\(T\)) as a function of frequency ratio \(R\) (ratio of excitation frequency to natural frequency).
+
+Steel exhibits very low damping and therefore shows strong resonance at \(R=1\). In contrast, rubber materials provide significantly higher damping:
+
+\begin{itemize}
+    \item For natural rubber, the transmissibility at resonance is approximately \(T\approx 9\), corresponding to a damping factor of about \(\zeta-0.06\). When modified with carbon black for engineering applications, this increases to approximately \(\zeta = 0.1-0.15\).
+    \item For Butyl rubber, the transmissibility is much lower (\(T\approx 2\)), corresponding to a higher damping factor of approximately \(\zeta \approx 0.3\).
+\end{itemize}
+
+These differences in damping play a critical role in how impact loads are transmitted through the vehicle structure.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/f_transmiss.png}
+    \caption{Force Transmissibility as a Function of Damping Factor and Frequency Ratio}
+    \label{fig:f_trans}
+\end{figure}
+
+\subsubsection{Transient Transmissibility}
+
+The ability of a body mount to transmit a crash pulse from the frame to the body is quantified using transient transmissibility (TT), defined as:
+
+\begin{equation}
+    TT = \frac{\text{peak body deceleration}}{\text{peak frame deceleration}}
+\end{equation}
+
+This metric is particularly important in crashworthiness analysis because it directly influences the acceleration environment experienced by occupants. 
+
+The shape and magnitude of the frame pulse are governed by the front rail design, while the body mount stiffness and damping determine how that pulse is transferred to the body.
+
+\begin{example}[Example: Truck F]
+
+\begin{figure}[H]
+    \centering
+\includegraphics[width=\FigureMediumWidth]{crash_mech/figures/truck_f.png}
+    \caption{Type F Body Mount Deformation in Truck \#1 35 mph test}
+    \label{fig:truck_f}
+\end{figure}
+    In a 35 mph rigid barrier test of Truck F, the frame experiences a peak deceleration of approximately -135 g at 7 ms, with a total pulse duration of about 10 ms. The body response reaches its first peak of approximately -35 g at 11 ms, which occurs about 4 ms after the frame peak. From these values, the transient transmissibility is:
+
+
+    \[TT = \frac{35}{135}\approx 0.26\]
+
+    The data used in this analysis were filtered using a second-order Butterworth filter with a cutoff frequency of 100 Hz in accordance with SAE J211.
+\end{example}
+
+
+When the frame input is modeled as a haversine pulse with a duration of 10 ms, the transient transmissibility can be expressed as a function of the body mount natural frequency \(f\) and damping factor \(\zeta\).
+
+\(TT\) increases with both increasing natural frequency and increasing damping. This indicates that stiffer or more heavily damped mounts transmit a larger portion of the crash pulse to the body.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/3D_TT.png}
+    \caption{3-D Plot of \(TT\), a Function of \(f\) and \(\zeta\), Given Haversine with \(\Delta T = 10mx\)}
+    \label{fig:3DTT}
+\end{figure}
+
+\subsubsection{Transfer Functions of Type F and Type T Body Mounts}
+
+The dynamic characteristics of body mounts can be quantified using transfer functions derived from experimental data.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/TT_Body_F.png}
+    \caption{TT of the Body Mount in Truck F}
+    \label{fig:TT_Truck_F}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/FIR_FT.png}
+    \caption{Body Mount FIR Coefficients and K-C Parameters of Trucks F and T}
+    \label{fig:FIR_FT}
+\end{figure}
+
+
+For Truck F (Type F mount), the frame and body acceleration data (\autoref{fig:TT_Truck_F}) are used to compute a transfer function represented by 18 FIR coefficients (with 25 data points). After filtering (100 Hz Butterworth) and curve fitting using a Kelvin (spring-damper) model (\autoref{fig:FIR_FT}), the identified parameters are:
+
+\begin{itemize}
+    \item Natural Frequency: \(f=11.2 Hz\)
+    \item Damping factor: \(\zeta = 0.26\)
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/res_FT.png}
+    \caption{Body response of Truck T with type F Body Mount}
+    \label{fig:res_TF}
+\end{figure}
+
+For Truck T (Type T mount), the same procedure (\autoref{fig:res_TF}) yields:
+
+
+
+\begin{itemize}
+    \item Natural Frequency: \(f=9.6 Hz\)
+    \item Damping factor \(\zeta =0.15\)
+\end{itemize}
+
+
+
+These results are consistent with the material properties, as Type F mounts (Butyl rubber) exhibit higher damping than Type T mounts (natural rubber).
+
+A key application of transfer functions is predicting how a vehicle would respond if its body mounts were changed.
+
+When the Type F transfer function is applied to the frame pulse of Truck T, the predicted body response (Fig. 3.36) shows a significant increase in peak body deceleration from 14 g to 26 g. The corresponding transient transmissibility increases from 0.12 to:
+
+\begin{equation}
+    TT = \frac{26}{110}\approx 0.24
+\end{equation}
+
+This increase is primarily due to the higher damping of the Type F mount, which results in greater transmission of the frame impulse.
+
+\begin{example}[Testing Frame Rail for a Desired Impulse Duration]
+
+The frame crash pulse can be approximated as a haversine pulse, and its duration can be modified by adjusting structural deformation (frame crush).
+
+This is done in two steps:
+\begin{enumerate}
+    \item Use kinematic relationships  to determine displacement from peak deceleration and pulse duration.
+\end{enumerate}
+\begin{center}
+    \includegraphics[width = \FigureMediumWidth]{crash_mech/figures/haversine_frame_crush.png}
+\end{center}
+\begin{enumerate}
+    \item Compute frame crush as the difference between free-flight displacement and pulse-induced displacement.
+\end{enumerate}
+\begin{center}
+    \includegraphics[width = \FigureMediumWidth]{crash_mech/figures/haversine_displacement.png}
+\end{center}
+
+Example results:
+\begin{itemize}
+    \item Truck F: \(\approx 4.8\) in crush
+    \item Truck T: \(\approx 4.2\) in crush
+\end{itemize}
+
+
+To increase Truck T’s pulse duration from 8 ms to 10 ms, the required crush increases to approximately 5 inches.
+\end{example}
+
+\subsection{Torso Restraint Transfer Functions}
+
+In addition to body mounts, occupant restraint systems can also be modeled using transfer functions, where:
+
+\begin{itemize}
+    \item Input = vehicle body (compartment) acceleration
+    \item Output = occupant torso acceleration
+\end{itemize}
+
+This approach allows prediction of occupant response in new vehicle designs.
+
+Truck F exhibits higher initial body acceleration and a stiffer structural response, resulting in higher occupant chest decelerations. In contrast, Truck T has greater crush space and a more rear-loaded pulse (centroid location \(\approx 0.56\)), leading to lower occupant loads.
+
+The left front occupant in Truck F experiences a high chest deceleration (51 g), primarily due to steering column rotation and increased loading. In Truck T, improved restraint design (e.g., dual-stage airbag inflator) reduces chest deceleration.
+
+Although both vehicles exhibit similar ridedown efficiencies (\(\approx 47\%\)), this metric does not directly determine occupant deceleration. Instead, the shape of the restraint force-deflection curve plays a critical role.
+
+Transfer functions for the restraint systems are computed using FIR models with a duration of 150 ms. These are then used to predict occupant responses in different scenarios.
+
+Left front occupant:
+\begin{itemize}
+    \item Predicted response is ~6 g higher than actual
+    \item Difference attributed to steering column loading present in Truck F but not Truck T
+\end{itemize}
+
+Right front occupant:
+\begin{itemize}
+    \item Predicted and actual responses closely match
+    \item No additional external loading (e.g., no steering column interaction)
+\end{itemize}
+
+
+\subsection{Effect of Sled and Barrier Pulses on Occupant Response}
+
+Figure 3.47 shows a comparison between a barrier crash pulse and a sled test pulse for a full-size sedan in a 35 mph impact.
+
+\begin{itemize}
+    \item The sled pulse approximates the barrier pulse reasonably well during the initial phase (up to \(\approx 25 ms\)).
+    \item Beyond this point, the sled pulse fails to capture important features of the barrier pulse, particularly the double-hump structure in acceleration.
+\end{itemize}
+
+To compare the kinematics of the two tests, the sled pulse is integrated with an initial velocity of \(35 mph\), consistent with the barrier test conditions.
+
+Despite differences in pulse shape:
+
+\begin{itemize}
+    \item Both pulses produce the same dynamic crush
+    \item Barrier test:
+\begin{itemize}
+    \item Dynamic crush \(\approx 22.7inches\) at 63 ms
+    \item Centroid time \(\approx 37 ms\)
+    \item Relative centroid location:
+\end{itemize}
+\end{itemize}
+
+\begin{equation}
+    \frac{37}{63}=0.59 > 0.5 \text{ (Indicates a rear-loaded pulse)}
+\end{equation}
+
+
+To further compare the inherent characteristics of the pulses, the barrier pulse is integrated with zero initial velocity, making it directly comparable to the sled test input.
+
+Under this condition:
+
+\begin{itemize}
+    \item The velocity and displacement responses of the barrier and sled pulses match closely, particularly in the region corresponding to the double-hump acceleration.
+\end{itemize}
+
+\begin{note}
+    \centering Even when velocity and displacement histories are nearly identical, the acceleration time history (pulse shape) can still differ significantly.
+\end{note}
+
+Although sled and barrier tests may produce similar global kinematic responses (velocity and displacement), the difference in acceleration pulse shape can lead to different occupant responses.
+
+To investigate this, a transfer function approach is used:
+\begin{enumerate}
+    \item Compute the restraint transfer function from a barrier test
+    \item Use this transfer function to predict occupant response under a sled pulse input
+\end{enumerate}
+
+The driver (left front occupant) chest deceleration from the barrier test is shown in Fig. 3.49.
+
+Using:
+\begin{itemize}
+    \item Input: vehicle compartment (rocker panel) acceleration
+    \item Output: occupant chest acceleration
+\end{itemize}
+
+
+an FIR-based transfer function is computed
+
+To validate the transfer function model:
+
+\begin{itemize}
+    \item The barrier crash pulse is convoluted with the FIR coefficients
+    \item The resulting predicted chest deceleration is compared with the measured test data
+\end{itemize}
+
+The validation shows that predicted and measured chest responses match closely
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/sled_barrier_chest_comp.png}
+    \caption{Chest g Comparisons between the FIR Model and Barrier Test}
+    \label{fig:chest_comp}
+\end{figure}
+
+
+The validated transfer function is then used to predict the occupant response under a sled test pulse.
+
+Predicted Response Characteristics (\autoref{fig:barr_fir})-- The chest deceleration exhibits a double-hump profile. Peak values:
+
+\begin{itemize}
+    \item First peak \(\approx 53 g\)
+    \item Second peak \(\approx 52 g\)
+\end{itemize}
+
+Comparison to Barrier Test
+Barrier test peaks:
+\begin{itemize}
+    \item First peak \(\approx 43 g\)
+    \item Second peak \(\approx 45 g\)
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/barr_FIR.png}
+    \caption{Barrier and FIR Model Chest g}
+    \label{fig:barr_fir}
+\end{figure}
+
+
+\subsection{Applications}
+
+Development of restraint systems using sled tests -- Torso and knee restraint transfer functions are obtained from sled or component tests. These are then convoluted with the vehicle crash pulse from full frontal barrier tests to predict occupant response.
+
+Prediction of head deceleration with next transfer functions -- Torso deceleration (input) is convoluted with the neck transfer function to obtain head deceleration. Accuracy requires similar test conditions (dummy, belts, airbags) between where the transfer function is developed and applied.
+
+Prediction of fuel tank motion in an angular barrier impact -- Assuming sufficient friction, the fuel tank and straps move as one unit. A transfer function is developed using frame rail acceleration (input) and fuel tank strap acceleration (output). This is then used with frame rail data from a 30° angular impact (31 mph) to predict tank motion.
+
+\begin{itemize}
+    \item Displacement \(\approx 2.0\) in (35 mph perpendicular)
+    \item Displacement \(\approx 1.8\) in (31 mph at \(30^\circ\) angular)
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/30deg_barr.png}
+    \caption{31 MPH \(30^\circ\) Right Angular Barrier Test}
+    \label{fig:31mph_30deg}
+\end{figure}
+
+\subsection{Response Inverse Filtering (RIF)}
+
+This section develops a method to predict input signals from output signals using two complementary approaches:
+
+\begin{itemize}
+    \item Finite Impulse Response (FIR) for forward prediction.
+    \item Response Inverse Filtering (RIF) for backward prediction.
+\end{itemize}
+
+The primary purpose of FIR is twofold:
+
+\begin{itemize}
+    \item It is used to predict the output response from a known input excitation.
+    \item It is used to characterize the system’s dynamic properties, such as stiffness and damping, through the derived impulse response.
+\end{itemize}
+
+In the context of body mount systems in vehicle crash analysis:
+
+\begin{itemize}
+    \item The input signal \(x_n\) represents the frame acceleration
+    \item The output signal \(y(n)\) represents the body (cab) acceleration.
+\end{itemize}
+
+The physical system behaves like a low-pass filter, meaning:
+\begin{itemize}
+    \item High-frequency components present in the frame acceleration are attenuated before reaching the body.
+    \item The body response is therefore smoother and more stable than the frame response.
+\end{itemize}
+
+When performing forward prediction (frame → body) using FIR:
+
+\begin{itemize}
+    \item The resulting body acceleration is filtered and smoothed.
+    \item The process is stable and produces physically realistic results, consistent with measured data.
+\end{itemize}
+
+When attempting reverse prediction (body → frame) using FIR directly:
+
+\begin{itemize}
+    \item The system behaves like an amplifier rather than a filter.
+    \item High-frequency components are artificially amplified, leading to oscillatory behavior.
+    \item The computed FIR coefficients become very large in magnitude, often several orders higher than in forward prediction.
+    \item This instability arises because the input and output signals are not independent, but are physically linked through system dynamics.
+\end{itemize}
+
+
+To overcome this limitation, Response Inverse Filtering (RIF) is introduced:
+
+\begin{itemize}
+    \item RIF provides a stable and accurate method for backward prediction.
+    \item It avoids the amplification problem seen in direct FIR inversion.
+    \item It enables reliable computation of the required input (frame pulse) from a desired output (body pulse).
+\end{itemize}
+
+\begin{derivation}[Forward Prediction using FIR]
+
+The convolution equation (Eq. 3.19) expresses output as a function of input and FIR coefficients.
+
+\begin{equation}
+    \hat{y}(n) = \sum_{m=1}^M h(m) \, x(n-m)
+\end{equation}
+
+where:
+\begin{itemize}
+    \item $\hat{y}(n)$: estimated output at time index $n$,
+    \item $h(m)$: finite impulse response (FIR) coefficients for $m = 1, 2, \dots, M$,
+    \item $x(n-m)$: input signal at time index $n-m$,
+    \item $M$: number of FIR coefficients.
+\end{itemize}
+
+The convolution can also be written in matrix form
+
+\begin{equation}
+    [H][X] = [Y]
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item \([X]\) -- input vector
+    \item \([H]\) -- transfer function matrix constructed from \(h(m)\)
+    \item \([Y]\) --  output vector
+\end{itemize}
+\begin{equation}
+\begin{array}{c}
+     N=9, M=5: [H]^{N\times N}[H]^{N\times 1}=[Y]^{N\times 1}\\
+     \begin{bmatrix}
+         h(1) & .000 & .000 & .000 & .000 & .000 & .000 & .000 & .000 \\
+         h(2) & h(1) & .000 & .000 & .000 & .000 & .000 & .000 & .000\\
+         h(3) & h(2) & h(1) & .000 & .000 & .000 & .000 & .000 & .000 \\
+         h(4) & h(3) & h(2) & h(1) & .000 & .000 & .000 & .000 & .000 \\
+         h(5) & h(4) & h(3) & h(2) & h(1) & .000 & .000 & .000 & .000 \\
+         .000 & h(5) & h(4) & h(3) & h(2) & h(1) & .000 & .000 &  .000 \\
+         .000 & .000 & h(5) & h(4) & h(3) & h(2) & h(1) & .000 &  .000 \\
+         .000 &  .000 & .000 & h(5) & h(4) & h(3) & h(2) & h(1) & .000 \\
+         .000 & .000 &  .000 & .000 & h(5) & h(4) & h(3) & h(2) & h(1) \\
+     \end{bmatrix} 
+     \begin{bmatrix}
+         X(1) \\ X(2) \\ X(3) \\ X(4) \\ X(5) \\ X(6) \\ X(7) \\ X(8) \\ X(9) \\
+     \end{bmatrix} = \begin{bmatrix}
+         Y(1) \\ Y(2) \\ Y(3) \\ Y(4) \\ Y(5) \\ Y(6) \\ Y(7) \\ Y(8) \\ Y(9) \\
+     \end{bmatrix}
+\end{array}
+\end{equation}
+
+matrix \([H]\) is formed by sliding FIR coefficients row by row.  The matrix is banded meaning
+
+\begin{itemize}
+    \item non-zero values only exist near the diagonal
+    \item The remaining elements are zero
+    
+\end{itemize}
+
+\end{derivation}
+
+\begin{derivation}[Inverse Filtering (IF)]
+
+Since \([H]\) cannot be inverted a new approach is needed to compute input from the output.
+
+The matrix \([H]\) is expanded from \(N\times N\) to  \((N+M-1)\times N\) matrix
+
+This is done by continuing to slide FIR coefficients downward unit \(h(M)\) to the last row
+
+This results in \(Y(M)\) increasing in size to \((N+M+-1)\times 1\)
+
+\begin{equation}
+\begin{array}{c}
+     N=9, M=5, (N+M-1)=13: [H]^{N+M-1\times N}[H]^{N\times 1}=[Y]^{N+M-1\times 1}\\
+     \begin{bmatrix}
+         h(1) & .000 & .000 & .000 & .000 & .000 & .000 & .000 & .000 \\
+         h(2) & h(1) & .000 & .000 & .000 & .000 & .000 & .000 & .000\\
+         h(3) & h(2) & h(1) & .000 & .000 & .000 & .000 & .000 & .000 \\
+         h(4) & h(3) & h(2) & h(1) & .000 & .000 & .000 & .000 & .000 \\
+         h(5) & h(4) & h(3) & h(2) & h(1) & .000 & .000 & .000 & .000 \\
+         .000 & h(5) & h(4) & h(3) & h(2) & h(1) & .000 & .000 &  .000 \\
+         .000 & .000 & h(5) & h(4) & h(3) & h(2) & h(1) & .000 &  .000 \\
+         .000 &  .000 & .000 & h(5) & h(4) & h(3) & h(2) & h(1) & .000 \\
+         .000 & .000 &  .000 & .000 & h(5) & h(4) & h(3) & h(2) & h(1) \\
+         .000 &.000 & .000 &  .000 & .000 & h(5) & h(4) & h(3) & h(2) \\
+         .000 & .000 &.000 & .000 &  .000 & .000 & h(5) & h(4) & h(3)\\
+         .000 & .000 & .000 &.000 & .000 &  .000 & .000 & h(5) & h(4) \\
+         .000 & .000 & .000 & .000 &.000 & .000 &  .000 & .000 & h(5)\\
+     \end{bmatrix} 
+     \begin{bmatrix}
+         X(1) \\ X(2) \\ X(3) \\ X(4) \\ X(5) \\ X(6) \\ X(7) \\ X(8) \\ X(9) \\
+     \end{bmatrix} = \begin{bmatrix}
+         Y(1) \\ Y(2) \\ Y(3) \\ Y(4) \\ Y(5) \\ Y(6) \\ Y(7) \\ Y(8) \\ Y(9) \\ Y(10) \\ Y(11) \\ Y(12) \\Y(13) \\
+     \end{bmatrix}
+\end{array}
+\end{equation}
+
+The matrix becomes non-square so direct inversion is still impossible but serves to transfer the output \([Y]\) into input \([X]\)
+
+\begin{equation}
+    [H][X]=[Y]
+\end{equation}
+\begin{equation}
+    [H]^T[H][X]= [H]^T[Y]
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item \([H]^T[H]\) is a square matrix with an order of \(N\times N\) it can then be inverted provided the matrix i non-singular
+\end{itemize}
+\begin{equation}
+    [X] = ([H]^T[H])^{-1}[H]^T [Y]
+\end{equation}
+Then let \([IF]\) be the inverse filtering matrix defining as:
+
+\begin{equation}
+    [IF]=([H]^T[H])[H]^T
+\end{equation}
+\begin{equation}
+    [X]^{N\times 1}=[IF]^{N\times (N+M-1)} [Y]^{(N+M-1)\times1}
+\end{equation}
+\end{derivation}
+
+\begin{example}[Forward FIR: \( \begin{bmatrix}
+    X
+\end{bmatrix} \rightarrow \begin{bmatrix}
+    Y
+\end{bmatrix} \) using \(\begin{bmatrix}
+    H
+\end{bmatrix} \)]
+    
+
+
+The accelerometer data of the from frame rail and the rocker panel and B-pillar of a truck in a 31mph rigid barrier test were recorded.
+
+Using the time convolution and least square error method the transfer function \([H]\) can be computed.  Shown in 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/frame_body_H.png}
+    \caption{\([H](x\rightarrow y): N=35, M=29, \Delta t=2.8ms\)}
+    \label{fig:frame_body_H}
+\end{figure}
+
+The validation of this transfer function is shown in: 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/frame_body_pulse.png}
+    \caption{Validation of \([H]\) Transferring Frame Pulse to Body Pulse}
+    \label{fig:frame_body_pulse}
+\end{figure}
+
+Since the predicted output is almost identical to the output even through M is only \(~83\%\) of N the transfer function is considered accurate and validated
+
+\end{example}
+
+\begin{example}[Forward FIR: \( \begin{bmatrix}
+    X
+\end{bmatrix} \rightarrow \begin{bmatrix}
+    Y
+\end{bmatrix} \) using \(\begin{bmatrix}
+    H
+\end{bmatrix} \)]
+ Since \([H]\) is a non-square matrix it cannot be inverted directly.
+
+ But using the same test data and time convolution principle the transfer function \([H]'\) is s found allowing \([Y]\) (body pulse) to be transformed into \([X]\) (frame pulse)
+
+ \begin{figure}[H]
+     \centering
+     \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/h_prime_y_x.png}
+     \caption{Validation of \([H]'\) Transferring Body (y) Pulse to Frame (x) Pulse}
+     \label{fig:h_prime}
+ \end{figure}
+
+ Prediction is poor at early times (\(<10\) ms).
+
+ FIR coefficients are:
+
+ \begin{itemize}
+     \item Extremely large (~1000× larger).
+     \item Produce oscillatory behavior.
+ \end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/h_prime.png}
+    \caption{\([H]'(y\rightarrow x): N=35, M=29, \Delta t=2.8ms\)}
+    \label{fig:h_prime_tf}
+\end{figure}
+
+Direct backward FIR behaves like an unstable amplifier.
+
+ \end{example}
+
+ \begin{example}[Transferring \(\begin{bmatrix}
+     Y
+ \end{bmatrix}\) to \(\begin{bmatrix}
+     X
+ \end{bmatrix}\) using \(\begin{bmatrix}
+     IF
+ \end{bmatrix}\)]
+     After having the forward transfer function matrix \([H]\) which transfers the input \([X]\) to output \([Y]\) the inverse filtering matrix \([IF]\) can be used to transfer \([Y]\) to \([X]\)
+
+     The predicted \([X]\) using the \([IF]\) matrix is shown using:
+
+     \begin{figure}[H]
+         \centering
+         \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/if_tf.png}
+         \caption{Validation of \([IF]\), \(N=93\), \(M=80\), \(\Delta t=1.28ms\)}
+         \label{fig:if_tf}
+     \end{figure}
+
+     The prediction is a bit off after 30ms  but is not a concern because the variation in vehicle frame crush from the second integral of the frame pulse is about \(5\%\) (1 inch difference out of dynamic crush of 20 inches)
+
+     This is less than the test variation of about \(10\%\) for a high speed 31 mph crash test. 
+
+     the \([IF]\) matrix used for inverse filtering is:
+
+     \begin{figure}[H]
+         \centering\includegraphics[width=\FigureMediumWidth]{crash_mech/figures/if_func.png}
+         \caption{\([IF]\) Function: \(N=35, M=29, \Delta t= 2.8ms\)}
+         \label{fig:if_func}
+     \end{figure}
+ \end{example}
+
+
+FIR works well for forward prediction but fails for reverse prediction.
+
+Direct inversion of FIR leads to instability and amplification.
+RIF provides a stable and accurate method for backward prediction.
+
+The inverse filtering matrix [IF]:
+Avoids singularity issues.
+Produces physically realistic results.
+
+RIF is especially useful in vehicle crash design, where:
+Desired occupant response (body pulse) is known.
+
+Required structural response (frame pulse) must be determined.

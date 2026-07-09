@@ -1,0 +1,239 @@
+\section{Suspension and Chassis}
+
+A vehicle’s suspension system must be selected early in the ideation and packaging phase, because it directly affects vehicle architecture, interior space, tire clearance, and dynamic performance.
+
+Every suspension system is designed to:
+
+\begin{enumerate}
+    \item Provide ride comfort to occupants
+
+    \item Keep all four tires in contact with the road for maximum traction and handling
+\end{enumerate}
+
+
+Balancing these two goals is the core engineering challenge.
+
+\subsection{Key Design Considerations}
+
+Heavy Load Carrying -- Trucks and SUVs may prioritize payload capacity.
+
+Travel \& Articulation -- Off-road vehicles require long suspension travel.
+
+Handling -- Sports cars demand precise geometry control.
+
+Comfort -- Luxury vehicles emphasize smooth ride quality.
+
+Cost -- Economy vehicles often use simpler, cheaper systems.
+
+Package Constraints -- Space limitations influence system selection.
+
+\subsection{The “Jounce and Turn” Envelope}
+
+Before finalizing packaging, engineers establish jounce (vertical wheel travel) and steering sweep envelopes.
+
+
+\begin{itemize}
+    \item Full Jounce → Suspension fully compressed
+
+    \item Full Lock → Maximum steering angle
+\end{itemize}
+
+
+These define the swept volume of the tire and ensure:
+
+\begin{itemize}
+    \item No interference with bodywork or structure
+
+    \item Proper clearance to floor and suspension components
+
+\end{itemize}
+
+
+Full jounce and full steering lock don’t always occur simultaneously, but both are critical conditions.
+
+\subsection{Primary Suspension Elements}
+
+Springs -- support vehicles weight and absorb road impacts 
+
+\begin{itemize}
+    \item Types of springs -- coil springs, leaf springs, torsion bars, and air springs (airbags)
+\end{itemize}
+
+Dampers (Shock Absorbers) --Control spring oscillation and prevent excessive bouncing.
+
+Mechanism (Geometry Control) -- Controls wheel motion and alignment during travel.
+
+\subsection{Applications}
+
+Truck / Off-Road Vehicles -- Long travel, high articulation to support Heavy-duty components so they are often solid axle designs
+
+Sports / Race Cars --  Geometry precision is critical so the Suspension built around ideal pivot points and handling prioritized over packaging ease
+
+Economy Vehicles / Golf Carts -- Lowest cost solutions and try to  remain simple and compact\
+
+\subsection{Pitch yaw and Roll}
+
+These are rotational responses of a vehicle around its center of gravity (CG):
+
+\begin{itemize}
+    \item Pitch -- Forward/backward rotation (acceleration \& braking)
+
+    \item Yaw -- Rotation around vertical axis (turning)
+
+    \item Roll -- Side-to-side tilt (cornering)
+\end{itemize}
+
+They are caused by inertia.
+
+The best methods to Minimize Them:
+
+\begin{itemize}
+    \item Reduce overall vehicle mass
+
+    \item Keep mass low and centralized
+
+    \item Minimize the polar moment of inertia
+\end{itemize}
+
+
+Once aerodynamics and major components are fixed, further control is achieved through:
+
+\begin{itemize}
+    \item Suspension geometry
+
+    \item Spring and damper tuning
+
+    \item Anti-roll bars
+
+    \item Tire selection
+\end{itemize}
+
+
+\subsection{Suspection Types}
+
+From a vehicle design and packaging perspective, understanding why a suspension type is selected is just as important as knowing how it works.
+
+Designers don’t need to master detailed kinematics — but they must understand how wheel motion during jounce (upward travel) and rebound (downward travel) affects:
+
+\begin{itemize}
+    \item Wheelhouse size
+    \item Fender height
+    \item Floor clearance
+    \item Interior packaging
+    \item Overall vehicle proportions
+\end{itemize}
+
+Non-Independent Suspension -- Both wheels on the same axle are connected by a rigid beam or housing. When one wheel moves, the other is affected.
+
+Independent Suspension -- Each wheel moves independently of the other on the same axle. When one wheel hits a bump, the opposite wheel is unaffected.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{H_point/figures/non_ind_sys.png}
+    \caption{Non-Independent Systems \cite{stewart2017fundamentals}}
+    \label{fig:n-ind-sys}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{H_point/figures/ind_sys.png}
+    \caption{Independent Systems \cite{stewart2017fundamentals}}
+    \label{fig:ind-sys}
+\end{figure}
+
+\subsubsection{Solid Axle Suspension (Non-Independent)}
+
+Rigid axle connects left and right wheels. Motion of one wheel affects the other.
+
+
+Live Axle -- contains differential and driveshafts
+Beam Axle -- non-driven rigid axle
+
+Applications -- Trucks, Utility Vehicles, Extreme off-road SUVs
+
+Advantages -- High load capacity, long articulation, durable and strong, consistent ground clearance, and low cost
+
+Disadvantages -- high unsprung mass, reduced handling precision and lower ride comfort
+
+
+Packaging Notes:
+\begin{itemize}
+    \item Allow $\geq 150\,\text{mm}$ jounce travel (front live axle)
+    \item Engine mounted high to clear axle
+    \item Higher hood and driver H-point required
+    \item Leaf springs require long rear overhang
+\end{itemize}
+
+Tires remain perpendicular to axle centerline
+
+Minimal camber change during load or roll
+
+\subsubsection{Trailing Arm Suspension (Independent)}
+
+Wheel attached to arm pivoting about a forward-mounted axis.
+
+Common Variants: 
+\begin{itemize}
+    \item Trailing arm + coil springs
+    \item Trailing arm + torsion bars
+    \item Semi-trailing arm
+    \item Twist beam (torsion beam)
+\end{itemize}
+
+Applications -- small and compact vehicles
+
+Advantages -- Efficient packaging, Space for spare tire, Minimal camber change under load, and Low rear floor possible (torsion bars)
+
+Disadvantages -- Lateral flex during cornering and Limited camber control (except semi-trailing)
+
+Camber nearly constant at curb and GVW
+
+Semi-trailing arm introduces controlled camber gain in roll
+
+\subsubsection{Strut Suspension Systems (Independent)}
+
+MacPherson Strut (Front) -- Strut incorporates steering axis into suspension member.
+
+\begin{itemize}
+    \item Applications -- Passenger cars and transverse engine layouts
+    \item Advantages -- simple, lightweight, cost-effective and good packaging with FWD layouts
+    \item Disadvantages --  Requires tall fender (spring above tire) and Limited camber control compared to SLA
+\end{itemize}
+
+
+
+Chapman Strut (Rear)  -- Rear version without steering function
+
+\begin{itemize}
+    \item Lightweight and inexpensive
+    \item Efficient packaging
+\end{itemize}
+
+\subsubsection{SLA (Short-Long Arm) / Double Wishbone}
+
+Upper and lower control arms manage wheel motion precisely.
+
+Applications -- high-performance cars, luxury vehicles, and SUVs (often front)
+
+Advantages -- precise camber control, maintains tire compact patch in roll and superior handling
+
+Disadvantages -- more complex, packaging challenges at inner pivots, and higher cost
+
+Spring Options -- coil-over shock, torsion bar, leaf spring
+
+
+%--------------------------------------------------
+
+\subsubsection{Multi-Link Suspension (Rear Independent)}
+
+Multiple control arms independently control wheel geometry.
+
+Applications -- luxury and performance vehicles
+
+Advantages -- Optimized camber gain in roll, Excellent ride-handling balance, and Fine-tuned geometry control
+
+Camber increases as vehicle loads
+
+Controlled camber gain during cornering maintains contact patch
+

@@ -1,0 +1,499 @@
+\section{Design for Vehicle and Styling Integration}
+
+Previous chapters considered individual design conditions: bending, torsion, crashworthiness, vibration
+
+This chapter focuses on creating a new body structure concept that meets all requirements
+
+Objective: Lightest body structure meeting all requirements (topology problem)
+
+Structure must fit within vehicle component envelope and external styling surface
+
+\subsection{Designing the Best Body Structure}
+
+Objective: Determine best spatial arrangement of structural elements (minimizing mass)
+
+Decision Variables: Layout, shape and size of structural elements
+
+Constraints:
+    \begin{enumerate}
+        \item Meet all structural requirements (strength, stiffness, energy absorption)
+        \item Meet spatial constraints from vehicle packaging and exterior surface
+    \end{enumerate}
+
+Vehicle packaging and styling constraints are often negotiable (soft constraints)
+
+Body designers need to understand constraint origins and how to exploit them
+
+\subsection{Vehicle Layout Sequence}
+
+\begin{enumerate}
+    \item Establish occupant package (seating, entry egress, vision)
+    \item Establish ground relation to occupants
+    \item Locate subsystems mandated by government standards (e.g., bumper location)
+    \item Locate remaining subsystems for functionality
+    \item Enclose vehicle in exterior body surface defined by styling and aerodynamics
+\end{enumerate}
+
+\subsection{Side-view Vehicle Layout}
+
+Begin with occupant orientation in comfortable configuration
+
+Seating package based on statistical sample (95\% population envelope)
+
+Chair height (FCH) selection determines seating reference point (SRP) at hip
+
+Relationship between chair height and ball of foot position:
+        \begin{equation}
+            BOF = 913.6 + 0.6723(FCH) - 0.001956(FCH)^2
+        \end{equation}
+        where 
+        \begin{itemize}
+            \item FCH = Front chair height (mm) (\(170 mm\:<\:FCH\:<\:455 mm\))
+        \end{itemize}
+
+Torso oriented at approximately \(26^\circ\) from vertical for comfort
+
+Rear seat SRP slightly higher than front, knee room establishes package
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/fnt_seat_pos.png}
+    \caption{Setting up most compact vehicle length: Front seat position\cite{malen_fundamentals_2011}}
+    \label{fig:fnt_pos}
+\end{figure}
+
+
+Tire size selected based on preliminary mass estimate
+
+Tire positioned with minimum fore-aft clearance from driver's foot
+
+Rear wheel positioned close to rear occupant considering suspension travel
+
+Powertrain oriented in fore-aft position (front-wheel-drive shown)
+
+Front determined by crush space for crashworthiness
+
+Rear space determined by cargo or rear crashworthiness requirements
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/cmp_veh_len.png}
+    \caption{Setting up most-compact vehicle length: Overall length\cite{malen_fundamentals_2011}}
+    \label{fig:cmp_veh_len}
+\end{figure}
+
+Ground clearance considerations:
+\begin{itemize}
+    \item Coordinate system fixed to vehicle body, ground line "moves" relative to body
+    \item Four suspension conditions: Design, Curb, Jounce, Rebound
+    \item Primary ground clearance requirement: ~57mm for passenger cars
+    \item Other clearance conditions: departure angles, curbs, break-over ramp, wash rack, bumper height
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/side_pck.png}
+    \caption{Preliminary side-view package,\cite{malen_fundamentals_2011}}
+    \label{fig:side_pck}
+\end{figure}
+
+\subsection{Front-view Vehicle Layout}
+
+Three criteria for minimum vehicle width:
+    \begin{enumerate}
+        \item Width required to seat occupants abreast comfortably
+        \item Width required to package powertrain
+        \item Width required for rollover stability
+    \end{enumerate}
+
+Largest width requirement determines most compact package
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/cmp_veh_wid.png}
+    \caption{Setting up most-compact vehicle width\cite{malen_fundamentals_2011}}
+    \label{fig:cmp_veh_wid}
+\end{figure}
+
+\begin{enumerate}
+    \item Occupant seating width:
+    \begin{itemize}
+        \item Based on probability distribution of combined shoulder room
+        \item 99th percentile torso dimensions: shoulder width ~493mm, hip width ~411mm
+        \item Two-passenger vehicle: ~1200mm shoulder room needed including clothing and controls
+    \end{itemize}
+    
+    \item Powertrain packaging width:
+    \begin{itemize}
+        \item Cross-car distance between wheels must accommodate:
+        \begin{itemize}
+            \item Powertrain width
+            \item Two motor compartment side rails
+            \item Clearance between rail and powertrain (assembly clearance)
+            \item Tire envelope during turning (including chains if used)
+        \end{itemize}
+        \item For transverse front-wheel drive, often determines minimum vehicle width
+        \item Turn diameter requirement affects tire envelope
+        \item  Inside turn angle geometry
+    \begin{equation}
+        \theta = \tan^{-1} \left( \frac{2l}{D - 2t} \right)
+    \end{equation}
+    \item where 
+    \begin{itemize}
+        \item $\theta$ = turn angle
+        \item $l$ = wheelbase
+        \item $D$ = turn diameter
+        \item $t$ = track width
+    \end{itemize}
+    \end{itemize}
+    
+    \item Rollover stability width:
+    \begin{itemize}
+        \item Rollover threshold depends on track width
+
+    \begin{equation}
+        t = 2h \left( \frac{a}{g} \right)
+    \end{equation}
+    \item where 
+    \begin{itemize}
+        \item $h$ = CG height
+        \item $a$ = lateral acceleration
+        \item $g$ = gravity
+    \end{itemize}
+
+        \end{itemize}
+\end{enumerate}
+
+\begin{note}
+    \centering Passenger cars: $1.25 < (a/g) < 1.50$
+\end{note} 
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{body_design/Figures_body/fnt_pck.png}
+    \caption{Consolidated package: Front view \cite{malen_fundamentals_2011}}
+    \label{fig:fnt_pck}
+\end{figure}
+
+\subsection{Plan-view Vehicle Layout}
+
+\begin{itemize}
+    \item Vision needs impose constraints on upper structure
+    \item Vision obscuration limits for pillars:
+    \begin{itemize}
+        \item A pillar: 6° maximum binocular obscuration
+        \item B pillar: 0° maximum binocular obscuration
+    \end{itemize}
+    \item Forward and rearward vision constraints limit roof headers, cowl, and C pillars
+    \item Includes structural section, trim, and door frame in obscuration calculation
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/plan_view_pck.png}
+    \caption{Consolidated package: Plan view\cite{malen_fundamentals_2011}}
+    \label{fig:pln_view_pck}
+\end{figure}
+
+\subsection{Exterior Body Surface}
+
+\begin{itemize}
+    \item Outer surface defined by vehicle styling and aerodynamics
+    \item Basic styling proportions influence body structure packaging
+\end{itemize}
+
+\subsection{Basic Proportions for Styling}
+
+\begin{itemize}
+    \item Fore-aft wheel location affects visual appearance:
+    \begin{itemize}
+        \item Wheels equally distant from visual center: static appearance
+        \item Wheels unequally distant: dynamic appearance (desirable)
+    \end{itemize}
+    \item May increase wheelbase beyond tightest package, affecting bending moments
+    \item Track and tire size affect visual firmness of stance
+    \item Engineering requirements may lack desired visual firmness
+    \item Larger tires and track challenge structural section packaging
+    \item Wheel opening relationships:
+    \begin{itemize}
+        \item Tight wheel openings desirable (maximum 50mm side-view gap)
+    \end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/style_const_fnt_end.png}
+    \caption{Styling constraints on front end \cite{malen_fundamentals_2011}}
+    \label{fig:style_const_front_end}
+\end{figure}
+
+\subsection{Aerodynamics}
+
+Aerodynamic drag force:
+        \begin{equation}
+            F_D = AC_D \frac{\rho V^2}{2}
+        \end{equation}
+
+10\% increase in CDA results in ~2\% reduction in fuel economy (midsize cars)
+
+Drag coefficient estimation from visual characteristics:
+        \begin{equation}
+            C_D = 0.16 + 0.0095 \Sigma
+        \end{equation}
+        where 
+        \begin{itemize}
+            \item $\Sigma$ = sum of ratings for nine visual characteristics (\(9 < \Sigma < 39\))
+        \end{itemize}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/body_aero.png}
+    \caption{Influence of body shape on aerodynamics \cite{malen_fundamentals_2011}}
+    \label{fig:body_aero}
+\end{figure}
+
+Trade-off example: Motor compartment rail shape
+
+Straight rail perpendicular to barrier: efficient crush structure but poor aerodynamics
+
+Semicircular shape: good aerodynamics but inefficient bending collapse
+
+Requires balance between structural mass and drag force
+
+
+\subsection{Spacial Constraints ("pinch points") on Body Structure from Vehicle Layout and Exterior Surface}
+
+ Motor compartment midrail in plan view:
+    \begin{itemize}
+        \item Between powertrain (inside) and tire envelope (outside)
+        \item Outboard of radiator at front end
+        \item Limits section width and shape
+        \item Straight rail with square section desirable for energy absorption
+    \end{itemize}
+    
+Motor compartment midrail in side view:
+    \begin{itemize}
+        \item At bumper height at front
+        \item Above drive shaft envelope in full jounce
+        \item Between floor and ground clearance plane at rear
+        \item Imposes arched shape rather than straight section
+    \end{itemize}
+    
+Motor compartment upper rail:
+    \begin{itemize}
+        \item Within exterior surface (often highly curved for styling/aero)
+        \item Straight shape desirable for energy absorption
+        \item Constrained by exterior surface (top) and strut (bottom)
+    \end{itemize}
+    
+Floor pan cross member shape:
+    \begin{itemize}
+        \item Swept up at tunnel for exhaust/drive shaft clearance
+        \item Under seat for seat packaging
+        \item Straight shape most desirable
+    \end{itemize}
+    
+Rocker height:
+    \begin{itemize}
+        \item Bottom: ground clearance plane
+        \item Top: passenger step-over height
+        \item Outboard: exterior surface
+        \item Inboard: foot room
+    \end{itemize}
+    
+Rear compartment rail shape in side view:
+    \begin{itemize}
+        \item Rear: bumper height
+        \item Fuel fill tube accommodation (arching rail)
+        \item Under rear seat sweep downward
+        \item Imposes arched shape
+    \end{itemize}
+    
+Rear compartment rail sections:
+    \begin{itemize}
+        \item Top: load floor
+        \item Bottom: rear suspension link travel
+        \item Outboard: wheel envelope
+        \item Inboard: exhaust or spare tire
+    \end{itemize}
+    
+Greenhouse pillars:
+    \begin{itemize}
+        \item Vision obscuration and styling constraints
+        \item Includes structural pillar, door seals, window frame, interior trim
+    \end{itemize}
+
+Roof perimeter members:
+    \begin{itemize}
+        \item Upward vision constraints on front/rear roof headers
+        \item Roof side rails constrained by head clearance and body surface
+    \end{itemize}
+    
+Side frame beams:
+    \begin{itemize}
+        \item Constrained by door opening line from entry requirements
+        \item Lower C pillar: front surface by rear door opening, rear surface by rear tire
+    \end{itemize}
+    
+Hinge pillar outer plane:
+    \begin{itemize}
+        \item Smooth transition from A pillar to hinge pillar outer surface
+        \item Coordination of styling surface and door hinge construction
+    \end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/mot_comp_const.png}
+    \caption{Motor compartment constraints \cite{malen_fundamentals_2011}}
+    \label{fig:mot_comp_const}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/flr_const.png}
+    \caption{Floor pan constraints}
+    \label{fig:flr_const}
+\end{figure}
+
+\subsection{Body Structure Topology}
+
+Load path must support equilibrium for each major load case
+
+External loads reacted by chain of internal forces without excessive deflection
+
+Most efficient topology: structural members fully stressed (axial beams, shear panels)
+
+Spatial constraints prevent ideal load path, introducing bending
+
+Bending results in greater structure mass
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/top_loads.png}
+    \caption{Topology defining loads which establish load paths \cite{malen_fundamentals_2011}}
+    \label{fig:top_loads}
+\end{figure}
+
+\begin{example}[Underbody Topology Alternatives]
+
+Three typical options:
+    \begin{enumerate}
+        \item Extended longitudinal
+        \item Split longitudinal
+        \item Full longitudinal
+    \end{enumerate}
+Each provides load path for fore-aft and vertical bumper loads
+
+Each meets vehicle spatial constraints
+
+Balance between section sizing and vehicle spatial needs
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{body_design/Figures_body/alt_undr_bdy.png}
+    \caption{Alternative layout of underbody structure \cite{malen_fundamentals_2011}}
+    \label{fig:alt_underbody}
+\end{figure}
+
+\end{example}
+
+Common motor compartment transition topologies:
+\begin{enumerate}
+    \item Extended longitudinal: Midrail extended under floor to number three cross member
+    \item Full longitudinal: Longitudinal rail extended under floor to rear rail
+    \item Split longitudinal: Midrail extended to rocker and down tunnel
+    \item Swept rail: No extension under floor, load transmitted by moment to rocker
+    \item Additional vertical member: Vertical member at dash to react midrail loads
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/mtr_comp_trans_alt.png}
+    \caption{Motor compartment transition alternatives \cite{malen_fundamentals_2011}}
+    \label{fig:mtr_comp_trans_alt}
+\end{figure}
+
+Rear compartment transition topologies:
+\begin{enumerate}
+    \item Shear box: Reacted to rocker through shear box
+    \item Splayed rail: Reacted to rocker by splayed rail
+    \item Continuous longitudinal: Reacted by continuous longitudinal rail and cross members
+\end{enumerate}
+
+\subsection{Load Path Design at Suspension Attachments}
+
+Support loads highly concentrated at suspension attachment points
+
+ Load paths transfer concentrated point loads to monocoque structure
+
+Consider tire patch loads and their reaction paths
+
+
+\subsection{Motor Compartment Topology}
+
+McPherson strut: Primary load is 3-g vertical tire patch load
+
+Reacted at shock absorber attachment (vertical and lateral components)
+
+Typical topology includes horizontal panels, dash panel, side panel, floor panel
+
+Efficient topology uses shear panels and bars under uniform stress
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/fnt_comp_topo.png}
+    \caption{Front compartment topology \cite{malen_fundamentals_2011}}
+    \label{fig:fnt_comp_tolo}
+\end{figure}
+
+Load reaction scenarios:
+\begin{itemize}
+    \item Vertical component: Flows through motor compartment to cabin monocoque
+    \item Lateral component (hop mode): Shear panel provides path through cowl panel
+    \item Lateral component (tramp mode): Lateral loads passed to cabin monocoque
+\end{itemize}
+
+Alternative topologies for constrained packaging:
+\begin{itemize}
+    \item Shaped motor compartment side panel accommodates constraints
+    \item Results in bending of upper rail and midrail
+    \item Less efficient but adequate for vertical loads
+    \item Lateral loads may require additional cross-car truss structure
+\end{itemize}
+
+Lower control arm loads:
+\begin{itemize}
+    \item Reacted by engine cradle through rubber mounts
+    \item Body structure load path through motor compartment midrail at attachments
+\end{itemize}
+
+Short and Long Arm (SLA) suspension differences:
+\begin{itemize}
+    \item Lateral load applied through upper arm at mid-height
+    \item Requires beam structure spanning from upper rail to midrail
+    \item Additional structural element in bending increases body structure mass
+\end{itemize}
+
+\subsection{Rear Compartment Topology}
+
+Chapman strut suspension: Focus on shock absorber load from vertical tire patch
+
+Typical topology: inner quarter panel, package shelf, rear seat panel, rear rail, cross member, strut tower
+
+Load path alternatives:
+\begin{itemize}
+    \item Lateral component: Flows through seat back panel in shear, reacted by quarter panel inner
+    \item Alternative: Cross car lateral beam provides path to cabin monocoque
+    \item Vertical component: Two topology alternatives for strut-tower-to-rear-rail connection
+    \begin{enumerate}
+        \item Offset flange connection: Flexible, requires rear cross member for load path
+        \item Direct shear flange: Direct load transmission from strut tower to rear rail
+    \end{enumerate}
+\end{itemize}

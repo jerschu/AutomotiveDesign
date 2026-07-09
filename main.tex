@@ -1,0 +1,176 @@
+\documentclass[draft]{article}
+\usepackage{xparse}
+\usepackage[draft]{graphicx} 
+\usepackage{biblatex}
+\addbibresource{sources.bib}
+
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{float}
+\usepackage{parskip}
+\usepackage{array}
+\usepackage{etoolbox}
+\usepackage{tikz}
+\usepackage{pgfkeys}
+\usepackage{tabularx}
+\usepackage[version=4]{mhchem}
+
+\usetikzlibrary{
+    shapes.geometric,
+    arrows,
+    arrows.meta,
+    positioning,
+    shapes.symbols,
+    calc
+}
+\tikzset{
+  >=stealth,
+  arrow/.style={->}
+}
+
+\newsavebox{\ScaledTikzBox} 
+    \NewDocumentEnvironment{ScaledTikz}{ O{\linewidth} O{} } {% 
+    \begin{lrbox}{\ScaledTikzBox}%
+        \begin{tikzpicture}[#2]%
+            } 
+            {% 
+        \end{tikzpicture}%
+    \end{lrbox}%
+    \resizebox{#1}{!}{\usebox{\ScaledTikzBox}}% 
+}
+
+\tikzstyle{process} = [rectangle, minimum width=5.25cm, minimum height=1cm, text centered, draw=black, fill=gray!30]
+\tikzstyle{decision} = [diamond, minimum width=2cm, text centered, draw=black, inner sep = 1, fill=gray!30, aspect=1.5]
+\tikzstyle{circleblock} = [circle, draw=black, minimum size=1cm, text centered]
+\usepackage{xcolor}
+\usepackage[table]{xcolor}
+\usepackage{pgf-pie}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{amsmath}
+\usepackage{subcaption}
+\usepackage{tocloft}
+\usepackage[draft]{hyperref}
+\usepackage[legalpaper, margin=1in]{geometry}
+\usepackage{caption}
+\usepackage{adjustbox}
+
+% --- Document-wide formatting variables (adjust here for global consistency) ---
+\newlength{\DocBlockSpace}
+\setlength{\DocBlockSpace}{0.75em}
+\newlength{\DocCaptionSpace}
+\setlength{\DocCaptionSpace}{4pt}
+
+\newcommand{\TableMediumWidth}{0.8\linewidth}
+\newcommand{\TableLargeWidth}{\linewidth}
+\newcommand{\TableSmallWidth}{0.5\linewidth}
+
+\newcommand{\TableRowSpace}{\\ \noalign{\vskip 0.5em}}
+\newcommand{\TableRowStretch}{1.10}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{L}{>{\centering\arraybackslash}c}
+\newcolumntype{Z}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{T}{>{\raggedright\arraybackslash}X}
+\newcolumntype{U}{>{\raggedleft\arraybackslash}X}
+
+\newcommand{\FigureSmallWidth}{0.50\linewidth}
+\newcommand{\FigureMediumWidth}{0.75\linewidth}
+\newcommand{\FigureLargeWidth}{\linewidth}
+
+% Global layout defaults
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em plus 0.1em minus 0.05em}
+\setlength{\abovecaptionskip}{\DocCaptionSpace}
+\setlength{\belowcaptionskip}{\DocCaptionSpace}
+\setlength{\tabcolsep}{6pt}
+\floatplacement{figure}{H}
+\floatplacement{table}{H}
+\captionsetup[figure]{justification=centering,singlelinecheck=false,labelfont=bf,labelsep=colon}
+\captionsetup[table]{justification=centering,singlelinecheck=false,labelfont=bf,labelsep=colon}
+\renewcommand{\arraystretch}{\TableRowStretch}
+
+\definecolor{col1}{RGB}{96, 158, 224}
+\definecolor{col2}{RGB}{224, 96, 96}
+\definecolor{col3}{RGB}{224, 169, 96} 
+\definecolor{col4}{RGB}{227, 132, 43}
+\definecolor{col5}{RGB}{119, 224, 96} 
+\definecolor{col6}{RGB}{137, 96, 224} 
+\definecolor{col7}{RGB}{224, 96, 224} 
+\definecolor{colg}{RGB}{150,150,150} 
+
+\colorlet{col_base}{colg!10}
+\colorlet{col_ex}{col3}      % orange
+\colorlet{col_note}{col1}    % blue
+\colorlet{col_dev}{col6}     % purple
+
+\cftsetindents{section}{0em}{3em}   % Increase space between section number and title {indent}{numwidth}
+\cftsetindents{subsection}{3em}{3em}
+\setcounter{tocdepth}{2}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+
+\newtcolorbox[auto counter, number within=section]{example}[1][]{
+    colback=col_base,
+    colframe=col_ex,
+    fonttitle=\bfseries,
+    title={Example~\thetcbcounter:~#1},
+    boxrule=5pt,
+    breakable,
+    left=6pt, right=6pt, top=6pt, bottom=6pt,
+    coltitle=black
+}
+
+\newtcolorbox{examplecont}[1][]{
+    colback=col_base,
+    colframe=col_ex,
+    fonttitle=\bfseries,
+    title={Example~\thetcbcounter\ (cont.):~#1},
+    boxrule=5pt,
+    breakable,
+    left=6pt, right=6pt, top=6pt, bottom=6pt,
+    coltitle=black
+}
+
+% Dedicated box for symbolic derivations and equation-based reasoning
+\newtcolorbox[auto counter, number within=section]{derivation}[1][]{
+    colback=col_base,
+    colframe=col_dev,
+    fonttitle=\bfseries,
+    title={#1},
+    boxrule=5pt,
+    breakable,
+    left=6pt, right=6pt, top=6pt, bottom=6pt,
+    coltitle=black
+}
+
+\newtcolorbox{note}[1][]{
+    colback=col_base,
+    colframe=col_note,
+    fonttitle=\bfseries,
+    coltitle=black,
+    title=#1,
+    boxrule=5pt,
+    left=6pt, right=6pt, top=6pt, bottom=6pt
+}
+
+
+\title{Automotive Design}
+\author{Jeremy Schumacher}
+\date{September 2025}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+%\include{H_point/Hpt}
+%\include{body_design/body_design}
+%\include{crash_mech/crash_mech}
+\include{elec_powertrain/elec_powertrain}
+\printbibliography
+
+\end{document}

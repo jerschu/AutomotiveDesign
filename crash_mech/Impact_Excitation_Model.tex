@@ -1,0 +1,2610 @@
+\section{Impact and Excitation modeling}
+All crash dynamic events involves impact and/or excitation. This chapter covers these mechanisms for full vehicle crash tests and laboratory Hyge sled tests.
+
+A simple occupant ridedown criterion is formulated using kinematic relationships. It specifies the minimum vehicle crush space required for a given occupant free travel space in the compartment.
+
+During ridedown, the vehicle undergoes a first collision (deformation), followed by a second collision where the occupant contacts the interior surface or restraint.
+
+A key finding is that for satisfactory ridedown, the relative contact speed between occupant and interior is always less than the initial vehicle‑to‑rigid‑barrier impact speed.
+
+Using a simple occupant‑vehicle model, the ridedown mechanism is described mathematically, and ridedown efficiency is computed with closed‑form solutions. This allows examination of how occupant response sensitivity depends on vehicle structure and restraint parameters.
+
+Regression analysis of test data confirms the analytical trend predictions.
+
+Closed‑form solutions are used to evaluate how physical parameters affect model output responses. The chapter presents basic concepts and solution techniques, emphasizing closed‑form approaches where possible.
+
+Modeling interior space or restraint slack requires a time shift, making closed‑form solutions more complex. However, once slack is removed during impact, the analysis of the occupant‑restraint coupling phase is the same as for models without slack.
+
+Mathematical dynamic models (springs and dampers in various combinations) analyze VOR (vehicle, occupant, restraint) interaction under impact (e.g., vehicle‑to‑barrier, vehicle‑to‑vehicle) and excitation (e.g., Hyge sled test) conditions. Case studies include two‑parameter and three‑parameter transient analysis.
+
+Occupant response is analyzed for vehicles subjected to simple crash pulses. For the same dynamic crush, the relative centroid location and residual deformation determine the shapes of approximated pulses (ESW, TEW, half‑sine wave). This allows correlation between occupant response and the crash pulse’s relative centroid location.
+
+\subsection{Impact and Excitation - Rigid Barrier and Dyge Sled Tests}
+
+In a rigid barrier test, the vehicle undergoes direct impact, and the occupant is excited by the crash pulse of the passenger compartment.
+
+Hyge sled testing is often more cost‑effective for evaluating components like air bags, belts, steering columns, and instrument panels. In a Hyge sled test, an accelerator impacts the sled to produce a pulse similar to a barrier crash pulse. Because forward deceleration in a barrier test equals backward acceleration in a sled test, design changes can be evaluated quickly.
+
+Kinematic relationships between the fixed barrier test (deceleration \(a\), velocity \(v\), and displacement \(d\)) and the sled test (\(\hat{a}, \hat{v}, \hat{d}\)) are given in \autoref{fig:truck_barr_sled} and \autoref{fig:disp_truck_barr_sled}:
+
+\begin{enumerate}
+    \item The sled pulse is the negative of the vehicle barrier pulse: \(\hat{a} =-a\)
+    \item The sled velocity profile is the barrier velocity curve shifted by the initial impact velocity \(v_0\). At the time of dynamic crush \(t_m\), the sled velocity equals \(v_0\).
+    \item Sled displacement \(\alpha\) equals \(v_0t-d\) (free‑flying occupant absolute displacement minus vehicle displacement). At  \(t_m,\sigma =v_0t_m-c\). The rectangular area \(v_0t\)  t is the sum of sled displacement (upper right) and vehicle crush (lower left), as shown in \autoref{fig:disp_truck_barr_sled}.
+\end{enumerate}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/truck_35mph_barr_sled.png}
+    \caption{Truck Kinematics in 35 mph Barrier and Sled Tests}
+    \label{fig:truck_barr_sled}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/disp_truck_35mph_barr_sled.png}
+    \caption{Displacements of a Truck in 35 mph Barrier and Sled Tests}
+    \label{fig:disp_truck_barr_sled}
+\end{figure}
+\begin{equation}
+    \frac{t_c}{t_m} = \frac{c}{v_0 t_m} = \frac{c}{c+\sigma}
+    \label{eq:v_dyn_crush}
+\end{equation}
+
+\autoref{eq:v_dyn_crush} proves that vehicle dynamic crush \(c\) equals sled displacement \(t_m\)
+  if and only if the crash pulse has a relative centroid location \(t_c/t_m=0.5\)
+
+  \begin{example}[Truck Fixed Barrier]
+
+  A truck‑to‑fixed‑barrier crash at \(35 mph\) is illustrated: 
+  \begin{equation*}
+      \text{dynamic crush } c(t_m = 75ms)=23in
+  \end{equation*}
+  \begin{equation*}
+      \text{centroid time} t_c=37.5in
+  \end{equation*}
+
+  \begin{equation}
+      \frac{t_c}{t_m}=0.5
+  \end{equation}
+  sled displacement equatls dynamic crush
+  \end{example}
+
+
+  \begin{figure}[H]
+      \centering
+      \begin{tabularx}{\FigureLargeWidth}{@{}YYY@{}}
+          \includegraphics[width = \linewidth]{crash_mech/figures/barr_sleed_accel.png} & \includegraphics[width = \linewidth]{crash_mech/figures/barr_sleed_vel.png}  & \includegraphics[width = \linewidth]{crash_mech/figures/barr_sleed_disp.png} \\
+          Accelerations & Velocity & Displacement
+      \end{tabularx}
+      \caption{Vehicle and Sled accelerations, velocity and displacements plotsbased on Haversine and triangular pulses}
+      \label{tab:avd_vehicle_sled}
+  \end{figure}
+
+  Only the haversine pulse is symmetric about the diagonal connecting the two endpoints of the velocity curve. This symmetry makes dynamic crush equal sled displacement at \(t_m\)
+
+  For all three pulses, the sum of vehicle crush and sled displacement equals the occupant free‑flight displacement at \(t_m\) (48in for a 30mph pulse):
+
+  \begin{equation}
+      \text{occupant free-flight displacement} = v_0 t_m
+  \end{equation}
+
+
+A simple spring‑mass model (\autoref{fig:spring_mass_veh}) represents the vehicle structure in a rigid barrier impact. This model relates unbelted occupant displacement relative to the vehicle (i.e., sled displacement) to vehicle crush.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/spring_mass_veh.png}
+    \caption{Spring-Mass Vehicle Model}
+    \label{fig:spring_mass_veh}
+\end{figure}
+
+Where:
+
+\begin{itemize}
+    \item \(v_0\) -- barrier impact velocity
+    \item \(\omega\) -- vehicle structure natural frequency in radians
+    \item \(p\) -- normalized time (w.r.t. \(t_c\))
+    \item \(q\) -- normalized vehicle dispacement (w.r.t. \(c\))
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/disp_sedan.png}
+    \caption{Displacements of a Sedan at Three Speeds in Rigid Barrier Tests}
+    \label{fig:disp_sedan}
+\end{figure}
+
+\autoref{fig:disp_sedan} shows vehicle transient displacements for three rigid barrier tests of a mid‑size sedan at 5, 14, and 31mph.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/nom_veh_disp.png}
+    \caption{Normalized Vehicle Displacements: Model and Test at Three Speeds}
+    \label{fig:norm_veh}
+\end{figure}
+
+\autoref{fig:norm_veh} presents normalized vehicle displacements (model vs. test at three speeds). The normalized displacement curves for the same vehicle match closely.
+
+
+
+
+A normalized displacement curve is used to compute the time when an unbelted occupant moves a given distance. \autoref{eq:norm_disp} gives the normalized relationship:
+
+\begin{equation}
+    q = \begin{cases}
+        0.5 \left(\frac{p}{1.56}\right)^2 & 0\leq p\leq 1.56
+    \end{cases} 
+    \label{eq:norm_disp}
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item \(q=\alpha/c\) - normalized sled displacement
+    \item \(p = t/t_c\) - normalized time 
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/norm_veh_sled_disp.png}
+    \caption{Normalized Vehicle and Sled Displacements vs.
+Normalized Time}
+    \label{fig:norm_disp_time}
+\end{figure}
+
+\subsection{Ridedown Existence Criterial and Efficiency}
+
+Once the occupant uses up any slack (free travel space), they make contact with the vehicle interior or restraint system. To keep the occupant’s contact velocity lower than the initial crash (barrier impact) speed, the free travel distance must be smaller than the vehicle’s dynamic crush distance.
+
+\begin{itemize}
+    \item contact velocity vs. impact speed
+    \item free travel vs. dynamic crush
+    \item and similarly, contact time vs. crush time
+\end{itemize}
+
+
+For \(\delta <c\), then \(v^*<v_0\)
+\begin{equation}
+    \frac{v^*}{v_0}=\frac{t^*}{t_m}=\sqrt{\frac{\delta}{c}}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(v^*\) -- occupant-interior surface contact velocity
+    \item \(v_0\) -- initial vehicle rigid barrier impact velocity
+    \item \(\delta\) -- occupant free travel space
+    \item \(c\) -- vehicle dynamic crush at time \(t_m\)
+    \item \(t^*\) -- time when occupant contacts restraint
+    \item \(t_m\) -- time of dynamic crush
+\end{itemize}
+
+\begin{derivation}[Ridedown equations for vehicle and occupant]
+The equations of motion for the vehicle and occupant are derived based on the vehicle equivalent square wave (ESW). 
+
+The vehicle transient kinematics in a fixed barrier impact are:
+
+\begin{equation}
+    \ddot{x}_v = -\frac{F}{M_v}=-ESW
+\end{equation}
+\begin{equation}
+    \dot{x}_v = v_0 -ESW t
+\end{equation}
+\begin{equation}
+    \dot{x}_v = v_0 t -\frac{1}{2}ESW t^2
+\end{equation}
+
+Occupant kinematics with restraint slack \(\delta\) and natural frequency \(\omega\) are given by:
+
+\begin{equation}
+    \ddot{x}=-ESW[1-C_(p)+\omega t*S(p)]
+\end{equation}
+\begin{equation}
+    C_(p) = cosine(p)
+\end{equation}
+\begin{equation}
+    S(p) = Sine(p)
+\end{equation}
+\begin{equation}
+    \dot{x}_0 = \dot{x}_v +\frac{ESW}{\omega}[S(p)+\omega t *C(p)]
+\end{equation}
+\begin{equation}
+    x_0 = x_v + \delta +\frac{ESW}{\omega ^2}[1-C(p)+\omega t *S(p)]
+\end{equation}
+\begin{equation}
+    \ddot{x}\big|_{max} = -ESW\left[1+\sqrt{1+(\omega t)^2}\right]^2
+\end{equation}
+
+Where
+
+\begin{itemize}
+    \item \(p = \begin{cases}
+    \omega(t-t^*) & \text{for } t\geq t^*
+    \end{cases}\) 
+    \item \(\omega =\sqrt{K/M_0}\)
+    \item \(t^*=\sqrt{2\delta/ ESW}\)
+\end{itemize}
+\end{derivation}
+
+The occupant-vehicle interior contact velocity can be estimated using the information on the vehicle crush and the occupant interior free travel space. 
+
+The occupant relative contact velocity during a crash is a good indicator of the severity of an impact.
+
+\begin{example}
+    A typical 30 mph rigid barrier test of a passenger car equipped with a driver side air bag would have a dynamic crush of 24 inches. For an unbelted driver, the interior free travel space between the torso and the fully deployed air bag is about 5 inches. The contact velocity is about half the barrier impact velocity
+
+    \begin{equation*}
+        v^*=v_0 \sqrt\frac{\delta}{c}=30mph\sqrt\frac{5 tn}{24tn}\approx14mph
+    \end{equation*}
+\end{example}
+
+\begin{derivation}[Definitions in conventional Units]
+
+\begin{itemize}
+    \item \(a_0\) -- maximum occupant deceleration, (g)
+    \item \(E\) -- ESW (Equivalent Square Wave) of vehicle, (g)
+    \item \(C\) -- dynamic crush (in)
+    \item \(\delta\) -- restraint slack (in)
+    \item \(t^*\) -- restraint contact time (sec)
+    \item \(v^*\) -- restraint contact time (mph)
+    \item \(V_0\) -- fixed barrier impact speed (mph)
+    \item \(f\) -- restraint natural frequency (Hz)
+    \item \(\gamma\) -- dynamic ammplificatin factor
+\end{itemize}
+
+
+    
+
+
+\begin{equation}
+    \gamma = 1 +\sqrt{1+(2\pi f t^*)^2}
+\end{equation}
+\begin{equation}
+    a_0 = E\gamma = E \left[1 +\sqrt{1+(2\pi f t^*)^2}\right]
+\end{equation}
+\begin{equation}
+    E = 0.4 \frac{V_0^2}{C}
+\end{equation}
+\begin{equation}
+    E = 0.4 \frac{V_0^2}{C}
+\end{equation}
+\begin{equation}
+    t^*=0.072 \sqrt\frac{\delta}{E}
+\end{equation}
+\begin{equation}
+    v^*=1.58 \sqrt{\delta E}
+\end{equation}
+\begin{equation}
+    a_0 = E + \sqrt{E^2 +(0.286 fv^*)^2}
+\end{equation}
+
+
+The sensitivity of occupant response to ESW is a function of dynamic amplification factor:
+
+\begin{equation}
+    \frac{\partial a_0}{\partial E} = \frac{\gamma^2}{2(\gamma-1)}
+\end{equation}
+
+\end{derivation}
+
+For the special case where the restraint slack is reduced to zero, the sensitivity becomes a constant, which is 2 g/g. That is, for every one g increase in ESW, the occupant deceleration is increased by two g’s.
+
+Similarly, the sensitivity of the occupant deceleration with respect to dynamic crush can be
+derived.
+
+\begin{equation}
+    \frac{\delta a_0}{\partial c} = \left[\frac{\partial a_0}{\partial E}\right]\left[\frac{\partial E}{\partial c}\right] = \left[\frac{\gamma^2}{2(\gamma-1)}\right]\left[-0.4\left(\frac{v_0}{c}\right)^2\right]
+\end{equation}
+
+\begin{example}[SUV tests at 35 mph]
+
+In a linear regression analysis of chest deceleration (response) versus dynamic crush (independent variable), the coefficient for dynamic crush is \(-1.37 g/in\), which matches the sensitivity coefficient from a physical model.
+
+Using test data from a truck with 28 inches of dynamic crush (\(c\)), 6 Hz restraint natural frequency (\(f\)), and 2 inches of restraint slack (\(\delta\)).
+
+\begin{equation*}
+    \begin{array}{cc}
+        v_0 =35 mph, & c=28in \\
+        \delta = 2 in &  f = 6 Hz
+    \end{array}
+\end{equation*}
+\begin{equation*}
+    \begin{array}{ccc}
+    ESW = 17.5g & t^*=0.024sec & \gamma(DAF)=2.35 \\
+    \end{array}
+\end{equation*}
+\begin{equation*}
+    \frac{\partial a_0}{\partial c}= \frac{\gamma^2}{2(\gamma-1)} \left[-0.4\left(\frac{v_0}{c}\right)^2\right]=-1.28 g/in
+\end{equation*}
+
+    \begin{equation*}
+        \text{Chest G} = 79.1-1.37*(\text{Dynamic Crush}) + \dots +\text{constant}
+    \end{equation*}
+\end{example}
+
+\begin{example}[Minivan tests at 35 mph]
+
+A regression analysis of occupant response was conducted using a multibody dynamic model, with input approximating a minivan’s crash pulse at 35 mph (NCAP test speed).
+
+The independent variable ESW (Equivalent Square Wave) was used, and its regression coefficient is 2.49, from the equation:
+
+\begin{equation*}
+    \text{Chest G} = 2.49 * ESW + \dots + 41.9
+\end{equation*}
+
+
+This coefficient (\(2.49 g/g\)) represents the sensitivity of chest deceleration to vehicle ESW, and is typical for vehicles with a unitized body (including a subframe for the powertrain) -- the minivans studied belong to this category.
+
+Unitized-body vehicles generally have lower ESW than frame-body vehicles.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/chest_g_ESW.png}
+    \caption{Constant Chest \(G\) Sensitivity vs. \(ESW\) and \(\delta\)}
+    \label{fig:G_ESW_delta}
+\end{figure}
+
+The sensitivity coefficient ranges between 2.3 and 2.5; approximately a 1 g increase in ESW raises chest deceleration by about 2.4 g.
+\end{example}
+
+\begin{example}[First‑order response prediction]
+
+
+    Using \(ESW = 15g\) as input excitation, with \(5in\) of restraint slack and an air‑bag natural frequency of \(7Hz\).
+
+Using the following EOMs for the vehicle and occupant the equations for acceleration, velocity and displacement responses were computed
+
+\begin{equation*}\begin{array}{c}
+    \ddot{x}_v = -\frac{F}{M_v}=-ESW \\ \dot{x}_v = v_0 -ESW t \\ \dot{x}_v = v_0 t -\frac{1}{2}ESW t^2 \\
+\end{array}
+\end{equation*}
+
+\begin{equation*}\begin{array}{c}
+    \ddot{x}=-ESW[1-C_(p)+\omega t*S(p)] \\ \dot{x}_0 = \dot{x}_v +\frac{ESW}{\omega}[S(p)+\omega t *C(p)] \\ x_0 = x_v + \delta +\frac{ESW}{\omega ^2}[1-C(p)+\omega t *S(p)] \\
+\end{array}
+\end{equation*}
+\begin{equation*}
+    \ddot{x}\big|_{max} = -ESW\left[1+\sqrt{1+(\omega t)^2}\right]^2
+\end{equation*}
+
+
+\begin{figure}[H]
+    \centering
+    \begin{tabularx}{\FigureLargeWidth}{@{}YYY@{}}
+         \includegraphics[width=\linewidth]{crash_mech/figures/veh_occ_accel.png} & \includegraphics[width=\linewidth]{crash_mech/figures/veh_occ_vel.png} &
+         \includegraphics[width=\linewidth]{crash_mech/figures/veh_occ_disp.png} \\
+         Acceleration & Velocity & Displacement \\
+    \end{tabularx}
+    \caption{Vehicle/Occupant Motion in a 30 mph
+Test (\(\delta =5"\), \(f=7 Hz\))}
+    \label{veh_occ_motion}
+\end{figure}
+
+The occupant contacts the restraint at \(t^*=42ms\) with relative velocity \(v^*\approx 14mph\); maximum occupant deceleration occurs at \(89ms\) (\(47g\)). 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/plane_view_3ts.png}
+    \caption{Plane View of Occupant Interior Travel at 3 Times \(t_0\), \(t^*\), and \(t_m\)}
+    \label{fig:plane_3ts}
+\end{figure}
+
+\end{example}
+
+
+\begin{equation}
+    e_{rd}\big|_{max} = 0.4 v_0^2 - (ESW)^2\left[\frac{(t^*)^2}{2}+\frac{t^* S(p)}{\omega}-\frac{C(p)-1}{\omega^2}\right]\left(\frac{1}{386.4}\right)
+\end{equation}
+\begin{equation}
+    e_{rs}\big|_{max} = \left( \frac{ESW}{\omega}\right)^2\left[1+\frac{(\omega t^*)^2}{2}+\sqrt{1+(\omega t^*)^2}\right]\left(\frac{1}{386.4}\right)
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(e_{rd}\big|_{max}\) -- maximum ridedown energy density (e.d.)
+    \item \(e_{rs}\big|_{max}\) -- maximum restraint e.d.,m g-in
+    \item \(v_0\) -- initial barrier impact speed, mph
+    \item ESW -- equivalent square wave, g
+    \item \(t^*\) -- restraint contact time, s
+    \item \(t_m\) -- restraint contact time, s
+    \item \(t_g\) -- time of \(a_0\big|_{max}\), s
+    \item \(\omega\) -- restraint circular natural frequency (\(2\pi f\)), radiance
+    \item \(S(p)\) -- \(sine(p)\)
+    \item \(C(p)\) -- \(cosine(p)\)
+    \item \(p=\omega (t_m-t^*)\) for \(t_m \geq t^*\) -- angle in radians
+    \item \(e\) -- occupant initial kinetic energy density, g-in
+    
+\end{itemize}
+maximize ridedown reduces peak forces and injury risk.
+
+Longer restraint contact time (\(t^*\)) lower peak acceleration and safer response.
+
+Short \(t^*\) results in high ridedown energy density, restraint energy density, and chest deceleration (high injury risk)
+
+\begin{example}[Ridedown efficiency]
+    When \(t^*=42ms\) and \(a_{chest}=47g\)
+
+    \begin{equation*}
+        \gamma = \frac{47}{15}=3.1
+    \end{equation*}
+
+    This is higher than the typical value of 2.6
+\end{example}
+
+\subsection{Spring and Damper Modeling}
+
+Various models ranging from one to three parameters are used in crash analysis. These models consist of energy‑absorbing (EA) elements with masses connected at both ends.
+
+Since most engineering materials exhibit both viscous and elastic behavior, EA elements can be represented by Kelvin elements (spring and damper in parallel), Maxwell elements (spring and damper in series), or combinations of them.
+
+Equations of motion for most of these models have been solved explicitly using closed‑form solutions. These solutions are applied to single‑vehicle and vehicle‑vehicle impact analyses.
+
+Springs and dampers are the basic energy‑absorbing components. \autoref{fig:sdkm} shows schematics of (a) a spring, (b) a damper, (c) a Kelvin element (spring and damper in parallel), and (d) a Maxwell element (spring and damper in series).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/sdkm_elems.png}
+    \caption{(a) Spring, (b) Damper, (c) Kelvin, and (d) Maxwell Elements}
+    \label{fig:sdkm}
+\end{figure}
+
+\autoref{fig:macpherson} shows a gas MacPherson strut as a practical example of a Kelvin element, where both ends of the spring and damper are supported by the same reference points (end plate and cylinder).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/macpherson.png}
+    \caption{A MacPherson Strut – A Kelvin Element}
+    \label{fig:macpherson}
+\end{figure}
+
+\autoref{fig:sdkm_schem} gives schematic representations of these four elements, each characterized by spring stiffness \(k\) and damping coefficient  \(c\).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/sdkm_schem.png}
+    \caption{Schematic Representation of Spring and Damper Elements}
+    \label{fig:sdkm_schem}
+\end{figure}
+
+All materials in oscillatory systems exhibit viscoelastic behavior. Key properties include: 
+
+\begin{enumerate}
+    \item creep (strain increases under constant stress)
+    \item relaxation (stress decreases under constant strain)
+    \item effective stiffness dependent on strain rate
+    \item energy loss due to hysteresis
+    \item coefficient of restitution less than 1
+\end{enumerate}
+
+Equivalent viscous damping is used to model energy loss in oscillatory systems. Damping removes energy, causing amplitude decay in free vibration; in steady‑state forced vibration, energy loss is replenished by the excitation.
+
+Damping mechanisms include internal molecular friction, viscous fluid resistance, and sliding friction. Linear viscous damping provides the simplest description.
+
+Even minimal damping significantly affects transient response. The ability of a component to transmit impulsive loading from input to output is called transient transmissibility (TT).
+
+Crash performance of body mounts (between frame and cab/pickup box) can be studied using the Kelvin model (2‑parameter) and the standard solid model (3‑parameter), where the number of parameters refers to the number of spring and/or damper elements.
+
+
+\subsubsection{Mass (Vehicle‑to‑Vehicle) Impact Model}
+
+A two-mass impact model where each mass contacts a Kelvin element (spring and damper in parallel) is shown in \autoref{fig:veh_veh_impact}. 
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/veh_veh_impact.png}
+    \caption{Vehicle-to-Vehicle Impact Model -- Two Kelvin Elements in Series}
+    \label{fig:veh_veh_impact}
+\end{figure}
+
+If the connection is rigid, the element can undergo tension and compression; otherwise, it can only be compressed.
+
+To simplify analysis, the two Kelvin elements can be combined into a single resultant Kelvin element 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/equiv_veh_veh_impact.png}
+    \caption{Vehicle-to-Vehicle Impact Model -- Single Kelvin Model}
+    \label{fig:equiv_veh_veh_impact}
+\end{figure}
+
+\begin{derivation}[Simplification of Kelvin Elements]
+Total deformation \(d\) equals the sum of individual spring deformations:
+
+\begin{equation}
+        d=d_1+d_2
+\end{equation}
+
+The spring force relationship gives:
+\begin{equation}
+    \frac{F_k}{k} = \frac{F_k}{k_1}+\frac{F_k}{k_2}
+\end{equation}
+
+Similarly, the deflection rates are additive for dampers:
+
+\begin{equation}
+        \dot d=\dot d_1+\dot d_2
+\end{equation}
+
+The damping force relationship gives:
+\begin{equation}
+    \frac{F_c}{c} = \frac{F_c}{c_1}+\frac{F_c}{c_2}
+\end{equation}
+
+The final relationships for the spring stiffness and damping coefficients are then established.
+
+\begin{equation}
+    k = \frac{k_1k_2}{k_1+k_2}
+\end{equation}
+\begin{equation}
+    c = \frac{c_1c_2}{c_1+c_2}
+\end{equation}
+
+The total force, \(F\) exerted on \(m_1\) and \(m_2\) is equal  to the sum of forces exerted by the spring \(k\) and damper \(c\)
+
+\begin{equation}
+    F=F_k+F_c
+\end{equation}
+
+\end{derivation}
+
+\subsubsection{Dynamic Equivalency Between Two‑Mass and Effective Mass Systems}
+
+\autoref{fig:two_mass_sys} shows a two-mass system where mass \(m_2\) is struck by mass \(m_1\) at closing speed \(V_{12}=V_1-V_2=V_0\).  The relative displacement \(\alpha\) is used to derive response solutions. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/2veh_sys.png}
+    \caption{A Two-Mass System}
+    \label{fig:two_mass_sys}
+\end{figure}
+
+
+if one mas in infinite the system becomes a vehicle-to-barrier (VTB) model as shown in \autoref{fig:two_mass_model}
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/two_mass_model.png}
+    \caption{An Effective-Mass System of a Two-Mass System}
+    \label{fig:two_mass_model}
+\end{figure}
+
+The equations of motion are summarized to 
+
+\begin{equation}
+    \ddot x_1 =\gamma_1 \ddot \alpha
+\end{equation}
+\begin{equation}
+    \ddot x_2 =\gamma_2 \ddot \alpha
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(\ddot \alpha= -V_{12}\omega_e\sin{(\omega_e t)}\)
+    \item \(\omega_e = \sqrt{k/m_e}\)
+    \item \(\gamma_1 = m_2/(m_1+m_2)\)
+    \item \(\gamma_2 = m_1/(m_1+m_2)\)
+    \item effective mass \(m_e = m_1m_2/(m_1+m_2)\)
+\end{itemize}
+
+Also, the period \(T\) of the dynamic
+responses for both systems remains the same and equals \(2\pi/\omega\)
+
+
+Using mass reduction factors, the relative deceleration of the effective‑mass system can be converted to absolute decelerations of the two-mass system.  When \(m_2\) is infinite, \(m_e = m_1\), \(\gamma_1=1\) and \(\gamma_2=0\)
+
+\subsection{Vehicle to Barrier (VTB) Impact: Spring-Mass Model}
+
+This section analyzes a spring‑mass model (no damping) for vehicle‑to‑barrier impacts. The motion is non‑decayed and oscillatory (sinusoidal). 
+
+The absolute displacements of two masses are 
+\(x_1\) and \(x_2\), with relative impact velocity \(v_{12}\) and relative displacement 
+\(\alpha\). The spring‑mass motion is sinusoidal.
+
+\begin{derivation}[formulas for transient and major responses]
+
+Explicit formulas are:
+
+\begin{equation}
+    \begin{array}{ccc}
+        \alpha(t) = \frac{V}{\omega_e}\sin{(\omega_e t)} & \dot\alpha(t) = V\cos{(\omega_e t)} & \ddot\alpha(t) = -V\omega_e\sin{(\omega_e t)} \\
+    \end{array}
+\end{equation}
+\begin{equation}
+    \alpha_m = \frac{V}{\omega_e} = \text{maximum dynamic crush}
+\end{equation}
+\begin{equation}
+    T_m = \frac{\pi}{2\omega_e} = \text{time at \(\alpha_m\)}
+\end{equation}
+
+The normalized responses are: \(\alpha(t)/(V/\omega_e)\), \(\dot\alpha(t)/V\), \(\ddot\alpha(t)/(V\omega_e)\)
+
+The major response formulas are:
+
+\begin{equation}
+    C = \frac{V}{\omega_e} = \text{dynamic crush}
+\end{equation}
+\begin{equation}
+    V = C\omega_e = \text{initial barrier impact velocity}
+\end{equation}
+\begin{equation}
+    A = V\omega_e = C\omega_e^2 = \text{peak sinusoidal deceleration magnitude of the effective mass crush}
+\end{equation}
+\begin{equation}
+    A = \frac{V^2}{C} =2 \pi fV
+\end{equation}
+
+In Conventional Units (\(\begin{array}{cccccc}C:in; & V:mph;& A: g;& w:lb; & k:lb/in;& f: Hz\end{array}\)) the response major formulas are:
+
+\begin{equation}
+    C = 0.7 V \sqrt{\frac{w}{k}}
+\end{equation}
+\begin{equation}
+    k = 0.8 w \left(\frac{V}{C}\right)^2 = 1.25 w \left(\frac{A}{V}\right)^2
+\end{equation}
+\begin{equation}
+    A=0.8 \frac{V^2}{C}=2 ESW = 0.29 f V
+\end{equation}
+
+\end{derivation}
+
+Peak deceleration decreases as weight increases and increases as stiffness increases.
+
+Dynamic crush increases with weight and decreases with stiffness. 
+
+For a spring‑mass system, dynamic crush occurs at one‑quarter of the period. Thus, the centroid time \(T_c\) is \(64\%\) of \(T_m\) for a simple spring‑mass model.
+
+\begin{equation}
+\begin{array}{cccc}
+    \omega_n=\frac{V}{C} &
+    T=\frac{2\pi}{\omega_n} &
+    T_m = \frac{T}{4} = \frac{\pi C}{2V} & 
+    T_c = \frac{C}{V}=0.64 T_m
+\end{array}
+\end{equation}
+
+For conventional units (mph, in, ms): \(T_m = 89C/V=80 \sqrt{W/K}\) where \(W\) is the weight (lb) and \(K\) is the stiffness (lb/in)
+
+The time of dynamic crush is proportional to characteristic length \(C/V\) but only inversely proportional to the square root of specific stiffness \(K/W\).
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\TableLargeWidth}{@{}Z{2cm}Z{2cm}YYYY@{}}\toprule
+           Vehicle: \(V=35\) mph, fixed barrier& C, in\newline Dynamic Crush&C/V, in/mph\newline  Characteristic Length&K/W, lb/in/lb\newline  Specific Stiffness = \(0.8(V/C)^2\)&\(T_m\), ms\newline  Time at \(C=0.89\) (C/V)&\(T_c\), ms\newline  Centroid Time \(=0.64T_m\)\\\midrule
+           Car& 35&1.0& 0.80&89&57\\
+   Truck& 28&0.8& 1.25&71&46\\ \bottomrule\end{tabularx}
+    \caption{Response Properties As A Function of \(V_o\) and \(C\)}
+    \label{tab:A_func_VC}
+\end{table}
+
+\autoref{tab:A_func_VC} compares a car and a truck at \(35mph\). 
+
+he truck’s specific stiffness is greater than the car’s. This implies the stiffness ratio \(r_K = K_{truck}/K_{car}\) is greater than the mass ratio \(r_M=M_{truck}/M_{car}\)
+
+\subsubsection{Effect of Test Weight Change on Dynamic Responses}
+
+When structural design is fixed but test weight changes (due to options or payload), closed‑form formulas give sensitivity of dynamic crush to weight.
+
+\begin{equation}
+    c = 0.9 v \sqrt{\frac{w}{k}}
+\end{equation}
+
+\begin{equation*}
+    \frac{\partial c}{\partial \omega} = 0.45 v \frac{1}{\sqrt{wk}}
+\end{equation*}
+\begin{equation*}
+    k = 0.8 w \left(\frac{v}{c}\right)^2
+\end{equation*}
+\begin{equation}
+    \frac{\partial c}{\partial \omega} = 0.5 \frac{c}{\omega }
+\end{equation}
+
+\begin{example}[Weight Sensitivity]
+A full-size passenger car was crashed in a 31 mph rigid barrier impact
+
+The test weight was (\(w=4452lb\), \(c=31.5in\).  The weight sensitivity of the dynamic crush gives 
+
+\begin{equation*}
+    \frac{\partial c}{\partial w} = 0.5 \frac{c}{w}= 3.5 \times 10^{-3} \frac{in}{lb}
+\end{equation*}
+Gives \(\partial c/\partial w =0.35\) per 100 lb increase. This is equivalent to a speed increase of one‑third mph.
+
+The heavier truck (6200lb) has larger dynamic crush (22.5in vs. 19.75in) and longer time to crush (65ms vs. 56ms).
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\TableLargeWidth}{@{}Z{2cm}Z{3cm}Z{2.75cm}Z{2.5cm}Y@{}}\toprule
+         Truck Weight, lb &
+         Transient State, \(A_t\), g\newline peak acceleration &
+         Steady State,\newline \(A_p\), g\newline peak acceleration &
+         \(C\), in\newline dynamic crush &
+         \(T_m\) ms time at \(C\) \\\midrule
+         6200 \newline(heavier) & 40 & 32.5 @ 53ms & 22.5 & 65\\
+         5600\newline(lighter) & 37 & 40 @ 43 & 19.7 & 56\\ 
+    \bottomrule\end{tabularx}
+    \caption{Weight Effects on Major Vehicle Responses in 35 mph Rigid Barrier Tests }
+    \label{tab:weight_effect}
+\end{table}
+
+Early impulses (0–20ms) are due to stiff front rails and body mount damping, not main body deceleration. Chapter 5 will explain that early transient responses are controlled by body mount damping, while steady‑state peak deceleration is controlled by spring stiffness.
+
+\end{example}
+
+\begin{example}[Truck Stiffness at Low Speed]
+
+A truck was tested in a perpendicular barrier condition with the following data:
+
+\begin{equation*}
+    \begin{array}{ccc}
+        V=14mph & A=19g \text{(rocker panel at B-post)} & w=5800 lb\\
+    \end{array}
+\end{equation*}
+
+Then:
+\begin{equation*}
+    \frac{A}{V} \text{(characteristic deceleration)} = \frac{19g}{14mph}=1.36 \frac{g}{mph}
+\end{equation*}
+\begin{equation*}
+    \frac{K}{W} \text{(specific stiffness)} = 1.25 \left(\frac{A}{V}\right)^2=2.312 \frac{lb/in}{lb}
+\end{equation*}
+\begin{equation*}
+    K = W \times 2.312 \frac{lb/in}{lb} = 5800 \times 2.312 = 13410 lb/in
+\end{equation*}
+\begin{equation*}
+    \frac{C}{V} = 0.9\sqrt{\frac{W}{K}}=0.9\sqrt{\frac{1}{2.312}}=0.592 \frac{in}{mph}
+\end{equation*}
+\begin{equation*}
+    C=V\times 0.592 = 14\times 0.592=8.3in
+\end{equation*}
+
+The computed dynamic crush C compares fairly well with the 8.4 inches obtained in the test film analysis.
+\end{example}
+
+\begin{example}[Compute the car stiffness in a low speed impact]
+
+A 4200lb sedan tested at 8mph (\(C=6.9in\)) and 14mph (\(C=12.2in\))
+
+The computed stiffness values are nearly identical (\(\approx4.5klb/in\)), confirming linear behavior in this speed range. 
+
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\TableLargeWidth}{@{}Z{1cm}Z{2cm}|YY|Z{1.5cm}Z{2cm}Z{1.5cm}@{}}
+    \toprule
+    & &\multicolumn{2}{c|}{Dynamic Crush C, in @ \(T_m\), ms}& \multicolumn{3}{c}{Model}\\
+    Speed, mph& Car Weight, w, klbs&Test&Model& k, klb/in&\(\omega_e\), rad/s (f,Hz)&A,g\\ \midrule
+    8 & 4.2 & 6.9  @ 77 & 6.9 @84 & 4.47 & 20.3 (3.23) & 7.4  \\
+    14 & 4.2 & 12.2 @ 79 & 12.2 @ 78 & 4.54 & 20.44 (3.25) & 13.2 \\
+    \bottomrule
+    \end{tabularx}
+    \caption{Model and Test Vehicle Responses at 8 and 14 mph}
+    \label{tab:model_test_mph_response}
+\end{table}
+Because the system is linear, responses at 22mph can be obtained by superposition.
+
+22 mph speed would be simply the sum of those responses at 8 and 14 mph
+
+\begin{equation*}
+    A=13.2+7.4=20.6g
+\end{equation*}
+\begin{equation*}
+    C=12.2+6.9=19.1in
+\end{equation*}
+\end{example}
+
+\subsection{Spring Mass occupant model Subjected to Excitation}
+
+This section presents the restrained occupant response in a sled test \autoref{fig:occ_excitation}. The occupant restraint system is modeled as a spring‑mass system with restraint slack \(\delta\).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/occ_model_excitation.png}
+    \caption{An Occupant Model Subjected to An Excitation}
+    \label{fig:occ_excitation}
+\end{figure}
+
+Closed‑form solutions are derived for the model subjected to TESW (tipped equivalent square wave) and half‑sine excitations. 
+
+Because of the slack, the initial conditions at restraint contact must be determined before solving the occupant response. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/occ_rel_kin.png}
+    \caption{Occupant Relative Kinematics at Restraint Contact Time}
+    \label{fig:occ_rel_kin}
+\end{figure}
+
+\autoref{fig:occ_rel_kin} shows the crash pulse excitation and conditions at the restraint contact time
+
+\begin{derivation}[equations of motion for the occupant in a fixed reference frame and relative to the sled]
+
+Using relative motion approach
+    
+
+
+\begin{equation*}
+    \sum F=ma
+\end{equation*}
+\begin{equation}
+    K(X_v-X_o-\delta)+C(\dot X_v-\dot X_o)=M_o\ddot X_o
+\end{equation}
+\begin{equation*}
+    \begin{array}{ccc}
+        \alpha = X_v-X_o-\delta & \dot\alpha=\dot X_v-\dot X_o-\dot \delta = \dot X_v-\dot X_o & \ddot\alpha=\ddot X_v-\ddot X_o \\
+    \end{array}
+\end{equation*}
+\begin{equation*}
+    \ddot X_o=a_v-\ddot\alpha
+\end{equation*}
+\begin{equation}
+    \ddot\alpha +\frac{C}{M_o}\dot\alpha+\frac{K}{M_o}\alpha=a_v
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(t\) -- time
+    \item \(t_g\) -- time at \(a_{o|max}\) (meassured from \(t^*\))
+    \item \(a_o\) -- occupant deceleration
+    \item \(a_v\) -- sled excitation
+    \item \(\ddot\alpha\) -- occupant decel relative to sled
+    \item \(\omega_e\) -- restraint natural frequency (\(=2\pi f_e\))
+    \item \(E^*\) -- sled decel at \(t^*\)
+    \item \(E\) -- deceleration of TESW at \(t=0\)
+    \item \(t^*\) -- restraint contact time
+    \item \(j\) -- slope of TESW
+    \item \(v^*\) -- restraint  contact velocity
+    \item \(X_v\) -- absolute displacement of vehicle (sled)
+    \item \(X_o\) -- absolute displacement of occupant
+    \item \(\delta\) -- restraint system slack (a constant)
+    \item \(\alpha\) -- relative displacement between \(M_o\) and \(M_v\)
+\end{itemize}
+
+\end{derivation}
+
+\begin{derivation}[Model with TESW Excitation, \((E + j t)\)]
+
+\begin{equation}
+    \ddot\alpha+\omega_e\alpha = -(E+jt)
+\end{equation}
+
+shows the equation of motion of a spring mass model subjected to a TESW excitation
+
+The occupant kinematics and the time of restraint contact (initial conditions) are as follows
+
+\begin{equation}
+    E^*=E+jt^*
+\end{equation}
+\begin{equation}
+    v^*=Et^*+\frac{1}{2}j(t^*)^2
+\end{equation}
+\begin{equation}
+    \delta = \frac{1}{2}E(t^*)^2+\frac{1}{6}j (t^*)^3
+\end{equation}
+
+The equations of motion can be solved giving the occupant transient respond and maximum response formulas
+
+\begin{equation}
+a_{o|max}=\sqrt{(E^*)^2+(v^*\omega_e)^2-2(v^*)j}+E^*+jt_g
+\end{equation}
+\begin{equation}
+    t_g = \frac{\cos{\left(\frac{-j}{\omega_e p}\right)-\phi}}{\omega_e}
+\end{equation}
+
+Where:
+
+\begin{equation}
+    \phi = \tan^{-1}{\left(\frac{-E^*}{v^* \omega_e -\frac{j}{\omega_e}}\right)}
+\end{equation}
+\begin{equation}
+    p = \sqrt{(E^*)^2+\left(v^*\omega_e-\frac{j}{\omega_e}\right)^2}
+\end{equation}
+
+
+\textbf{Special Case: When \(j=0\)}
+\begin{equation*}
+    E=ESW \text{ (Equivalent Square Wave)}
+\end{equation*}
+\begin{equation*}
+    v^*=ESW t^*
+\end{equation*}
+therefore:
+\begin{equation*}
+    a_{0|max} = ESW\left[1+\sqrt{1+(2\pi f t^*)^2}\right]
+\end{equation*}
+
+
+\textbf{Special Case: When \(\delta \text{ (restraint slack)}=0\)}
+
+At time zero, relative contact velocity is zero. 
+The maximum occupant acceleration equals twice the first TESW data point plus the change in TESW acceleration over time:
+
+\begin{equation*}
+    \begin{array}{cccc}
+        v^*=0 & E^*=P_0 & \text{and} & jt_g=\frac{P_1-P_o}{t_m}t_g\\
+    \end{array}
+\end{equation*}
+\begin{equation*}
+    a_{o|max}=2E^*+jt_g
+\end{equation*}
+
+\end{derivation}
+
+\begin{derivation}[Sine Excitation (\(E sin \omega t\))]
+
+\begin{equation}
+    -E\sin(\omega t)= \ddot\alpha+\omega_e \alpha
+\end{equation}
+
+The occupant kinematics at the time of restraint contact (initial conditions) are
+
+\begin{equation}
+    E^*=E\sin(\omega t^*)
+\end{equation}
+\begin{equation}
+    v^*=\frac{E}{\omega}\left[1-\cos(\omega t^*)\right]
+\end{equation}
+\begin{equation}
+    \delta = \frac{E}{\omega}\left[t^*-\frac{\sin(\omega t^*)}{\omega }\right]
+\end{equation}
+
+The solutions to the equation of motion which can be solved by the method of
+undetermined coefficients.  The output acceleration consists of three
+components: complementary, particular parts of solution, and the magnitude of sinusoidal pulse, E.
+\begin{equation}
+    \ddot \alpha +\omega_e^2 \alpha = -E \sin{(\omega t)}
+\end{equation}
+\begin{equation}
+    a_o=\ddot \alpha_c+\ddot\alpha_p-E\sin\left[\omega (t+t^*)\right]
+\end{equation}
+\begin{equation}
+    \frac{\ddot\alpha_c}{E}=\left[\frac{\cos(\omega t^*)}{1-r_\omega ^2}-1\right]\frac{\sin(\omega_et)}{r_\omega}+\frac{\sin(\omega t^*\cos(\omega _et))}{1-r_\omega^2}
+\end{equation}
+\begin{equation}
+    \frac{\ddot\alpha_p}{E} = \frac{-r_w^2\sin[\omega(t+t^*)]}{1-r_\omega ^2}
+\end{equation}
+Where:
+\begin{equation}
+    r_\omega = \frac{\omega }{\omega _e} = \frac{\text{excitation frequency}}{\text{restraint natural frequency}}
+\end{equation}
+\begin{equation}
+    DAF = \frac{a_{o|max}}{E}
+\end{equation}
+
+\end{derivation}
+\begin{example}[Occupant restraint system with a \(\text{frequency ratio}<1\)]
+
+Given a restraint natural frequency, \(\omega_e=8Hz\), a 3-D contour surface plot of the DAF in terms
+of the frequency ratio, \(r_\omega\), and restraint contact time is shown
+
+\begin{figure}[H]
+    \centering
+\includegraphics[width = \FigureSmallWidth]{crash_mech/figures/DAF_fr_ct_l1.png}
+    \caption{DAF vs. Frequency Ratio and Contact Time}
+    \label{fig:DAF_fr_ct_l1}
+\end{figure}
+
+
+time when maximum DAF occurs: is shown:
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = \FigureSmallWidth]{crash_mech/figures/maxDAF_l1.png}
+    \caption{Time at Maximum DAF (Restraint Freq.= 8 Hz)}
+    \label{fig:maxDAF_l1}
+\end{figure}
+
+
+Typical passenger car structural natural frequency is about \(4Hz\), so \(r_\omega =0.5\) gives DAF between 1.7 and 2.5
+
+
+    
+\end{example}
+
+\begin{example}[Body mount stranded cable with \(\text{frequency ration >1}\)]
+
+A stranded cable in a body mount is excited by a half‑sine pulse (40Hz, 100g)
+
+The displacement change (1.92in) exceeds the 1‑inch slack, so dynamic loading occurs. 
+
+The computed DAF is 0.251, producing a cab deceleration of 25.1g at 21.5ms.
+\end{example}
+
+\begin{example}[When \(\delta =0\)]
+then:
+
+\begin{equation*}
+    t^*=0
+\end{equation*}
+\begin{equation*}
+    a|_{max}=-E\left[\frac{\sin\left(\frac{2\pi}{r_\omega+1}\right)}{r_\omega-1}\right]=-E[DAF]
+\end{equation*}
+
+\(t_g\), the time when \(a\) is maximum is
+
+\begin{equation*}
+    t_g = \frac{2\pi}{\omega+\omega_e}=\frac{1}{f+f_e}
+\end{equation*}
+
+\begin{equation*}
+    DAF=\frac{\sin{\left(\frac{2\pi}{r_\omega+1}\right)}}{r_\omega-1}
+\end{equation*}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/DAF_sin_d0.png}
+        \caption{DAF due to Sinusoidal Excitation (\(\delta =0\))}
+        \label{fig:DAF_sin_d0}
+    \end{figure}
+
+     Dynamic loading occurs when \(DAF > 1\), i.e., for \(0.18<r_\omega<1.8\). The DAF peaks near \(r_\omega =0.6\) with with a value of about \(1.75\).
+\end{example}
+
+Excitation Frequency Ratio and Dynamic Loading -- For sinusoidal excitation of a spring‑mass without slack, the boundary between static and dynamic loading is defined by the frequency ratio. To minimize occupant acceleration, avoid frequency ratios near 0.6 (especially for trucks with high peak sinusoidal magnitudes).
+
+\begin{derivation}[Model Response due to Sinusoidal Displacement Excitation]
+
+a spring‑mass model excited by a sinusoidal displacement (e.g., an eccentric wheel) is shown in \autoref{fig:sm_model_impact}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/sm_model_impact.png}
+    \caption{Spring-Mass Model Under Impact and Sinusoidal Excitation }
+    \label{fig:sm_model_impact}
+\end{figure}
+
+The base displacement is \(\delta=\delta_0\sin{\omega t}\) and the mass has initial velocity \(v_0\)
+\begin{equation}
+    \ddot\alpha +2\zeta\omega_e\dot\alpha+\omega_e^2\alpha = -E\sin{(\omega t)}
+\end{equation}
+Complementary solution (transient due to free vibration):
+\begin{equation}
+    \alpha_c=C_1S\omega_et+C_2C\omega_et
+\end{equation}
+\begin{equation}
+    \dot\alpha_c=\omega_c(C-1C\omega_e t-C_2S\omega_et)
+\end{equation}
+\begin{equation}
+    \ddot\alpha_c=-\omega_e^2\alpha_c
+\end{equation}
+Particular solution (steady statue due to forced vibration):
+\begin{equation}
+    \alpha_p=P_1 S\omega t+P_2C\omega t
+\end{equation}
+\begin{equation}
+    \dot\alpha_p=\omega (P_1 C\omega t-P_2 S\omega t)
+\end{equation}
+\begin{equation}
+    \ddot\alpha_p = -\omega^2\alpha_p
+\end{equation}
+
+substituting the above into the EOM is \(\alpha\) results in:
+
+\begin{equation}
+    \alpha_p=P_1S\omega t
+\end{equation}
+\begin{equation}
+    \alpha =\alpha _c +\alpha_p=C_1S\omega_et+C_2C\omega_et+P_1S\omega t
+\end{equation}
+\begin{equation}
+    \dot\alpha =\dot\alpha _c +\dot\alpha_p=\omega_e(C_1C\omega_et-C_2S\omega_et)+P_1\omega C\omega t
+\end{equation}
+
+The initial conditions at \(t=0\) are: \(\alpha =0\), \(C_2=0\) so \(\dot\alpha =v_0\) and \(v_0=C_1\omega_e+P_1\omega\)
+
+\begin{equation}
+    C_1=\frac{v_o}{\omega_e}-\frac{r^3\delta_o}{1-r^2}
+\end{equation}
+\begin{equation}
+    x=\alpha +\delta = \alpha_c+\alpha_p+\delta =C-1S\omega_et+(P_1+\delta_o)S\omega t
+\end{equation}
+Displacement:
+\begin{equation}
+    x=C_1S\omega_et+qS\omega t
+\end{equation}
+Deceleration:
+\begin{equation}
+    \ddot x = -C_1 \omega_e^2S\omega_e t-q\omega^2S\omega t
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(\delta\) -- displacement of pin \(A\) on disk
+    \item \(\delta_o\) -- displacement amplitude
+    \item \(x\) -- absolute displacement of mass \(m\)
+    \item \(\alpha\) -- deflection of spring
+    \item \(\omega\) -- angular excitation frequency of disk (radian/sec)
+    \item \(\omega_e\) -- natural frequency of the system
+    \item \(r = \omega/\omega_e\) -- frequency ratio of \(\omega\) to \(\omega_e\)
+    \item \(C\) -- Cosine function (\(C\omega t = \cos(\omega t)\))
+    \item \(S\) -- Sine function (\(S\omega t = \sin(\omega t)\))
+    \item \(P_1=\frac{r^2}{1-r^2}\delta_0\)
+    \item \(P_2=0\)
+    \item \(q = p_1+\delta_o = \frac{\delta_o}{1-r^2}\)
+\end{itemize}
+
+
+\textbf{Rigid Barrier Test}
+
+With no excitation \(\delta_o=0\) and \(q-0\) then
+
+\begin{equation*}
+    C_1 = \frac{v_o}{\omega_e} \dots \text{dynamic crush}
+\end{equation*}
+\begin{equation*}
+    x= \frac{x_o}{\omega_e}S\omega t
+\end{equation*}
+\begin{equation*}
+    \ddot x= v_o\omega_e S\omega_et
+\end{equation*}
+
+\textbf{\(v_o=0\) and \(r=0\) due to \(k=\infty \) (spring is infinitely stiff) or \(\omega <<\omega_e\)}
+
+\begin{equation*}
+    r = \frac{\omega}{\omega_e}=0
+\end{equation*}
+\begin{equation*}
+    C_1=0
+\end{equation*}
+\begin{equation*}
+    q=\delta_o
+\end{equation*}
+
+So:
+\begin{equation*}
+    x = \delta_oS\omega t
+\end{equation*}
+\begin{equation*}
+    \ddot x = -\omega^2\delta_oS\omega t
+\end{equation*}
+
+
+\textbf{Harmonic Excitation (a halfsine): sled test assuming the initial impact velocity is zero then \(v_o=0\)}
+    \begin{equation*}
+        C_1 =0 -p_1r = \frac{-r^3 \delta_o}{1-r^2}
+    \end{equation*}
+    \begin{equation*}
+        q = \frac{\delta_o}{1-r^2}
+    \end{equation*}
+
+    So:
+    \begin{equation*}
+        x= \frac{\delta_o}{1-r^2}(r^3S\omega_e t+S \omega t)
+    \end{equation*}
+    \begin{equation*}
+        \ddot x= - \frac{\omega^2\delta_o}{1-r^2}(-rS\omega_et+S\omega t)
+    \end{equation*}
+
+\begin{equation}
+    \ddot x = \frac{-E}{1-r^2}\left[-rS\left(\frac{2\pi}{1+r}\right)+S\left(\frac{2\pi}{1+r}\right)\right] = -E[DAF]
+\end{equation}
+\end{derivation}
+
+
+The relative motion concept is applied to vehicle‑to‑vehicle (VTV) impact analysis. 
+
+The same relative motion and DAF concept are also applied to the VTV model with elasto‑plastic force‑deflection behavior.
+
+Test crash pulse can be characterized using either TESW or sinusoidal vales.  Two parameters found by satisfying test conditions are needed for each of the approximation.  
+
+\begin{itemize}
+    \item For TESW the two parameters are \(p_0\) and \(p_1\) the start and starting and ending decelerations at time zero and time of dynamic crush
+    \item for the sinusoidal pulse the parameters are the structural natural frequency (or excitation frequency) and amplitude
+\end{itemize}
+
+\begin{example}[Relative Motion Analysis (An Effective Mass System)]
+    a stationary mid‑size car (3000lb) struck by a truck (4920lb) at 58mph (\autoref{fig:truck_car_impact}). Crash test decelerations at the rocker panel on the B‑pillar of both vehicles are shown in
+
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/truck_car_impact.png}
+        \caption{A Truck-to-Car Central Impact}
+        \label{fig:truck_car_impact}
+    \end{figure}
+
+Crash test decelerations at the rocker panel on the B‑pillar of both vehicles are shown in \autoref{fig:2mass_decel}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/2mass_decel.png}
+        \caption{Deceleration -- A Two-Mass System}
+        \label{fig:2mass_decel}
+    \end{figure}
+
+    The relative truck‑to‑car deceleration is obtained by subtracting the car’s acceleration from the truck’s deceleration (Fig. 4.54). This relative deceleration is used to construct both TESW and sinusoidal approximated pulses.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/decel_EMS.png}
+        \caption{Deceleration -- An Effective Mass System}
+        \label{fig:decel_EMS}
+    \end{figure}
+
+    Construction steps for the sinusoidal wave (given: \(v=58mph\), relative dynamic crush \(C=61in\), \(t_m=0.102s\)
+
+    I) computing natural frequency, \(f\)
+
+    \begin{equation*}
+        \text{Relative centroid location: }\frac{C}{vt_m}=0.586
+    \end{equation*}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/halfsine_rel_cent.png}
+        \caption{Halfsine: Relative Centroid Location vs. b}
+        \label{fig:halfsine_rel_cent}
+    \end{figure}
+
+    from \autoref{fig:halfsine_rel_cent} \(b=2.3\)
+
+    \begin{equation*}
+        \omega_n = \omega_e = \frac{b}{t_m}=22.5 \frac{rad}{s}
+    \end{equation*}
+    \begin{equation*}
+        f= \frac{\omega_n}{2\pi}=3.6Hz
+    \end{equation*}
+
+
+II) computing amplitude, \(A_p\)
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/halfsine_normal_peak_decel.png}
+    \caption{Halfsine: Normalized Peak Deceleration}
+    \label{fig:halfsine_norm_peak}
+\end{figure}
+\begin{equation*}
+    \frac{A_p}{v\omega_n}=0.6
+\end{equation*}
+\begin{equation*}
+    A_p = 1148 \frac{ft}{s^2} = 35.6 g
+\end{equation*}
+
+III) computing \(t_p\), time at peak deceleration
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/halfsine_norm_t_peak_decel.png}
+    \caption{Halfsine: Normalized Time at Peak Deceleration}
+    \label{fig:halfsine_norm_t_peak_decel}
+\end{figure}
+\begin{equation*}
+    \text{Given: } b= 2.3 \text{ it is found that } t_p/t_m = 0.68 \text{ and } t_p=69ms
+\end{equation*}
+
+IV) computing \(A_m\), deceleration at \(t_m\)
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/halfsine_norm_decel_tm.png}
+    \caption{Halfsine: Normalized Deceleration at \(t_m\)}
+    \label{fig:halfsine_norm_decel_tm}
+\end{figure}
+\begin{equation*}
+    \frac{A_m}{A_p}=0.74
+\end{equation*}
+\begin{equation*}
+    A_m=26g
+\end{equation*}
+
+The relative sinusoidal pulse has 
+\(A_p=35.6g\) at \(f=3.6Hz\). Using the effective‑mass equivalency (Section 4.4.4), individual vehicle kinematic responses are computed.
+
+Mass reduction factors: 
+
+\begin{equation*}
+    r_m = \frac{m_car}{m_truck} = \frac{3000}{4920}=0.61
+\end{equation*}
+\begin{equation*}
+    \gamma_1 = \frac{1}{1+r_m}=0.62 \text{ (car)}
+\end{equation*}
+\begin{equation*}
+    a_{car} = 0.62\times 35.6 = 22g
+\end{equation*}
+\begin{equation*}
+    \gamma_2 = 0.38 \text{ (truck)}
+\end{equation*}
+\begin{equation*}
+    a_{truck} = 0.38\times 35.6 = 13.6
+\end{equation*}
+
+The crash duration is the same for both vehicles as shown in \autoref{fig:2mass_decel}. The approximated individual deceleration, velocity, and displacement match test pulses well
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/vel_2_mass.png}
+    \captionof{figure}{Velocity -- A Two-Mass System}
+    \label{fig:vel_2_mass}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/vel_eff_mass_sys.png}
+    \captionof{figure}{Velocity -- An Effective Mass System}
+    \label{fig:vel_eff_mass_sys}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/disp_eff_mass_sys.png}
+    \captionof{figure}{Displacement -- A Two-Mass System}
+    \label{fig:disp_eff_mass_sys_1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/disp_eff_mass_sys.png}
+    \captionof{figure}{Displacement -- An Effective Mass System}
+    \label{fig:disp_eff_mass_sys_2}
+\end{figure}
+
+The sinusoidal pulse (\(3.6Hz\), \(35.6g\), \(t_p=69ms\), \(A_m=26g\), \(t_m=102ms\)) obverlaps the test pulse well up to \(t_m\), especially in velocity and displacement. 
+
+No special unloading curve is used; the sinusoidal pulse is simply extended beyond \(t_m\). The separation velocity from the sinusoidal pulse is about 7.5mph, compared to 10mph from the test. The coefficient of restitution is \(e=10/58 \times 100\%=17\%\), so kinetic 
+energy dissipated is \(97\%\). Overall, the sinusoidal approximation is superior to TESW.
+
+Using half-sine excitation and the assumed restraint parameters of the tests, the transient response of the occupant yields chest decelerations for the truck and car (damping \(\zeta =0\), slack \(>0\))
+
+The final sets of restraint parameters used to validate the occupant model for the truck and car are 
+
+\begin{table}[H]\centering
+    \begin{tabular}{cccccccc}\toprule
+    Vehicle & \parbox{1.5cm}{\centering structure\\ \(A_p\) [g] \\@ \(T_p\) [ms]}& \parbox{1.5cm}{\centering structure\\ \(f\) [Hz]}& \parbox{1.5cm}{\centering restraint\\ \(A_p\) [g] \\@ \(T_p\) [ms] }& \parbox{1.5cm}{\centering restraint\\ \(f\) [Hz]} & \parbox{1.5cm}{\centering Frequency ratio\\ \(r=f/f_c\)} & DAF & \parbox{1.5cm}{\centering Chest g\\ @ \(T_g\) [ms]}\\\midrule
+    \#1, Truck & 13.4 @ 69 & 3.6 & 40 & 8 & 0.45 & 2.22 & 30 @ 89\\
+    \#2 Car & 22.2 @ 69 & 3.6 & 33 & 6 & 0.51 & 1.93 & 43 @ 105\\ \bottomrule
+    
+\end{tabular}
+\caption{Model Parameters and Responses for damping \(\zeta =0\), slack \(>0\)}
+\label{tab:mod_param_resp}
+\end{table}
+
+The chest decelerations for the car and truck in the central impact did not start picking up until  30ms for the car occupant and about 40ms for the truck occupant.  The responses resemble a shifted and skewed haversine wave
+
+
+\begin{figure}[H]\centering
+    \includegraphics[width = \FigureSmallWidth]{crash_mech/figures/chest_g_kc.png}
+    \caption{Chest G from Test and k-c Model with Halfsine Excitation (\(\zeta=0\), \(\delta =1.1"\)}
+    \label{fig:Chest_g_kc}
+\end{figure}
+
+The occupant model subjected to truck  halfsine pulse approximates the test occupant better than tha of the car.
+
+In an example where the restraint slack is set to zero, assuming both vehicles  are equipped with pretension the occupant responses with the same restraint system (same restraint natrual frequency )
+
+
+\begin{table}[H]\centering
+    \begin{tabularx}{\TableLargeWidth}{cccccccY}\toprule
+    Vehicle & \makecell{structure\\ \(A_p\) [g] \\@ \(T_p\) [ms]}& \makecell{structure\\ \(f\) [Hz]}& \makecell{restraint\\ \(A_p\) [g] \\@ \(T_p\) [ms] }& \makecell{restraint\\ \(f\) [Hz]} & \makecell{ Frequency ratio\\ \(r=f/f_c\)} & DAF & \makecell{Chest g\\ @ \(T_g\) [ms]}\\\midrule
+    \#1, Truck & 13.4 @ 69 & 3.6 & 0 & 8 & 0.45 & 1.69 & 23 @ 86\\
+    \#2 Car & 22.2 @ 69 & 3.6 & 0 & 6 & 0.51 & 1.74 & 39 @ 94\\ \bottomrule
+    
+\end{tabularx}
+\caption{Model Parameters and Responses for damping \(\zeta =0\), slack \(=0\)}
+\label{tab:mod_param_resp_slack0}
+\end{table}
+\end{example}
+
+\begin{example}
+In an impact vehicle \(m_2\) was struck by  vehicle \(m_1\) at a closing speed \(v_{12}\) of 10 mph. The weights of masses \(m_1=1klbs\) and \(m_2=2klbs\).  
+Compute the transient deceleration, force and deflection developed by the spring for the following cases
+
+\textbf{Case 1: The spring is elastic with a combined spring stiffness \(k=2 klbs/in\)}
+
+\begin{equation*}
+    \begin{array}{ccc}
+        k = 2 \frac{2 klbs}{in} & w_1 =1klb & w_2 = 2klbs
+    \end{array}
+\end{equation*}
+\begin{equation}
+    m_e = \frac{w_1w_2}{w_1+w_2}\frac{1}{g}=\frac{0.667}{g}
+\end{equation}
+\begin{equation}
+    \omega_e = \sqrt{\frac{k}{m_e}}=\sqrt{\frac{2*386.4}{0.667}}=344 \frac{rad}{sec}
+\end{equation}
+
+The transient responses of the two masses are:
+
+\begin{equation*}
+    \alpha(t)=\frac{v_o}{\omega_e}\sin{(\omega_e t)}=5.2\sin{(\omega_e t)} [in]
+\end{equation*}
+\begin{equation*}
+    \dot\alpha(t)=v_o\sin{(\omega_e t)}=10\cos{(\omega_e t)} [mph]
+\end{equation*}
+\begin{equation*}
+    \ddot\alpha(t)=-v_o\omega_e\sin{(\omega_e t)}=-15.6\sin{(\omega_e t)} [g]
+\end{equation*}
+\begin{equation*}
+    \begin{array}{cc}
+        \gamma_1 = \frac{m_2}{m_1+m_2}=0.67 & \gamma_2 = \frac{m_1}{m_+m_2}=0.33
+    \end{array}
+\end{equation*}
+\begin{equation*}
+    \begin{array}{cc}
+        \ddot x_1 = \gamma_1\ddot\alpha = -10.4 \cos{(34 t)} [g] & \ddot x_2 = -\gamma_2\ddot\alpha = 5.2 \cos{(34 t)}
+    \end{array}
+\end{equation*}
+
+\textbf{Case 2: The spring is elasto-plastic with an elastic range of 4 inches and spring stiffness of \(2 klbs/in\)} as shown in \autoref{fig:fd_elastoplastic}
+
+
+\begin{figure}[H]\centering
+    \includegraphics[width = \FigureSmallWidth]{crash_mech/figures/fd_elastoplastic.png} 
+    \caption{F vs. D of Elasto-Plastic Spring}
+    \label{fig:fd_elastoplastic}
+\end{figure}
+
+The modeling of the transient responses of the two-mass system with elasto-plastic force
+deflection data has been executed by a general lumped-mass simulation model, CRUSH, introduced in PENIS
+
+\begin{figure}[H]\centering
+    \includegraphics[width = \FigureSmallWidth]{crash_mech/figures/fd_time_impact.png}
+    \caption{ Force/Deflection vs. Time of an Impact with Elastic and Elasto-Plastic Springs}
+    \label{fig:fd_time_impact}
+\end{figure}
+
+in the elastic case the max force and deflection occur at 45ms.  However in the elasto-plastic case the max force of 8 klbs lasts from 26 to 50ms due to the constant force yielding
+
+The maximum deflection thus occurs at the end of plastic deformation at 50 ms.
+
+\begin{equation*}
+    \text{Initial Kinetic Energy} = \text{Energy Density} \times \text{weight}=0.4V^2\times w = 0.4*(10mph)^2\times 26800 lb-in
+\end{equation*}
+\begin{equation*}
+    E_e = \frac{kx^2}{2}= \frac{2000*4^2}{2}=16000lb-in
+\end{equation*}
+Case 1:
+\begin{equation*}
+    \Delta E = E-E_e=\frac{1}{2}k\left[(4+\Delta x_e)^2-4\right]=10800 
+\end{equation*}
+\begin{equation*}
+    \Delta x_e \text{ (additional elastic deformation) } =1.2in
+\end{equation*}
+\begin{equation*}
+    \text{total elastic deformation}=4+\Delta x_e=5.2in
+\end{equation*}
+Case 2:
+\begin{equation*}
+    \Delta E = E-E_e=8000\Delta x_p=10800
+\end{equation*}
+\begin{equation*}
+    \Delta x_p \text{ (additional plastic deformation)} = 1.4in
+\end{equation*}
+\begin{equation*}
+    \text{total elastic deformation}=4+\Delta x_p=5.4in
+\end{equation*}
+
+\begin{table}[H]
+\centering
+\caption{Transient Responses for Elastic and Elasto-Plastic Cases}
+    \label{tab:Impact_Excitation_Model_1}
+\begin{tabularx}{\TableLargeWidth}{@{}Z{2cm}Z{2cm}Z{2.5cm}YYY@{}}
+\toprule
+
+\multirow{ 2}{*}{\makecell{Case No}} & 
+\multirow{ 2}{*}{\makecell{Maximum\\Deformation\\in @ ms}} & 
+\multirow{ 2}{*}{\makecell{Maximum Force\\klbs @ ms}} & 
+\multicolumn{3}{c}{Maximum Deceleration, g @ ms} \\
+
+\cmidrule(lr){4-6}
+
+ &  &  & 
+\makecell{effective mass,\\$m_e$ (.667 klbs)} & 
+\makecell{$m_1$ (1 klbs)} & 
+\makecell{$m_2$ (2 klbs)} \\ 
+
+\midrule
+
+1. Elastic & 5.2 @ 45 & 10.4 @ 45 & -15.6 @ 45 & -10.4 @ 45 & 5.2 @ 45 \\ 
+
+2. \makecell{Elasto-\\Plastic} & 5.4 @ 50 & 8 @ 26--50 & -12 @ 26--50 & -8 @ 26--50 & 4 @ 26--50 \\ 
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{example}
+
+\subsection{Maxwell Spring-Damper Model}
+
+a system consisting of a spring and damper in series.  Thus this is a two parameter model suitable for component relational and creep modeling and localized vehicle impact modeling (pole and offset collisions)
+
+the maxwell model provides a wide range of timing for when maximum dymaic crush occures.
+
+The timing can extend to infinity if deflection approaches an asymptotes (in which there is no rebound modeled)
+
+The transition damping coefficient (\(c^*\)) defines the boundary between asymptotic behavior and finite time remound
+
+\begin{itemize}
+    \item if \(c<c^*\) the deflection reaches a point of no return - no rebound is suitable for soft impacts (long crush durations)
+    \item if \(c\geq c^*\) -- finite-time dynamic crush with possible rebound
+\end{itemize}
+
+Damper-Mass System - system without a spring element.  Thus the motion is decayed and nonoscillatory.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/dm_sys.png}
+    \caption{Damper-Mass System}
+    \label{fig:dm_sys}
+\end{figure}
+
+\begin{derivation}[Damper Mass System]
+\begin{equation}
+    m_e = \frac{m_1m_2}{m_1+m_2}
+\end{equation}
+\begin{equation}
+    EOM: m_e \ddot\alpha =c\dot\alpha =0
+\end{equation}
+\begin{equation}
+    \alpha = C_1 e^{s_1 t}+C_2 e^{s_2 t}=C_1 +C_2e^{-(c/m_e)t}
+\end{equation}
+\begin{equation}
+    \begin{array}{cc}
+        \alpha(t=0)=0 & \dot\alpha(t=0)=v_0 \\
+         & 
+    \end{array}
+\end{equation}
+\begin{equation}
+    \begin{array}{cc}
+        \alpha = \left[v_o/(c/m_e)\right]\left(1-e^{-(c/m_e)t}\right) & y = \frac{\alpha}{v_o/(c/m_e)}=1-e^{-(c/m_e)t} \\
+        \dot\alpha = v_o e^{-(c/m_e)t} & \dot y = \frac{\dot \alpha}{v_o}=e^{-(c/m_e)t}\\
+        \ddot \alpha =-v_o(c/m_e)e^{-(c/m_e)t} & \ddot y = \frac{\ddot \alpha}{\left[v_o(c/m_e)\right]}=-e^{-(c/m_e)t}
+    \end{array}
+\end{equation}
+\end{derivation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/norm_damp_resp.png}
+    \caption{Normalized Responses of a Damper-Mass System}
+    \label{fig:norm_damp}
+\end{figure}
+
+Maxwell Spring-Damper Model - spring and damper connected in series.   uniaxial massless element is suitable for:
+
+\begin{itemize}
+    \item Material responses exhibiting relaxation and creep (time-dependent phenomena)
+    \item Localized impact where vehicle effective stiffness is low
+    \item Component testing (component weight negligible vs. impactor weight)
+\end{itemize}
+
+\begin{derivation}[Maxwell Spring-Damper Model]
+
+\begin{equation}
+    f \text{ (force)}=f_k=f_c=kd_k=c\dot d_c
+\end{equation}
+\begin{equation}
+    d \text{ (deflection)} = d_k+d_c
+\end{equation}
+\begin{equation}
+    \dot d_c=\frac{k}{c}d_k= \frac{k}{c}(d-d_c)
+\end{equation}
+\begin{equation}
+    \ddot d=-\frac{f}{m}=-\frac{c\dot d_c}{m}
+\end{equation}
+\begin{equation}
+    \begin{array}{cc}
+        d=d_k+d_c & \dot d=\dot d_k+\dot d_c
+    \end{array}
+\end{equation}
+    
+
+
+Alternate Method: Zero Mass Between Spring and Damper - A small mass \(m'\) is placed between spring and damper.  After deriving equations \(m'\rightarrow 0\) to neglect inertia between elements. System becomes a third-order differential equation solvable explicitly
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/maxwell_zero_mass.png}
+    \caption{Maxwell Model with Zero Mass}
+    \label{fig:max_zero_mass}
+\end{figure}
+
+\begin{equation}
+    \begin{array}{cc}
+        m\ddot d = -c(\dot d- \dot d') & m'\ddot d'=c(\dot d-\dot d')-kd'
+    \end{array}
+\end{equation}
+\begin{equation}
+    \text{differentiate, w.r.t. \(t\) and let \(m'=0\) and rearrange to get } \dot d' = -\frac{m}{k}\dddot d
+\end{equation}
+\begin{equation}
+    \dddot d +\frac{k}{c}\ddot d + \frac{k}{m}\dot d = 0
+\end{equation}
+\begin{equation}
+    s\left[s62 + \frac{k}{c}s+\frac{k}{m}\right]=0
+\end{equation}
+
+When \((k/c)^2>4k/m\) then \(s_0=0\) and two negative real roots \(s_1=a+b\) and \(s_2=a-b\) where:
+
+
+\begin{equation}\begin{array}{cc}
+    a=\frac{-k}{2c} &
+    b= \sqrt{\left(\frac{k}{2c}\right)^2-\frac{k}{m}}
+\end{array}
+\end{equation}
+\begin{equation}\begin{array}{c}
+\alpha = d_0 e^{-s_0t}+d_1 e^{-s_1} + d_2 e^{-s_2 t}\\
+\dot\alpha = -d_0 s_0 e^{-s_0t} -d_1 s_1 e^{-s_1t} -d_2 s_2 e^{-s_2t}\\
+\ddot\alpha = d_0 s_0^2 e^{-s_0t} +d_1 s_1^2 e^{-s_1t} +d_2 s_2^2 e^{-s_2t}
+\end{array}
+\end{equation}
+\begin{equation}
+    \begin{array}{ccc}
+        d_0 = \frac{v(s_1+s_2)}{s_1s_2} & d_1 = \frac{vs_2}{s_1(s_1-s_2)} & 
+        d_2 = \frac{-vs_1}{s_2(s_1-s_2)}
+    \end{array}
+\end{equation}
+
+When \((k/c)^2<4k/m\) then \(s_0=0\) and two complex roots \(s_1=a+ib\) and \(s_2=a-ib\)
+
+\begin{equation}\begin{array}{cc}
+    a=\frac{-k}{2c} &
+    b= \sqrt{\left(\frac{k}{2c}\right)^2-\frac{k}{m}}
+\end{array}
+\end{equation}
+\begin{equation}
+    \begin{array}{c}
+         \alpha = d_0 e^{s_0t}+e^{at}\left[d_1 S(bt)+d_2 C(bt)\right]\\
+         \dot \alpha = e^{at}\left[(ad_1-bd_2)S(bt)+(bd_1+ad_2)C(bt)\right]\\         
+         \ddot \alpha = e^{at}\left[[(a^2-b^2)d_1-2abd_2]S(bt)+[(a^2-b^2)d_2+2abd_1]C(bt)\right]
+    \end{array}
+\end{equation}
+\begin{equation}\text{When } t=0: \alpha =0,\dot a=v, \ddot a=0 \text{ then:} 
+\begin{array}{ccc}
+    d_2 = \frac{2av}{a^2+b62} & d_1 = \frac{v-ad_2}{b} & d_0=-d_2
+\end{array}
+\end{equation}
+\end{derivation}
+\begin{derivation}[Transition Damping Coefficient \(c^*\)]
+
+Minimum damping coefficient that prevents asymptotic behavior (ensures finite-time dynamic crush with rebound)
+
+\begin{equation}
+    c^*=\frac{\sqrt{km}}{2}
+\end{equation}
+
+For \(c\leq c^*\) Condition I is satisfied \((k/c)^2 \geq 4k/m\)
+
+When \(c=\infty\) Condition 2 applies as \((k/c)^2<4k/m\) and thus \(a=0\), \(b=\omega=\sqrt{k/m}\), \(d_1 = v/\omega\) and \(d_0=d_2=0\) and thus:
+\begin{equation}
+    \alpha = \frac{v}{\omega}\sin{(\omega t)}
+\end{equation}
+
+The lowest limits set by  the maxwell model are \(c\) and \(t_m\):
+\begin{equation}
+    c \text{ (dynamic crush) }= \frac{v}{\omega}
+\end{equation}
+\begin{equation}
+    t_m = \frac{t_c}{0.64}=\frac{1}{0.64}\frac{c}{v} 
+\end{equation}
+
+\end{derivation}
+
+\begin{derivation}[Model Response Characteristics with Transition Damping Coefficient]
+
+\begin{equation}
+    c=c^*=\frac{\sqrt{km}}{2}
+\end{equation}
+
+Then:
+\begin{equation}\begin{array}{cc}
+    a=-\omega & b=0 \text{( where \(\omega = \sqrt{k/m}\))}
+\end{array}
+\end{equation}
+\begin{equation}
+    \begin{array}{ccc}
+        d_1=-v/b & d_2=2v/\omega & d_0=2v/\omega 
+    \end{array}
+\end{equation}
+
+Take the limits as \(b\rightarrow 0\) 
+\begin{equation}
+    \lim_{b\to0}{\frac{\sin{(bt)}}{b}}\to t
+\end{equation}
+\begin{equation}
+    \lim_{b\to0}{\cos{(bt)}}\to 1
+\end{equation}
+\begin{equation}
+    \frac{\alpha}{v/\omega}= \left[2-(\omega t +2)e^{-\omega t}\right]
+\end{equation}
+\end{derivation}
+
+\begin{example}[Vehicle-to-Rigid Barrier Impact]
+
+\begin{equation*}
+    \begin{array}{ccc}
+        V_0=10mph & W = 2000lb & c=300lb*s/in
+    \end{array}
+\end{equation*}
+
+\begin{center}
+    \begin{tabularx}{\TableMediumWidth}{@{}ccYYc@{}}
+\toprule
+     Case& Stiffness \(k\) (lb/in)& c (lb*s/in)& \(c^*\) (lb*s/in)& Rebound  \\ \midrule
+ \#1 (stiff)& 200,000& 300& 508.7&No\\
+ \#2 (regular)& 30,000& 300& 197.0&Yes\\
+ \#4  (soft)& 3,000& 300& 62.3&Yes\\ \bottomrule
+\end{tabularx}
+\end{center}
+    
+\end{example}
+
+\begin{example}[Case Study 2: Passenger Car vs Rigid Pole]
+
+\begin{equation*}
+    \begin{array}{ccc}
+       \text{Test speed: 21 mph}  & \text{Weight: 4500 lb} & \text{Pole penetration: 34 inches at 137 ms}\\
+    \end{array}
+\end{equation*}
+\begin{equation*}
+    k = 0.8 \omega (\frac{v}{c})^2=0.8\times 4500\times \left(\frac{21}{34}\right)^2=137 lb/in
+\end{equation*}
+\begin{equation*}
+    T_{max}=80\sqrt{\frac{\omega}{k}}=144ms
+\end{equation*}
+\begin{equation*}
+    c^*=\frac{\sqrt{km}}{2}=\frac{1}{2}\sqrt{\frac{1373\times4500}{386.4}}=63.2 lb*s^2/in
+\end{equation*}
+
+\(c^*\) is the minimum damping coefficient required in the Maxwell model to yield a dynamic crush in finite time.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/nom_disp_om_t.png}
+    \caption{Maxwell Model: Normalized Disp. vs. \(\omega t\)}
+    \label{fig:maxwell_mod}
+\end{figure}
+
+As \(c\) increases, peak normalized displacement decreases from \(2\to \text{ approaching }1\) (simple spring-mass limit)
+\end{example}
+
+
+\subsection{Impact of Kelvin Model -- Vehicle or Component}
+
+The kelvin model (shown in \autoref{fig:kelvin}) consists of a spring (stiffness \(k\)) and damper (damping coefficient \(c\)) in parallel.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/kelvin_model.png}
+    \caption{A Kelvin Model}
+    \label{fig:kelvin}
+\end{figure}
+
+It is commonly used for:
+
+\begin{itemize}
+    \item vehicle-to-vehicle collisions (2 mass systems)
+    \item vehicle to barrier systems (1 effective mass)
+    \item component impact modeling
+\end{itemize}
+
+Most vehicle structures and components fall into the underdamped category, so the section focuses on underdamped system analysis.
+
+The equations of motion and general solutions of the Kelvin model in an impact  for the three systems: 
+
+\begin{derivation}[Underdamped System (\(1>\zeta>0\))]
+    
+
+
+\begin{equation}
+    \text{EOM: }\alpha +2\zeta\omega_e\dot\alpha+\omega_e^2\alpha =0
+\end{equation}
+\begin{equation}
+    \zeta = \frac{c}{2m\omega_e}
+\end{equation}
+\begin{equation}
+    \text{Characteristic Equation: }s^2+2\zeta\omega_es+\omega_e^2 =0
+\end{equation}
+\begin{equation}
+    \beta = \sqrt{1-\zeta^2}
+\end{equation}
+\begin{equation}
+    \text{roots: } s=a \pm ib = \zeta\omega_e \pm i\beta \omega_e
+\end{equation}
+\begin{equation}
+    \begin{array}{cc}
+        a = -\zeta\omega_e & b=\beta \omega_e \\
+         & 
+    \end{array}
+\end{equation}
+\begin{equation}
+    \text{General Solution: }\alpha=e^{at}\left[c_1\sin{(bt)}+c_2\cos{(bt)}\right]
+\end{equation}
+\begin{equation}
+\alpha(t)
+=
+\frac{v_0 e^{-\zeta \omega_e t}}
+{\sqrt{1-\zeta^2}\,\omega_e}
+\sin\!\left(\sqrt{1-\zeta^2}\,\omega_e t\right)
+\end{equation}
+\begin{equation}
+\dot{\alpha}(t)
+=
+v_0 e^{-\zeta \omega_e t}
+\left[
+\cos\!\left(\sqrt{1-\zeta^2}\,\omega_e t\right)
+-
+\frac{\zeta}{\sqrt{1-\zeta^2}}
+\sin\!\left(\sqrt{1-\zeta^2}\,\omega_e t\right)
+\right]
+\end{equation}
+\begin{equation}
+\ddot{\alpha}(t)
+=
+v_0 \omega_e e^{-\zeta \omega_e t}
+\left[
+-2\zeta
+\cos\!\left(\sqrt{1-\zeta^2}\,\omega_e t\right)
++
+\frac{2\zeta^2-1}{\sqrt{1-\zeta^2}}
+\sin\!\left(\sqrt{1-\zeta^2}\,\omega_e t\right)
+\right]
+\end{equation}
+\begin{equation}
+\alpha_{\text{norm}}
+=
+\frac{v_0}{\omega_e}
+\end{equation}
+\begin{equation}
+\ddot{\alpha}_{\text{norm}}
+=
+v_0 \omega_e
+\end{equation}
+\begin{equation}
+\tau = \omega_e t
+\end{equation}
+\begin{equation}
+\frac{\alpha(t)}{\alpha_{\text{norm}}}
+=
+\frac{e^{-\zeta \tau}}
+{\sqrt{1-\zeta^2}}
+\sin\!\left(\sqrt{1-\zeta^2}\,\tau\right)
+\end{equation}
+\begin{equation}
+\frac{\dot{\alpha}(t)}{v_0}
+=
+e^{-\zeta \tau}
+\left[
+\cos\!\left(\sqrt{1-\zeta^2}\,\tau\right)
+-
+\frac{\zeta}{\sqrt{1-\zeta^2}}
+\sin\!\left(\sqrt{1-\zeta^2}\,\tau\right)
+\right]
+\end{equation}
+\begin{equation}
+\frac{\ddot{\alpha}(t)}{\ddot{\alpha}_{\text{norm}}}
+=
+e^{-\zeta \tau}
+\left[
+-2\zeta
+\cos\!\left(\sqrt{1-\zeta^2}\,\tau\right)
++
+\frac{2\zeta^2-1}{\sqrt{1-\zeta^2}}
+\sin\!\left(\sqrt{1-\zeta^2}\,\tau\right)
+\right]
+\end{equation}
+\begin{equation}
+\frac{\alpha_m}{\left(v_0/\omega_e\right)}
+=
+e^{-\zeta \tau_m}
+\end{equation}
+\begin{equation}
+\tau_c
+=
+t_c \omega_e
+\end{equation}
+\begin{equation}
+\tau_c
+=
+\left(\frac{\alpha_m}{v_0}\right)\omega_e
+=
+e^{-\zeta \tau_m}
+\end{equation}
+\begin{equation}
+\tau_m
+=
+\frac{1}{\sqrt{1-\zeta^2}}
+\tan^{-1}\!\left(
+\frac{\sqrt{1-\zeta^2}}{\zeta}
+\right)
+\end{equation}
+\begin{equation}
+\tau_r = 2\tau_m
+\end{equation}
+\begin{equation}
+\frac{\alpha_m}{\alpha_{\text{norm}}}
+=
+e^{-\zeta \tau_m}
+\end{equation}
+\begin{equation}
+\frac{\alpha_r}{\alpha_{\text{norm}}}
+=
+2\zeta e^{-\zeta \tau_r}
+\end{equation}
+\begin{equation}
+\frac{\dot{\alpha}_r}{v_0}
+=
+- e^{-2\zeta \tau_m}
+\end{equation}
+
+\end{derivation}
+\begin{derivation}[Critically Damped System (\(\zeta=1\))]
+
+
+
+\begin{equation}
+    s_1=s_2=a
+\end{equation}
+\begin{equation}
+    \text{General Solution: } \alpha =e^{at}\left[c_1+c_2 t\right]
+\end{equation}
+
+\begin{equation}
+\alpha(t)
+=
+v_0 t e^{-\omega_e t}
+\end{equation}
+\begin{equation}
+\dot{\alpha}(t)
+=
+v_0
+\left(1-\omega_e t\right)
+e^{-\omega_e t}
+\end{equation}
+\begin{equation}
+\ddot{\alpha}(t)
+=
+v_0 \omega_e
+\left(\omega_e t - 2\right)
+e^{-\omega_e t}
+\end{equation}
+\begin{equation}
+\alpha_{\text{norm}}
+=
+\frac{v_0}{\omega_e}
+\end{equation}
+\begin{equation}
+\ddot{\alpha}_{\text{norm}}
+=
+v_0 \omega_e
+\end{equation}
+\begin{equation}
+\tau = \omega_e t
+\end{equation}
+\begin{equation}
+\frac{\alpha(t)}{\alpha_{\text{norm}}}
+=
+\tau e^{-\tau}
+\end{equation}
+\begin{equation}
+\frac{\dot{\alpha}(t)}{v_0}
+=
+\left(1-\tau\right)e^{-\tau}
+\end{equation}
+\begin{equation}
+\frac{\ddot{\alpha}(t)}
+{\ddot{\alpha}_{\text{norm}}}
+=
+\left(\tau-2\right)e^{-\tau}
+\end{equation}
+\begin{equation}
+\tau_m : t_m \omega_e
+\quad \text{angular position at dynamic crush}
+\end{equation}
+\begin{equation}
+\tau_r : t_r \omega_e
+\quad \text{angular position at rebound velocity}
+\end{equation}
+\begin{equation}
+\tau_m = 1
+\end{equation}
+\begin{equation}
+\frac{\alpha_m}{\alpha_{\text{norm}}}
+= e^{-1}
+= 0.368
+\end{equation}
+\begin{equation}
+\tau_c = t_c \omega_e
+\end{equation}
+\begin{equation}
+\tau_r = 2\tau_m = 2
+\end{equation}
+\begin{equation}
+\frac{\alpha_r}{\alpha_{\text{norm}}}
+= 2e^{-2}
+= 0.27
+\end{equation}
+\begin{equation}
+\frac{\dot{\alpha}_r}{v_0}
+= -e^{-2}
+= -0.135
+\end{equation}
+\end{derivation}
+
+\begin{note}
+    for a characteristic equation with n repeated roots \(s_1=s_2 =...=s_n = a\) 
+    \begin{equation*}
+        \alpha = e^{at}\left[c_1+c_2t +...c_nt^{n-1}\right]
+    \end{equation*}
+\end{note}
+
+\begin{derivation}[Overdamped System (\(\zeta>1\))]
+
+\begin{equation}
+    \beta = \sqrt{\zeta^2-1}
+\end{equation}
+\begin{equation}
+    \text{General Solution: } \alpha = c_1 e^{at}+c_2e^{at}
+\end{equation}
+\begin{equation}
+    a=(-\zeta+\beta)\omega <0
+\end{equation}
+\begin{equation}
+    b=(-\zeta-\beta)\omega_e <0
+\end{equation}
+\end{derivation}
+
+\begin{table}[H]
+\centering
+
+\begin{tabularx}{\TableMediumWidth}{@{}llYYl@{}}
+\toprule
+\textbf{System} & \textbf{Trigonometry Function} & \textbf{Sine} & \textbf{Cosine} & \textbf{ArcTangent} \\ \midrule
+
+Underdamped & Normal & $\sin$ & $\cos$ & $\tan^{-1}$ \\ 
+
+Overdamped & Hyperbolic & $\sinh$ & $\cosh$ & $\tanh^{-1}$ \\ \bottomrule
+
+\end{tabularx}
+\caption{Trigonometry Functions used for the Under- and Overdamped Kelvin Models}
+\label{tab:trig_kelvin_models}
+\end{table}
+
+\begin{note}
+    Replacing the \(sin\) (Sine function), \(cos\) (Cosine function), and \(tan^{-1}\) (Arctangent function) by the respective Sinh (Hyperbolic \(sinh\) function), \(cosh\) (Hyperbolic Cosine function), and \(tanh^{-1}\) (Hyperbolic Arctangent function), the equations for the underdamped transient and normalized major
+responses become those for the overdamped system.
+\end{note}
+
+
+In each damped system, there are two integration constants, \(c_1\) and \(c_2\) in the general solution. The
+constants are determined based on the initial conditions of the displacement and velocity at time zero
+
+\subsubsection{Hysteresis Loop}
+
+the normalized acceleration vs. the normalized displacement plot, shown in \autoref{fig:hysteresis_curve} is referred to as the hysteresis loop
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/norm_decel_disp.png}
+    \caption{Normalized Deceleration vs. Displacement with Various \(\zeta\)}
+    \label{fig:hysteresis_curve}
+\end{figure}
+
+In normalized response plots, the curve shape depends only on \(\zeta\), not on natural frequency.
+
+Area enclosed = hysteresis energy loss (energy dissipated by damper)
+
+For the cycle up to dynamic crush or static crush (zero acceleration), hysteresis loss can be estimated
+
+\begin{example}[Mid-Size Passenger Car (14 mph Barrier Test)]
+Given data:
+
+\begin{itemize}
+    \item weight \(w=2500 lb\)
+    \item Dynamic crush \(C=10.1in\)inchest at \(t_m=76ms\)
+    \item speed \(v=14mph\)
+\end{itemize}
+\begin{equation*}
+    \frac{v_c}{v_m}=\frac{C/v}{t_m}=\frac{10.1in/(14\times17.6 in/s)}{0.076s}=0.54
+\end{equation*}
+from \autoref{fig:damp_rel_centroit}:
+\begin{equation*}
+    \zeta = 0.2
+\end{equation*}
+from \autoref{fig:nat_freq_tm_damp}:
+\begin{equation*}
+    ft_m = 223 \text{Hz}\cdot \text{ms}
+\end{equation*}
+\begin{equation*}
+    f = \frac{223}{76}=2.94Hz
+\end{equation*}
+\begin{equation*}
+    k=0.102 f^2\omega = 0.102*(2.94)^2*3500=3099 lb/in
+\end{equation*}
+\begin{equation*}
+    k=0.033 f\omega = 0.033*0.2*(2.94)*3500=66.8 lb*s/in
+\end{equation*}
+\begin{equation*}
+    \text{Spring Energy: }E_k = \frac{1}{2}kx^2 = 0.5*3099*10.1^2=158064 lb*in
+\end{equation*}
+\begin{equation*}
+    \text{Total Kinetic Energy: }E = 4V_{mph}^2W=4*14^2*3500 = 26400 lb/in
+\end{equation*}
+\begin{equation*}
+    \text{Damper Energy: }E_c=E-E_k = 116336 lb*in
+\end{equation*}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/hysteresis_loop_elastic_plastic.png}
+    \caption{Hysteresis Loops w/ Elastic and Plastic Unloading Compared w/ Test Data}
+    \label{fig:hysteresis loops_elastic_plastic}
+\end{figure}
+
+The test shows plastic unloading (unloading stiffness \(\approx\) 15× loading stiffness), while Kelvin assumes elastic unloading. The modified model with plastic unloading matches test well.
+
+Test shows \(\approx3\%\) elastic return energy, \(97\%\) dissipation
+
+Kelvin with elastic + plastic unloading approximates test well
+\end{example}
+
+\subsubsection{Coefficient of Restitution and Damping Factor}
+
+the coefficient of restitution (COR) is defined as the ratio of
+relative separation velocity to the relative approach velocity. 
+
+
+\begin{derivation}[Coefficient of Restitution]
+    
+
+\begin{equation}
+    e = \frac{\text{relative separation velocity}}{\text{relative approach velocity}}
+\end{equation}
+
+At time \(t_r\), \(\ddot\alpha=0\)
+\begin{equation}
+    tan{(\sqrt{1-\zeta^2}\tau_r)}=\frac{1\zeta\sqrt{1-zeta^2}}{2\zeta^2-1}
+\end{equation}
+\begin{equation}
+\cos{\sqrt{1-\zeta^2}\tau_r}=2\zeta^2-1
+\end{equation}
+
+
+\begin{equation}
+    e=\exp{\left[-\frac{\zeta}{\sqrt{1-\zeta^2}}\cos^{-1}(2\zeta^2-1)\right]}
+\end{equation}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\TableSmallWidth}{@{}YZ{2cm}@{}}\toprule
+        \(\zeta\) & \(e\) \\ \midrule
+        0 (no damping) & 1.0 \\
+        1 (critically damped) & 0.135 \\
+        4 (highly overdamped) & \(\approx 0\)\\
+        \bottomrule
+    \end{tabularx}
+    \caption{special cases for coefficient of restitution}
+    \label{tab:e_special_case}
+\end{table}
+
+\end{derivation}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/e_damping_kelvin.png}
+    \caption{Coefficient of Restitution as a Function of Damping Factor of a Kelvin Model}
+    \label{fig:e_damping_kelvin}
+\end{figure}
+
+Kelvin model assumes equal elastic loading and unloading stiffness. In reality, plastic unloading gives lower COR than Kelvin predicts.
+
+\subsubsection{Contact Duration}
+
+Contact duration \(t_f\)  (separation time) includes deformation and restitution phases. At separation:
+
+\begin{itemize}
+    \item Relative acceleration = 0
+    \item Relative separation velocity = maximum recoverable velocity
+\end{itemize}
+
+The condition for zero relative acceleration at separation leads to formulas for \(t_f\)
+
+\begin{equation}
+    t_f = 2T_m
+\end{equation}
+
+\begin{example}[Kelvin Model Component Design]
+Problem: Design a Kelvin model with COR = e = 0.5. Each mass = 400 lb, k = 2 klb/in, closing speed = 15 mph.
+ 
+
+(1) compute the damping coefficient \(\zeta\) from the COR equation or \autoref{fig:e_damping_kelvin}:
+
+\begin{equation*}
+    e = 0.5 \rightarrow \zeta = 0.25
+\end{equation*}
+
+(2) draw the velocity profiles of the two masses
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/c3_vel_prof.png}
+    \caption{Velocity Profiles}
+    \label{fig:vel_prof}
+\end{figure}
+
+(3) show that the ratio of the relative separation velocity to the relative approach velocity
+equals e, the coefficient of restitution, and 
+
+\begin{equation}
+    m_{eff} = \frac{m_1m_2}{m_1+m_2} = \frac{m}{2}= \frac{400/(386.1in/sec^2)}{2} = 0.518 \frac{lb*in}{s^2}
+\end{equation}
+
+\begin{equation*}
+    \omega_n =
+    \sqrt{k/m_{eff}} = \sqrt{\frac{2000\frac{lb}{in}}{0.518\frac{lb*in}{s^2}}} = 62.13 \frac{rad}{sec}
+\end{equation*}
+\begin{equation*}
+    f = \frac{\omega_n}{2\pi} = \frac{62.16}{6.283} = 9.89 Hz
+\end{equation*}
+
+(4) determine the contact duration
+
+\begin{equation}
+    c = 2\zeta m_{eff}\omega_n = 2*0.25*0.518 \frac{lb*in}{s^2}*16.09\frac{rad}{sec} = 16.099 \frac{lb*s}{in} = 0.0161 \frac{klb*s}{in}
+\end{equation}
+\end{example}
+
+\subsection{Damping Factor and Natural Frequency from Tests}
+
+The two unknown parameters of a vehicle structure, shown in \autoref{fig:impact_kelvin}, are solved using two closed form formulas for the dynamic crush and time at dynamic crush. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/impact_kelvin.png}
+    \caption{A Vehicle Impact (Kelvin) Model}
+    \label{fig:impact_kelvin}
+\end{figure}
+
+\begin{derivation}[Damping Factor and Natural Frequency]
+    
+
+Define
+
+\begin{itemize}
+    \item \(K\) -- spring stiffness
+    \item \(C\) -- damping coefficient
+    \item \(m\) -- mass
+    \item \(\tau_c\) -- normalized time at centroid location 
+    \item \(\tau_m\) -- normalized time of dynamic crush
+\end{itemize}
+
+\begin{equation}
+    \omega_e \text{ (angular frequency)} = \sqrt{\frac{K}{m}} 
+\end{equation}
+\begin{equation}
+    \zeta \text{ (damping factor)} = \sqrt{\frac{K}{m}} 
+\end{equation}
+
+Underdamped system
+
+\begin{equation}
+    \tau_c = e^{-\zeta\tau_m}
+\end{equation}
+
+\begin{equation}
+    \tau_m = \frac{1}{\sqrt{1-\zeta^2}}\tan^{-1}{\left(\frac{\sqrt{1-\zeta^2}}{\zeta}\right)}
+\end{equation}
+
+\begin{equation}
+    \frac{\tau_c}{\tau_m}= \frac{t_c}{t_m} = \frac{\sqrt{1-\zeta^2}}{\tan^{-1}{\frac{\sqrt{1-\zeta^2}}{\zeta}}}\exp\left[\frac{\zeta}{\sqrt{1-\zeta^2}}\tan^{-1}\frac{\sqrt{1-\zeta^2}}{\zeta}\right]
+\end{equation}
+\begin{equation}
+    \tau_m = t_m (2\pi f)
+\end{equation}
+\begin{equation}
+    ft_m = \frac{1}{2\pi \sqrt{1-\zeta^2}}\tan^{-1}\frac{\sqrt{1-\zeta^2}}{\zeta}
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/damping_factor_relative_centroid.png}
+    \caption{Damping Factor as a Function of Relative Centroid Location}
+    \label{fig:damp_rel_centroit}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/nat_freq_damp_fact.png}
+    \caption{ Natural Frequency Multiplied by \(T_m\) vs. Damping Factor}
+    \label{fig:nat_freq_tm_damp}
+\end{figure}
+
+Using the impact test of a vehicle or component defining the damping factor \(\zeta\) and natural frequency \(f\) which can bee used to compute the damping coefficient \(c\) and stiffness \(k\)
+
+\begin{equation}
+    c' \text{ (Specific damping coefficient)} = \frac{c}{w}=0.033\zeta f \quad \frac{g}{in/sec}
+\end{equation}
+\begin{equation}
+    k' \text{ (Specific stiffness)} = \frac{k}{w}=0.102f^2 \quad \frac{g}{in}
+\end{equation}
+\begin{equation}
+    c \text{ (damping coefficient damping coefficient)} = 0.033\zeta fw \quad \frac{lb}{in/sec}
+\end{equation}
+\begin{equation}
+    k \text{ ( stiffness)} = 0.102 f^2 w \frac{lb}{in}
+\end{equation}
+
+\end{derivation}
+
+
+From the barrier test measure:
+
+\begin{itemize}
+    \item Impact velocity \(v_0\)
+    \item Dynamic crush \(C\) maximum displacement
+    \item Time at dynamic crush \(t_m\)
+    \item (optional) rebound velocity for verification 
+\end{itemize}
+
+\subsubsection{Step By step Execution}
+
+Step 1: Compute Relative Centroid Location
+
+\begin{itemize}
+    \item The centroid location \(t_c\) is defined as the time when the area under the force-time curve reaches half its total impulse. For a Kelvin model, it can be approximated from the crush and velocity:
+\end{itemize}
+
+\begin{equation}
+    \frac{t_c}{t_m}=\frac{C/v_0}{t_m} = \frac{\text{crush}/\text{initial velocity}}{t_m}
+\end{equation}
+
+\begin{itemize}
+    \item his ratio tells how "front-loaded" or "rear-loaded" the crash pulse is. A lower ratio means the pulse peaks earlier.
+\end{itemize}
+
+Step 2: Find Damping Factor \(\zeta\)
+
+\begin{itemize}
+    \item Using Figure \autoref{fig:nat_freq_tm_damp} (or the underlying equation), read \(\zeta\) from the calculated \(t_c/t_m\)
+
+    \begin{itemize}
+        \item The curve is derived from the underdamped normalized response formulas
+        \item \(\zeta\) increases as \(t_c/t_m\) decreases (more front-loaded pulse \(\rightarrow\) higher damping)
+    \end{itemize}
+\end{itemize}
+
+Step 3: Find \(f*t_m\) Product
+
+\begin{itemize}
+    \item Using \autoref{fig:nat_freq_tm_damp} (or equation), read the value of \(ft_m\) (in \(\text{Hz}\cdot\text{ms}\) or natural units) corresponding to the \(\zeta\) found in Step 2.
+\end{itemize}
+
+Step 4: Compute Natural Frequency
+
+\begin{equation}
+    f = \frac{ft_m}{t_m}
+\end{equation}
+
+\begin{itemize}
+    \item Where \(t_m\) is in sections (convert to seconds if needed)
+\end{itemize}
+
+\subsection{Excitation of the Kelvin Model - Occupant and Restraint}
+
+The spring-mass occupant model subjected to excitation does not have a damper and therfore can only be used to control one vehicle parameter, dynamic crush.
+
+The spring-mass model consists of the occupant mass, restraint characteristics, and restraint slack in addition to the forcing function. 
+
+In this section, the Kelvin model with a spring, k, and damper, c, in parallel, and slack, \(\delta\), shown in \autoref{fig:kelv_slack}, is subjected to a forcing function.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/kelvin_slack.png}
+    \caption{A Kelvin Model with Slack, \(\delta\)}
+    \label{fig:kelv_slack}
+\end{figure}
+
+The closed form solutions of the model subjected to
+TESW, halfsine, and haversine excitations are derived. The method of undetermined coefficients is used to solve for the particular solutions. The particular solution in displacement \(\alpha\) is specified such
+that the derivative of \(\alpha\) with respect to time yields the forcing function.
+
+
+\begin{derivation}[Kelvin Model Excitation]
+    
+
+The general solution to the second-order differential equation with the forcing function is then
+the summation of the homogeneous and particular solutions:
+
+\begin{equation}
+    \ddot\alpha +2\omega_e\dot\alpha+\omega_e^2\alpha = \ddot y(t) 
+\end{equation}
+
+General solution procedures
+
+\begin{equation}
+    \alpha_c = e^{at}[c_1S(bt)+c_2(bt)]
+\end{equation}
+\begin{equation}
+    \dot\alpha_c = e^{at}[d_1S(bt)+d_2(bt)]
+\end{equation}
+\begin{equation}
+    \ddot\alpha_c = e^{at}[e_1S(bt)+e_2(bt)]
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(S\) -- sine function
+    \item \(C\) -- Cosine function
+    \item \(d_1 = ac_1 -bc_2\)
+    \item \(d_2 = bc_1+ac_2\)
+    \item \(e_1 = ad_1 -bd_2\)
+    \item \(e_2 = bd_1+ad_2\)
+    \item \(a = -\zeta\omega_e\)
+    \item \(b=\beta \omega_e\)
+    \item \(\beta = \sqrt{1-\zeta^2}\)
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\TableLargeWidth}{@{}YYY@{}}
+\toprule
+\textbf{Particular Solution} &
+\textbf{Parameter} &
+\textbf{Initial Condition at $t^{*}$} \\
+\midrule
+$a_p = p_0 t^2 + p_1 t + p_2$
+&
+$p_0 = 0$
+&
+$a^{*} = E + jt^{*}$
+\TableRowSpace
+$\dot{a}_p = p_1$
+&
+$\displaystyle p_1 = \frac{j}{\omega_e^2}$
+&
+$\displaystyle v^{*} = Et^{*} + \frac{1}{2}j{t^{*}}^2$
+\TableRowSpace
+$\ddot{a}_p = 0$
+&
+$\displaystyle p_2 = -\frac{1}{\omega_e^2}\!\left(E^{*} - \frac{2Cj}{\omega_e}\right)$
+&
+$\displaystyle d^{*} = \frac{{t^{*}}^2}{6}\!\left(3E + jt^{*}\right)$
+\\
+\midrule
+\multicolumn{3}{c}{%
+  \textit{Integration constants:}\quad
+  $c_2 = -p_2,\qquad
+  \displaystyle c_1 = \frac{v^{*} + ap_2 - p_1}{b}$%
+}\\
+\bottomrule
+\end{tabularx}
+\caption{Particular Solutions for TESW Excitation}
+    \label{tab:Impact_Excitation_Model_2}
+\noindent TESW Excitation:\quad $\ddot{y}(t) = E+jt$ where j(jerk): slope of tipped equivalent square wave
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\TableLargeWidth}{@{}YYY@{}}
+\toprule
+\textbf{Particular Solution} &
+\textbf{Parameter} &
+\textbf{Initial Condition at $t^{*}$} \\
+\midrule
+$a_p = p_1 S(\omega t) + p_2 C(\omega t)$
+&
+$\displaystyle p_1 = \frac{r_{10}r_{11} + r_{12}r_{20}}{r_{11}^2 + r_{12}^2}$
+&
+$a^{*} = ES(\omega t^{*})$
+\\[6pt]
+$\dot{a}_p = p_1 \omega C(\omega t) - p_2 \omega S(\omega t)$
+&
+$\displaystyle p_2 = \frac{r_{11}r_{20} - r_{10}r_{12}}{r_{11}^2 + r_{12}^2}$
+&
+$\displaystyle v^{*} = \frac{E[1 - C(\omega t^{*})]}{\omega}$
+\\[6pt]
+$\ddot{a}_p = -\omega^2 a_p$
+&
+$r_{11} = 1 - r_{\omega}^2$
+&
+$\displaystyle d^{*} = \frac{E}{\omega}\!\left[t^{*} - \frac{S(\omega t^{*})}{\omega}\right]$
+\TableRowSpace
+&
+$\displaystyle r_{\omega} = \frac{\omega}{\omega_e} \quad \text{frequency ratio}$
+&
+\TableRowSpace
+$r_{12} = 2\zeta r_{\omega}$
+&
+$\displaystyle r_{10} = \frac{EC(\omega t^{*})}{\omega_e^2}$
+&
+$\displaystyle r_{20} = \frac{ES(\omega t^{*})}{\omega_e^2}$
+\\
+\midrule
+\multicolumn{3}{c}{%
+  \textit{Integration constants:}\quad
+  $c_2 = -p_2,\qquad
+  \displaystyle c_1 = \frac{v^{*} + ap_2 - p_1}{b}$%
+}\\
+\bottomrule
+\end{tabularx}
+\caption{Particular Solutions for a Sinusoidal Excitation}
+\noindent Sinusoidal:\quad $\ddot{y}(t) = ES(\omega t)$
+
+\label{tab:part_sol_TESW}
+\end{table}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\TableLargeWidth}{@{}YYY@{}}
+\toprule
+\textbf{Particular Solution} &
+\textbf{Parameter} &
+\textbf{Initial Condition at $t^{*}$} \\
+\midrule
+$\alpha_p = p_0 + p_1 t + p_2 S(\omega t) + p_3 C(\omega t)$
+&
+$\displaystyle p_0 = \frac{E}{2\omega_e^2}, \quad p_1 = 0$
+&
+$\displaystyle a^{*} = \frac{E}{2}\left[1 - C(\omega t^{*})\right]$
+\TableRowSpace
+$\dot{\alpha}_p = p_1 + p_2 \omega C(\omega t) - p_3 \omega S(\omega t)$
+&
+$\displaystyle p_2 = \frac{P_{21}}{P_{23}}$
+&
+$\displaystyle v^{*} = \frac{E}{2}\!\left[t - \frac{S(\omega t^{*})}{\omega}\right]$
+\TableRowSpace
+$\ddot{\alpha}_p = -p_2 \omega^2 S(\omega t) - p_3 \omega^2 C(\omega t)$
+&
+$\displaystyle p_3 = \frac{P_{31}}{P_{23}}$
+&
+$\displaystyle d^{*} = \frac{E}{2}\!\left[\frac{t^{*2}}{2} + \frac{C(\omega t)}{\omega^2} - \frac{1}{\omega^2}\right]$
+\\[6pt]
+$\displaystyle P_{21} = \frac{E}{2}\!\left[q_1 S(\omega t^{*}) - q_2 C(\omega t^{*})\right]$
+&
+$\displaystyle P_{23} = \left[q_1^2 + q_2^2\right]\omega_e^2$
+&
+$\displaystyle P_{31} = \frac{-E}{2}\!\left[q_1 C(\omega t^{*}) + q_2 S(\omega t^{*})\right]$
+\\
+\midrule
+\multicolumn{3}{c}{%
+  Where: $q_1 = 1 - r_\omega^2, \qquad q_2 = 2\zeta r_\omega$%
+}\\
+\midrule
+\multicolumn{3}{c}{%
+  \textit{Integration constants:}\quad
+  $c_2 = -(p_0 + p_1),\qquad
+  \displaystyle c_1 = \frac{v^{*} - ac_2 - p_1 - p_2\omega}{b}$%
+}\\
+\bottomrule
+\end{tabularx}
+\caption{Particular Solutions for a Haversine Excitation}
+    \label{tab:Impact_Excitation_Model_3}
+\noindent Haversine:\quad $\ddot{y}(t) = \dfrac{E}{2}\left[1 - C(\omega t)\right]$
+\end{table}
+
+\end{derivation}
+
+Any crash pulse can be expressed as a Fourier Equivalent Wave (FEW) – a series of sinusoidal harmonics. The fundamental frequency is determined by either:
+
+\begin{itemize}
+    \item Pulse duration
+    \item Spring-mass natural frequency (\(\omega=v_0/C\))
+\end{itemize}
+
+Since the Kelvin model is linear, the total occupant response is the sum of responses to each harmonic. The sinusoidal excitation solution is applied to each term.
+
+The restraint contact time \(t^*\) must be determined first (from the double integral of the total pulse reaching \(\delta\)).
+
+Effect of Restraint Damping Control on Occupant Response -- Vehicle compatibility analysis traditionally considers Mass, Stiffness, Geometry (MSG) plus engine size and location. This section adds Restraint system design as a critical factor.
+
+Airbag vent holes provide damping control during deployment. Tuning vent size and mass flow changes the effective damping factor \(\zeta\)
+
+\begin{example}[Baseline vs. Damped Restraint]
+    New system:  \(\zeta=0.015\)
+same \(f_n\) and slack. Excitation: half-sine pulse
+
+\begin{itemize}
+    \item Baseline (\(\zeta=0\))): Chest deceleration = 43 g @ 105 ms
+    \item Damped (\(\zeta =0.15\)): Chest deceleration = 36 g @ 97 ms
+    \item Reduction: 16\%
+\end{itemize}
+
+Adding a small amount of damping to the restraint system significantly reduces peak occupant deceleration. This makes restraint design a crucial factor in vehicle-to-vehicle compatibility – not just MSG(E) but MSGER (Mass, Stiffness, Geometry, Engine, Restraint).
+\end{example}

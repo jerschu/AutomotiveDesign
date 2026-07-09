@@ -1,0 +1,963 @@
+\section{Vehicles and Energy Sources}
+\subsection{History of the Electric Powertrain}
+
+\subsubsection{Birth  of the Electric Car}
+The first self-propelled vehicles were steam-powered (fueled by coal and wood). 
+Steam was generated to power pistons by heating the furnace of an external combustion engine.
+
+The modern vehicle, first developed by Karl Benz in the 1880s, is based on an internal combustion engine (ICE).
+
+Early vehicles were unreliable, noisy, polluting, and difficult to start. 
+Meanwhile, modern electrical technologies were being invented as Nikola Tesla (partnering with George Westinghouse) and Thomas Edison battled to invent and establish supremacy for their respective alternating-current (AC) and direct-current (DC) power systems.
+
+Battery electric vehicles (BEVs), energized by lead-acid batteries and using DC power systems, competed with ICE vehicles in the 1890s. EVs did not have starting issues and had no tailpipe emissions. The low range of EVs was not a major issue, as the road system had yet to be fully developed.
+
+In 1900, sales of EVs and ICE vehicles were comparable in the US, but EV sales were poor in subsequent years as French and German manufacturers (Renault, Peugeot, Daimler, and Benz) led the world in the development of ICE vehicles.
+
+The dominance of ICE engines was due to two major developments:
+
+\begin{itemize}
+    \item Henry Ford's mass production of the Model T drove down the sales price of gas vehicles, making them cheaper than both his competitors' vehicles and EVs.
+    \item The elimination of the manual crank, thanks to Charles Kettering's invention of the electric ignition and starter (introduced by Cadillac in 1912).
+\end{itemize}
+
+As gas vehicles became more common, road systems developed. The development of the automobile industry and mobility systems worldwide helped shape modern society.
+
+Given their low range and high costs, BEVs could no longer compete, and the market died, except for niche applications such as delivery trucks.
+
+
+\subsubsection{The Rise of Diesel and the Return to Electric}
+
+The diesel engine was introduced for vehicles in 1922, 32 years after it was invented by Rudolf Diesel in 1890. It was designed as a more efficient compression-ignition (CI) internal combustion engine compared to the spark-ignition (SI) engine fueled by gasoline. 
+
+The first commercial diesel engines were developed by a spin-off company of the US brewer Anheuser-Busch.
+
+The high-torque-at-low-speed characteristic has made the diesel engine the engine of choice for medium- and heavy-duty vehicles worldwide and recently, the diesel engine became a choice for light vehicles, especially in Europe, due to its reduced carbon emissions.
+
+Burning fossil fuels causes smog. Dutch scientist Haagen-Smit found that LA’s smog forms from vehicle emissions reacting with sunlight to create ozone—unlike coal-based London smog. Valleys trap pollutants, and desert winds worsen it (e.g., Beijing).
+
+
+In the late 1980s, GM developed an all-electric car driven by LA's severe pollution and the success of the lightweight, low-drag Sunraycer solar car in a 1987 Australian race.
+
+GM’s prototype EV, the Impact, led to the 1996 EV1—a revolutionary car with an AC induction motor (based on Tesla’s work), aluminum body, ultra-low drag, silicon and IGBT electronics, electric steering/braking/HVAC, and onboard diagnostics. GM also deployed electric heavy-duty bus prototypes. Notably, rail had used electric powertrains for decades.
+
+The GM EV1 launched with outdated lead-acid batteries; a later NiMH version nearly doubled range. Still, the effort failed due to poor battery tech, falling gas prices, weak consumer and government support, and the rise of hybrids.
+
+Toyota responded with the 1997 Prius in Japan. It used an efficient Atkinson-cycle gasoline engine (unsuitable alone but effective in a hybrid), a NiMH battery, IGBTs, and a high-efficiency interior permanent-magnet (IPM) AC motor. Toyota removed the conventional transmission, using a CVT instead. Hybrid tech decoupled engine use from traffic conditions, enabling features like stop-start.
+
+The Prius became the mass-market leader for green tech, ending the 1990s BEV push while popularizing the electric powertrain.
+
+\subsubsection{Success at Last for the Electric Powertrain}
+
+The main barrier for electric cars has always been the battery. In 1979, John Goodenough developed the first workable lithium-ion (Li-ion) cell, commercialized by Sony in 1991. Li-ion offered 3–5x the energy density of lead-acid batteries at a higher cost.
+
+Former GM Impact pioneers formed AC Propulsion and built the tzero prototype in the early 2000s using laptop Li-ion cells, achieving good range and performance. Silicon Valley entrepreneurs who test-drove it urged commercialization, leading to Tesla Motors. 
+
+Tesla released the Roadster in 2007—the first mass-market Li-ion EV, using over 6,800 Panasonic cells. Tesla followed with the Model S (2012), Model X (2015), and Model 3 (2017), combining long range, high performance, autonomy, digital interfaces, direct sales, and solar power.
+
+Nissan introduced the lower-cost Leaf in 2011, becoming the top-volume EV seller. Government support via emissions credits helped subsidize EVs. As battery prices fell, GM introduced the Chevy Bolt (2016) and Tesla the Model 3 (2017), both with ~200 miles of range.
+
+Hybrids (HEVs) from Toyota, Ford, Honda, etc., still dominate. Plug-in hybrids (PHEVs), like the Chevy Volt, offer daily electric range plus a gas engine. 
+
+Fuel cell EVs (FCEVs) convert hydrogen to electricity, emitting only water, but face challenges in low-carbon hydrogen production and refueling infrastructure. Hyundai, Toyota, and Honda introduced FCEVs starting in 2014.
+
+By the 21st century, the EV was revived—battery, hybrid, and fuel cell variants exist. Consumer interest, government support, and motivations like pollution reduction, climate change, energy security, and avoiding oil volatility drove this shift. Events like the Gulf Wars and changing perceptions on climate change spurred efficiency efforts.
+
+The first law of thermodynamics reminds us energy can only change form. Much has changed since 1996 and will continue to evolve based on economics, environment, security, and politics.
+
+\subsection{Energy Sources for Propulsion and Emissions}
+
+
+\begin{table}[H]
+    \centering
+    \scriptsize
+\begin{tabularx}{\textwidth}{cZ{2cm}Z{1.625cm}YZ{1.5cm}Z{2.25cm}Z{1.625cm}Z{2cm}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Specific Energy}} & & & \multicolumn{2}{c}{\textbf{\ce{CO2} Emissions}} \\ 
+\cline{3-4} \cline{7-8}
+\textbf{Fuel} 
+& \textbf{Representative formula} 
+& \textbf{(kWh/kg)} 
+& \textbf{(kJ/g)} 
+& \textbf{Density (kg/L)} 
+& \textbf{Energy density (kWh/L)} 
+& \textbf{(kg\ce{CO2}/kg fuel)} 
+& \textbf{(g\ce{CO2}/kWh)} \\  
+\midrule
+
+Gasoline & \ce{C8H18} (iso-octane) & 11.1--11.6 & 40.1--41.9 & 0.72--0.775 & 8.0--9.0 & 3.09 & 266 \\ 
+Diesel & \ce{C12H23} & 11.9--12.0 & 42.9--43.1 & 0.82--0.845 & 9.8--10.1 & 3.16 & 268 \\ 
+Gas & \ce{CH4} (methane) & 13.9 & 50 & 0.2 & 2.8 & 2.75 & 198 \\ 
+& Natural (mostly \ce{CH4}) & 11.2--13.0 & 40.2--46.7 & & & & \\ 
+Coal & \ce{C240H90O4NS} (anthracite) & 8 & 28.8 & 0.85 & 6.8 & 2.8 & 350 \\ 
+Hydrogen & \ce{H2} & 33.3 & 120 & 0.42 (at 700 bar) & 14 & 0 & 0 \\ 
+Li-ion & & 0.15 & 0.54 & 2.5 & 0.375 & 0 & 0 \\ 
+
+\bottomrule
+\end{tabularx}
+    \caption{ Energy and carbon content of various fuels}
+    \label{tab:E_fuels}
+\end{table}
+
+
+Characteristics of various fuels are shown in \autoref{tab:E_fuels}
+
+Gasoline, Diesel, gas, and coal are all fossil fuels 
+
+Gasoline is the most common ground transportation fuel (followed by diesel)
+
+There can be minor variations in the actual energy content of fuel as its a blend of slightly different varieties of fuel and can include some bio-fuels such as ethanol
+
+Gasoline and diesel have similar energy content per unit weight but diesel is denser than gasoline this the energy content per unit volume is larger for diesel.  In addition the combustion process for diesel is more efficient than gasoline.
+
+Compressed natural gas (CNG) has higher energy densities compared to liquid fluids but lower energy density when measured by volume
+
+Hydrogen is used by fuel cell vehicles.  It has to be highly compressed.
+
+The 2016 Toyota Mirai used 700 bar pressure for 5kg of hydrogen on board, but additional space is needed for components and required ancillaries.  
+
+Battery packs have to be relatively large and heavy in order to store sufficient energy for EVs to compete with IC engine vehicles.
+
+
+\subsubsection{Carbon Emissions from Fuels}
+
+IC engines inject fuel into cylinders.  The fuel combines with the air and ignites by either a spark or pressure.  The resulting expansion of the gas due to the heat of combustion results in movement of the pisten and rotational energy to power the vehicle
+
+\begin{equation}
+    \ce{C_xH_y} + \left(x + \frac{y}{4}\right) \ce{O2} \rightarrow x \ce{CO2} + \frac{y}{2} \ce{H2O}
+\end{equation}
+
+The inputs of the relation are:
+
+\begin{itemize}
+    \item \ce{C_xH_y} the generic formula for the fossil fuel and \ce{O2} the oxygen in the injected air where the \(x\) and \(y\) indices are governed by the chemical composition of the fuel.
+    \item  the oxygen from the air (\(20\%\) of the air is oxygen)
+    \item the \(78\%\) nitrogen content in the air while not apart of the relation is a major culprit for emissions
+\end{itemize}
+
+A low fuel-to-air ratio is termed lean, and a high fuel-to-air is termed rich.
+
+A rich mix can have less molecular oxygen in the combustion reaction, resulting in increased output of carbon monoxide and soot.
+
+The chemical formula for the combustion of iso-octane, part of the gasoline mixture, is:
+\begin{equation}
+    \ce{C8H18} + \left(8 + \frac{18}{4}\right) \ce{O2} \rightarrow  8 \ce{CO2} + 9\ce{H2O}
+\end{equation}
+
+The chemical formula for diesel combustion is:
+\begin{equation}
+    \ce{C12H23} + \left(12 + \frac{23}{4}\right) \ce{O2} \rightarrow 12 \ce{CO2} + \frac{23}{2}\ce{H2O}
+\end{equation}
+
+We can relate the carbon dioxide output from the combustion directly to the carbon content of the fuel and run some simple calculations to determine emissions.
+
+\begin{example}[Carbon Dioxide Emissions from the Combustion of Gasoline]
+
+For \ce{C8H18} the index \(x=8\) results in 8 \ce{CO2} for every \ce{C8H18}
+
+The atomic masses are:
+
+\begin{itemize}
+    \item Carbon (\ce{C}) -- 12 amu
+    \item Hydrogen (\ce{H}) -- 1 amu
+    \item Oxygen (\ce{O}) -- 16 amu
+\end{itemize}
+
+So the Atomic weight of \ce{C8H18} is:
+\begin{equation*}
+    8*\text{\ce{C} atoms}+18*\text{\ce{H} atoms} = 114 \text{ amu}
+\end{equation*}
+
+And the Atomic weight of the resulting \ce{CO2} is:
+\begin{equation*}
+    8*\text{\ce{C} atoms}+16*\text{\ce{O} atoms} = 352 \text{ amu}
+\end{equation*}
+
+The relative difference of the molecular weights means that for every 1kg of \ce{C8H18} an output of \(\frac{352}{114}\times 1\text{ kg}=3.09 \text{ kg}\) of \ce{CO2} is produced.
+
+Other Units:
+
+\begin{itemize}
+    \item for every liter of gasoline consumed about \(2.39\) kg of \ce{CO2} is emitted
+    \item For every US gallon of gasoline consumed about \(9\) kg (20 lb) of \ce{CO2} are produced
+\end{itemize}
+\end{example}
+
+\subsubsection{Greenhouse Gases and Pollutants}
+
+Combustion produces several other emissions.  some cause ground level pollutions and others contribute to the greenhouse effect.
+
+After-treatment -- the processing of the IC engine emissions on the vehicle (for example using a catalytic converter of particulate filter to meet vehicle emission requirements) 
+
+Particulate Matter (PM) -- A mix of tiny particles from combustion. Too small to be filtered by the body, they harm the heart, lungs, and brain, and are carcinogenic. Diesel engines emit more PM than gasoline engines. PM10 and especially PM2.5 are dangerous inhalable sizes.
+
+Carbon Monoxide (CO) -- A colorless, odorless gas from combustion that can cause poisoning or death. Diesel engines produce lower levels than gasoline engines.
+
+Greenhouse Gas (GHG) -- Any atmospheric gas that traps infrared radiation, contributing to the greenhouse effect.
+
+Carbon Dioxide (\ce{CO2}) -- A greenhouse gas from burning fossil fuels (approx. 37 billion metric tons annually from human activities) that adds to atmospheric \ce{CO2} and enhances the greenhouse effect.
+
+Nitrous Oxide (\ce{N2O}) \& Methane (\ce{CH4}): Additional combustion byproducts that are greenhouse gases. Methane also comes from the fossil fuel industry, livestock flatulence, and natural sources.
+
+Nitrogen Oxides (\ce{NO}, \ce{NO2}) \& Volatile Organic Compounds (VOCs): Combustion emissions that lead to ground-level ozone and other pollutants.
+
+Total Hydrocarbons (THCs): Hydrocarbon emissions including unburnt hydrocarbons and VOCs (e.g., alcohols, ketones, aldehydes). THCs also contribute to greenhouse gases.
+
+Air is composed of
+
+\begin{itemize}
+    \item 78\% Nitrogen
+    \item 21\% Oxygen
+    \item 0.9\% argon
+    \item 0.04\% \ce{CO2}
+    \item minor quantities of other noble gases and water molecules
+\end{itemize}
+
+Nitrogen and oxygen molecules in the internal combustion engine can react under heat to form nitrogen oxide (NO) and nitrogen dioxide (NO\(_2\)):
+\begin{equation}
+    \ce{N2 + O2 + \text{heat} -> NO, NO2}
+\end{equation}
+These compounds, collectively denoted as \ce{NO_x}, participate in further atmospheric reactions.
+
+Upon exposure to sunlight, nitrogen dioxide dissociates to produce atomic oxygen and nitrogen oxide:
+\begin{equation}
+    \ce{NO2 + \text{sunlight} -> NO + O} \label{eq:NOXsun}
+\end{equation}
+The resulting atomic oxygen reacts with molecular oxygen to form ground-level ozone:
+\begin{equation}
+    \ce{O2 + O -> O3}
+\end{equation}
+
+VOCs from combustion enable ground-level ozone accumulation: without VOCs, ozone would react with \ce{NO} from \autoref{eq:NOXsun} and be removed, but VOCs instead regenerate \ce{NO2}, sustaining ozone buildup. Ground-level ozone causes respiratory illness, unlike upper-atmospheric ozone which blocks UV radiation. VOCs also react with \ce{NO_x} to form peroxyacyl nitrates (PANs), which irritate eyes and lungs, damage vegetation, and promote skin cancer.
+
+Diesel engines are a major urban \ce{NO_x} source, linked to ~23,500 annual UK deaths. Diesel was promoted for lower \ce{CO2} but worsens local air quality. To reduce \ce{NO_x}, urea (\ce{CO(NH2)2}) is injected into exhaust, converting to ammonia that reacts in a catalytic converter:
+\begin{equation}
+    \ce{2CO(NH2)2 + 4NO + O2 -> 4N2 + 4H2O + 2CO2}
+\end{equation}
+Undersized urea tanks caused the 2015 Volkswagen diesel scandal.
+
+Catalytic converters cut \ce{CO}, hydrocarbons, and \ce{NO_x} (lead was removed from fuel to prevent converter coating). They perform two main reductions:
+\begin{equation}
+    \ce{CO, C_xH_y -> CO2, H2O}
+\end{equation}
+\begin{equation}
+    \ce{NO, NO2 -> N2, O2}
+\end{equation}
+Due to public health impacts, electric, hybrid, and fuel cell vehicles are increasingly pursued to reduce local pollution and carbon emissions.
+
+\subsection{The Advent of Regulations}
+
+The need for reduced vehicle emissions and government regulation is exemplified by California, part of a broader global issue. A timeline of related events is given in \autoref{tab:california_timeline}, adapted from the California Air Resources Board (ARB).
+
+Growing populations and automobile use drive pollution and greenhouse gases. The 280 billion miles driven in California in 2000 produced roughly 0.5 kg \ce{CO2} per mile, totaling 140 billion kg \ce{CO2}. However, this is a small fraction of the nearly 37 billion metric tons of annual global \ce{CO2} emissions by 2015 [12]. Although smog was the initial concern, controlling \ce{CO2} emissions has become a public priority because emissions correlate directly with fuel economy.
+
+In 1975, the U.S. Congress introduced Corporate Average Fuel Economy (CAFE) standards, which have significantly improved average fuel economy for cars and light trucks. Projected fuel economy for 2025 is 54.5 mpg, up from 18 mpg in 1978.
+
+
+\begin{table}[H]
+\centering
+
+\begin{tabular}{p{1.2cm} p{14cm}}
+\toprule
+\textbf{Year} & \textbf{Development} \\
+\midrule
+
+1940 &
+California's population reached 7 million people with
+2.8 million vehicles and 24 billion miles driven.\\
+
+1943 &
+First recognized episodes of smog occur in Los Angeles in the summer of 1943.
+Visibility is only three blocks, and people suffer from smarting eyes,
+respiratory discomfort, nausea, and vomiting. The phenomenon is termed a
+``gas attack'' and blamed on a nearby butadiene plant. The situation does
+not improve when the plant is shut down.\\
+
+1952 &
+Over 4,000 deaths attributed to ``Killer Fog'' in London, England.
+This was London-type smog. \\
+
+&
+Jan Arie Haagen-Smit discovered the nature and causes of photochemical smog.
+He determined that nitrogen oxides and hydrocarbons in the presence of
+ultraviolet radiation from the sun form smog (a key component of which is
+ozone). This was Los Angeles-type smog.\\
+
+1960 &
+California's population reached 16 million people with
+8 million vehicles and 71 billion miles driven.\\
+
+1966 &
+Auto tailpipe emission standards for HC and CO were adopted by the California
+Motor Vehicle Pollution Control Board, the first of their kind in the United States.\\
+
+1968 &
+Jan Arie Haagen-Smit was appointed chairman of the recently formed Air
+Resources Board by Governor Ronald Reagan. (He was later fired by Reagan
+in 1973 over policy disagreements.) \\
+
+&
+Federal Air Quality Act of 1967 was enacted. It allowed the State of California
+a waiver to set and enforce its own emissions standards for new vehicles.\\
+
+1970 &
+US EPA was created to protect all aspects of the environment.\\
+
+1975 &
+The first two-way catalytic converters came into use as part of the ARB's
+Motor Vehicle Emission Control Program. \\
+
+&
+CAFE standards introduced by US Congress.\\
+
+1980 &
+California's population reached 24 million people with
+17 million vehicles and 155 billion miles driven.\\
+
+1996 &
+Big seven automakers commit to manufacture and sell zero-emission vehicles.
+Debut of GM EV1.\\
+
+1997 &
+Toyota Prius debuts in Japan.\\
+
+2000 &
+California's population grows to 34 million with
+23.4 million vehicles and 280 billion miles driven. \\
+
+&
+A long-term children's health study funded by the ARB revealed that exposure
+to high air pollution levels can slow the lung function growth rate of children
+by up to 10\%.\\
+
+2007 &
+Debut of Tesla Roadster.\\
+
+2008 &
+ARB adopts two critical regulations aimed at cleaning up harmful emissions from
+the estimated one million heavy-duty diesel trucks. One requires the installation
+of diesel exhaust filters or engine replacement, and the other requires
+installation of fuel-efficient tires and aerodynamic devices.\\
+
+2010 &
+California adopts the Renewable Energy Standard. One-third of the electricity
+sold in the state in 2020 to come from clean, green sources of energy.\\
+
+2011 &
+ARB determines that 9,000 people die annually due to the amount of fine
+particle pollution in California's air. \\
+
+&
+Debut of Nissan Leaf.\\
+
+2014 &
+Hyundai fuel cell vehicle debuts in California.\\
+
+2015 &
+Volkswagen diesel emissions scandal becomes a big news story. \\
+
+\bottomrule
+\end{tabular}
+
+\caption{Timeline of vehicle-related developments in California}
+\label{tab:california_timeline}
+
+
+\end{table}
+
+Vehicle emissions impact global and local environments via greenhouse gases and smog, while fuel supply raises security and economic concerns. This has driven increased regulation of emissions and fuel economy.
+
+Global trends in \ce{CO2} emissions and fuel consumption (Figure 1.4, ICCT) show significant reductions projected to 2025 and beyond. U.S. passenger car emissions are projected to fall from 205 g \ce{CO2}/km in 2002 to 98 g \ce{CO2}/km in 2025. Fuel consumption correlates directly with carbon emissions: U.S. fuel use is projected to drop from 8.7 L/100 km (2002) to 4.1 L/100 km (2025). Similar trends are occurring globally.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureLargeWidth]{elec_powertrain/figures/global_CO2.png}
+    \caption{Global trends in gCO2/km (left axis) and L/100 km (right axis) normalized to NEDC. (Courtesy of ICCT.)}
+    \label{fig:global_CO2}
+\end{figure}
+
+Heavy-duty vehicles (up to 36,280 kg) face stricter emission controls than light-duty vehicles (<3,855 kg). European Euro standards for trucks and buses show dramatic reductions: Euro I (1993) to Euro VI (2014) reduced \ce{NO_x} from 8 to 0.4 g/kWh and PM from 0.6 to 0.01 g/kWh (\autoref{fig:Euro_3_6}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{elec_powertrain/figures/Euro_3_6.png}
+    \caption{Euro III to VI for heavy-duty diesel engines}
+    \label{fig:Euro_3_6}
+\end{figure}
+
+Several factors drive hybridization of commercial vehicles: defined routes, lower maintenance costs, urban emission restrictions (especially \ce{NO_x} and PM), higher continuous power needs, and expensive after-treatment (thousands of dollars) that reduces \ce{NO_x} and PM but not \ce{CO2} or GHGs. GHG and \ce{CO2} reductions instead come from hybrid configurations, fuel cells, and engine downsizing. These factors are increasing heavy-duty vehicle electrification.
+
+\subsection{Drive Cycles}
+
+Drive cycles are standardized profiles for benchmarking fuel economy and emissions using a dynamometer. The EPA cycles (widely referenced in the US) are more rigorous than the NEDC (Europe), which overpredicts fuel economy. The JC08 standard is used in Japan, while WLTP is adopted globally.
+
+The EPA uses five drive cycles (\autoref{tab:drive_cycle_parameters}): FTP (city, Fig. 1.6a), HFET (highway, Fig. 1.6b), US06 (aggressive, Fig. 1.6c), SC03 (city with A/C at 95°F, Fig. 1.6d), and FTP (cold). These capture variations due to temperature, HVAC use, and cold/hot starts.
+
+\begin{table}[H]
+\centering
+
+\begin{tabularx}{\TableLargeWidth}{@{}lcYZ{2.5cm}Z{2.5cm}Y@{}}
+\toprule
+\textbf{Drive cycle} &
+\textbf{Distance (km)} &
+\textbf{Time (s)} &
+\textbf{Average Speed (km/h)} &
+\textbf{Maximum Speed (km/h)} &
+\textbf{HVAC} \\
+\midrule
+
+FTP        & 17.66 & 1874 & 33.76 & 90  &      \\
+FTP (cold) & 17.66 & 1874 & 33.76 & 90  & Heat \\
+HFET       & 16.42 & 765  & 77.28 & 95  &      \\
+US06       & 12.82 & 596  & 77.39 & 127 &      \\
+SCO3       & 5.73  & 596  & 34.48 & 88  & AC   \\
+UDDS (LA4)       & 11.92 & 1369 & 31.34 & 90  &      \\
+NEDC       & 11.02 & 1180 & 33.6  & 120 &      \\
+
+\bottomrule
+\end{tabularx}
+\caption{Drive cycle parameters}
+\label{tab:drive_cycle_parameters}
+\end{table}
+
+
+Test results are combined to generate realistic fuel economy estimates. For the 2017 Toyota Prius Eco (\autoref{tab:prius_eco_epa}), fuel economy varies significantly:
+\begin{itemize}
+    \item FTP: 84.1 mpg
+    \item FTP (cold): 56.6 mpg (33\% decrease)
+    \item SC03: 58 mpg (31\% decrease)
+    \item US06: 50.1 mpg (lowest)
+    \item HFET: 76.9 mpg
+\end{itemize}
+Combined estimates for the Prius Eco: 58 mpg city, 53 mpg highway, 56 mpg combined.
+
+
+
+\begin{table}[H]
+\centering
+
+\begin{tabularx}{\TableLargeWidth}{@{}lYYYYYYYZ{2.5cm}@{}}
+\toprule
+Drive cycle & {\ce{CO2} (g/mile)} & {THC (g/mile)} & {CO (g/mile)} & {\ce{NOx} (g/mile)} & {PM (g/mile)} & {\ce{CH4} (g/mile)} & {\ce{N2O} (g/mile)} & {Unadj. fuel economy (mpg)} \\
+\midrule
+FTP         & 105 & 0.0117 & 0.0644 & 0.0029 &       & 0.0019 & 0.0013 & 84.1 \\
+FTP (cold)  & 153 & 0.1906 & 1.0590 & 0.0229 &       &         &        & 56.6 \\
+HFET        & 115 & 0.0004 & 0.0156 & 0.0001 &       & 0.0003  &        & 76.9 \\
+USO6        & 176 & 0.0249 & 0.201  & 0.0052 &       &         &        & 50.1 \\
+SCO3        & 152 & 0.0406 & 0.2768 & 0.0036 &       &         &        & 58.0 \\
+\bottomrule
+\end{tabularx}
+\caption{EPA data on 2017 Toyota Prius Eco emissions and fuel economy}
+\label{tab:prius_eco_epa}
+\end{table}
+
+
+
+Comparing gasoline and diesel (Tables 1.5, 1.6): Diesel has lower \ce{CO2}, THC, and \ce{CO} but higher \ce{NO_x} and PM. The Lexus RX 450h HEV achieves highway efficiency comparable to diesel while maintaining city efficiency (unlike diesel). The Tesla Model X 90D BEV shows the highest equivalent mpg with zero tailpipe emissions, but reduced range.
+
+\subsection{BEV Fuel Consumption, Range, and mpge}
+
+BEVs produce no tailpipe emissions to their performance is evaluated using energy consumption and fuel economy.
+
+BEV fuel economy is expressed as miles per gallon equivalent (MPGe) which is used to compare electrical energy to gasoline
+
+1 US gallon of gasoline contains \(\sim 33.705 kWh\) of energy
+
+\begin{itemize}
+    \item A 90kWh Tesla Model X 90D stores energy equivalent to about 2.67 gallons of gasoline (\(90/33.705\))
+\end{itemize}
+
+Because electric powertrains are much more efficient than internal combustion engines, BEVs can achieve very high MPGe values despite storing relatively little energy.
+
+The EPA two-cycle test is commonly used to determine BEV fuel economy, measuring performance under:
+
+\begin{itemize}
+    \item City Driving
+    \item Highway Driving
+\end{itemize}
+
+Combined fuel economy is calculated using a weighting of 55\% city driving and 45\% highway driving.
+
+Since testing is performed on a dynamometer under controlled conditions, the measured fuel consumption is adjusted to better represent real-world operation. The combined fuel consumption is divided by 0.7 to account for factors such as:
+
+\begin{itemize}
+    \item Real-world driving conditions
+    \item HVAC (heating and air conditioning) energy use
+\end{itemize}
+
+The adjusted combined fuel consumption (FC) is given by:
+
+\begin{equation}
+    \text{Adjusted Combined FC} = (0.55\times \text{city FC}+0.45\times \text{hwy FC})/0.7 \label{eq:comb_FC}
+\end{equation}
+
+Where
+
+\begin{itemize}
+    \item city FC --  the fuel consumption measured for the city drive cycle (FTP)
+    \item hwy FC -- the fuel consumption measured for the highway (HFET) drive cycle
+\end{itemize}
+
+An example manufacturer data on fuel consumption, measured as electrical kWh/100 miles
+from the charging plug is shown in \autoref{tab:nf_test_res}
+
+\begin{table}[H]
+\centering
+
+\begin{tabularx}{\TableMediumWidth}{@{}lYYY@{}}
+\toprule
+& (kWh/100 mile) & (Wh/km) & mpg \\
+\midrule
+City FC            & 18.65 & 115.8 & 180.7 \\
+Hwy FC             & 23.28 & 144.7 & 144.8 \\
+Combined FC        & 20.73 & 128.8 & 162.6 \\
+Adj. City FC       & 26.64 & 165.6 & 126.5 \\
+Adj. Hwy FC        & 33.26 & 206.7 & 101.3 \\
+Adj. Combined FC   & 29.62 & 184.1 & 113.8 \\
+\midrule
+Range @ BOL        & \multicolumn{3}{c}{153 km (95 miles)}\\
+Range @ EOL        & \multicolumn{3}{c}{123 km (76 miles)}\\
+Range @ Midpoint   & \multicolumn{3}{c}{138 km (86 miles)} \\
+\bottomrule
+\end{tabularx}
+\caption{2015 Nissan Leaf test results}
+\label{tab:nf_test_res}
+\end{table}
+
+The vehicle range can also be estimated using the equation:
+
+\begin{equation}
+    \text{Vehicle Range} = \frac{\eta \times \text{Adjusted Combined FC}}{\text{battery capacity}}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item Vehicle Range --  the maximum distance the vehicle can travel on a fully charged battery (mi)
+    \item \(\eta\) -- the charging efficiency (usually assumed to be \(85\%\))
+    \item battery capacity -- the amount of electrical energy that can be stored in the battery and made available for vehicle propulsion (kWh)
+    \item Adjusted Combined FC -- the calculated vehicle efficiency using \autoref{eq:comb_FC}
+\end{itemize}
+
+For example the energy consumption of the Nissan Leaf is:
+
+\begin{equation}
+    \frac{184.1 \text{ Wh/km}*0.85}{24 \text{ kWh]}} = {153 \text{ km}} \approx 95 \text{ miles}
+\end{equation}
+
+The battery capacity degrades over time due to aging and cycling. For automotive applications, the battery is generally considered to have reached its end of life (EOL) when its usable capacity decreases to approximately \(80\%\) of its beginning-of-life (BOL) capacity:
+
+\begin{equation}
+    \text{Range}_{\text{EOL}} = 0.8* \text{Range}_{\text{BOL}}
+\end{equation}
+
+For the nissan leaf:
+
+\begin{equation}
+    {153 \text{ km}}*0.8 = 138 \text{ km } (86 \text{ miles})
+\end{equation}
+
+Any error between the actual and estimated value is attributed to the storage capacity of the charging efficiency assumption.
+
+The New European Driving Cycle (NEDC) range is determined from laboratory dynamometer testing and does not account for real-world driving conditions.
+
+
+\begin{itemize}
+    \item To better represent actual driving conditions, a reduction of at least 30\% should be applied to the NEDC range.
+    \item This adjustment provides consumers with a more realistic estimate of the vehicle's achievable driving range.
+\end{itemize}
+
+The NEDC range for the example vehicle, the Nissan Leaf is \(200\) k but this is considered optimistic as its based of controlled testing
+
+\begin{equation}
+    \text{mpge} = \frac{33.705 \frac{\text{kWh}}{\text{gal}}}{\text{FC}}
+\end{equation}
+
+
+Where:
+\begin{itemize}
+    \item FC -- fuel consumption in \(\text{kWh/mile}\)
+\end{itemize}
+
+\subsection{Carbon Emissions for Conventional and Electric Powertrains}
+
+The EPA provides estimates of vehicle carbon emissions that include:
+\begin{itemize}
+    \item tailpipe emissions (direct from vehicle)
+    \item upstream emissions )(from fuel.electricity production, transportation and distribution)
+\end{itemize}
+
+These values are based on EPA data from 2017 at which point upstream emissions data for fuel cell vehicles (e.g., Toyota Mirai) were not yet available.
+
+Overall emissions are expected to decrease over time as both vehicle technology and the electrical grid become cleaner and more efficient.
+
+EPA datasets (\autoref{tab:fuel-economy}) include emissions and energy consumption for different vehicle types, including:
+
+\begin{itemize}
+    \item BEVs (battery electric vehicles)
+    \item HEVs (hybrid electric vehicles)
+    \item Diesel vehicles
+    \item Gasoline vehicles
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\newcommand{\rowspace}{\TableRowSpace}
+\begin{tabularx}{\textwidth}{
+    Z{1.8cm}YYZ{1.125cm}Z{1.3cm}Z{1.7cm} Z{2.65cm}>{\centering\arraybackslash}m{1.9cm}
+}
+\toprule
+\multirow{2}{*}{\textbf{Vehicle}} 
+& \multirow{2}{*}{\textbf{Type}} 
+& \multirow{2}{*}{\textbf{Size}} 
+& \multicolumn{3}{c}{\textbf{Fuel economy}} 
+& \multirow{2}{*}{\textbf{\makecell{gCO2e Emissions \\ total (tailpipe)}}} 
+& \multirow{2}{*}{\textbf{\makecell{Range\\(miles)}}} \\
+\cmidrule(lr){4-6}
+& & & \textbf{City (mpge)} & \textbf{Highway (mpge)} & \textbf{Combined (mpge)} & & \\
+\midrule
+
+2017 Nissan Leaf & BEV & Midsize & 124 & 101 & 112 
+& \makecell{100 (Los Angeles)\\180 (United States)\\240 (Detroit)} & 107 \TableRowSpace
+
+2017 Hyundai Ioniq & BEV & Midsize & 150 & 122 & 136 
+& \makecell{90 (Los Angeles)\\150 (United States)\\200 (Detroit)} & 124 \TableRowSpace
+
+2017 Chevy Volt & PHEV & Compact & 106 & -- & -- 
+& \makecell{140 (Los Angeles)\\200 (United States)\\250 (Detroit)} 
+& \makecell{53 (electricity)\\420 (total)} \TableRowSpace
+
+2017 Toyota Prius Eco & HEV & Midsize & 58 & 53 & 56 & 190 (158) & 633 \TableRowSpace
+
+2017 BMW 328d Auto & Diesel & Compact & 31 & 43 & 36 & 346 (285) & 540 \TableRowSpace
+
+2017 BMW 320i Auto & Gasoline & Compact & 23 & 35 & 28 & 381 (323) & 422 \TableRowSpace
+
+2017 Toyota Mirai & Hydrogen & Midsize & 67 & 67 & 67 & Not available & 312 \TableRowSpace
+
+2017 Tesla Model X AWD 90D & BEV & SUV & 90 & 94 & 92 
+& \makecell{130 (Los Angeles)\\220 (United States)\\300 (Detroit)} & 257 \TableRowSpace
+
+2017 Lexus RX 450h AWD & HEV & SUV & 31 & 28 & 30 & 356 (297) & 516 \TableRowSpace
+
+2015 Mercedes-Benz ML250 Bluetec 4MATIC & Diesel & SUV & 22 & 29 & 25 & 499 (413) & 615 \TableRowSpace
+
+2015 Mercedes-Benz ML350 4MATIC & Gasoline & SUV & 18 & 22 & 19 & 561 (456) & 467 \TableRowSpace
+
+2015 Honda Civic & CNG & Compact & 27 & 38 & 31 & 309 (218) & 193 \TableRowSpace
+
+2015 Honda Civic & HEV & Compact & 43 & 45 & 44 & 242 (202) & 581 \TableRowSpace
+
+2015 Honda Civic HF & Gasoline & Compact & 31 & 40 & 34 & 314 (259) & 449 \\
+
+\bottomrule
+\end{tabularx}
+\caption{Fuel economy, upstream carbon emissions, and range (based on 2017 data)}
+\label{tab:fuel-economy}
+\end{table}
+
+Well to wheel -- describes the overal energy flow from the oil or gas well when the fossil fuiel comes out of the ground to the ultimate usage in the vehicle to spin the wheels.
+
+Argonne National Laboratory iin the US developed the GREET (Greenshouse gasses Regulated Emissions and energy used in transportation) a module used to estimate the emissions in EPA models.  
+Cradle-to-grave emissions go further by including:
+
+\begin{itemize}
+    \item Manufacturing of the vehicle
+    \item Battery production (for BEVs)
+    \item End-of-life disposal or recycling
+\end{itemize}
+
+\begin{example}[Ford Focus Example]
+
+BEV version -- incurs about 10.3 metric tons of \ce{CO2 e}
+
+ICE version -- about 7.5 metric tons of \ce{CO2 e}.
+
+The emission of \ce{CO2 e} for the 24 kWh Li-ion battery alone were 3,4 metric tons (or 140 kg per kWh) 
+    
+\end{example}
+
+Even though EVs have zero tailpipe emissions, their total emissions depend on how electricity is generated.
+
+Coal is widely used for base-load electricity but has high \ce{CO2} emissions and additional pollutants like \ce{SO2} and \ce{NO_x}  which contribute to smog and acid rain.
+
+Power grids use a mix of: 
+\begin{itemize}
+    \item coal -- high emissions
+    \item natural gas -- lower emissions, higher efficiency
+    \item nuclear, hydro and renewable (newer-zero emissions)
+\end{itemize}
+
+Coal has \(\sim38\%\) generation efficiency
+
+Gas has \(\sim50\%\) generation efficiency
+
+\begin{example}[Determining Electrical Grid Emissions]
+
+    if 35\% of electricity comes from coal and 40\% comes grom gas with the balance being carbon-free nuclear, hydroelectric and renewable determine the carbon emissions.  
+
+    Adjust answer higher by 20\% to allow for fuel production and distribution and electricity transmission and distribution
+
+    \(\eta_{coal} = 38\%\) and \(\eta_{gas} = 50\%\)
+
+
+    Carbon emissions are \(198 \text{g\ce{CO2}/kWh}\) for gas and \(350 \text{g\ce{CO2}/kWh}\) for coal from \autoref{tab:E_fuels}:
+
+    \begin{equation*}
+        \text{coal: \ce{CO2}/kWh (electrical)} = \frac{350 \ce{CO2}/kWh}{\eta_{coal}} = \frac{350 \ce{CO2}/kWh}{0.38} = 920 \text{ g\ce{CO2}/kWh (electrical)}
+    \end{equation*}
+    \begin{equation*}
+        \text{gas: \ce{CO2}/kWh (electrical)} = \frac{350 \ce{CO2}/kWh}{\eta_{gas}} = \frac{350 \ce{CO2}/kWh}{0.5} = 396 \text{ g\ce{CO2}/kWh (electrical)}
+    \end{equation*}
+
+    The emissions are them prorated according to their grid usage:
+    \begin{equation*}
+    \sum(\% \text{ fuel}) \cdot (\text{emission rate})
+    \end{equation*}
+    \begin{equation*}
+        \begin{aligned}
+        &= 0.35 \cdot 920 \frac{g\ce{CO2}}{\text{kWh (electrical)}}
+        + 0.40 \cdot 396 \frac{g\ce{CO2}}{\text{kWh (electrical)}}
+        + 0.25 \cdot 0 \frac{g\ce{CO2}}{\text{kWh (electrical)}}\\
+        &= 480 \frac{g\ce{CO2}}{\text{kWh (electrical)}}
+        \end{aligned}
+    \end{equation*}
+    \begin{equation*}
+    \text{Emissions} = 1.2 \times 480\ \frac{\ce{g CO2}}{\text{kWh (electrical)}} = 576\ \frac{\ce{g CO2}}{\text{kWh (electrical)}}
+    \end{equation*}
+\end{example}
+
+\subsection{Overview of Vehicle Powertrain Efficiencies}
+
+The overall on-board powertrain and well-to-wheel efficiencies for the various vehicle types are summarized in Table 1.9.
+
+Among the configurations considered, BEVs and FCEVs exhibit the highest well-to-wheel efficiency at approximately 27\%, followed by parallel HEVs at about 24\%. Conventional gasoline vehicles show the lowest efficiency at approximately 14%.
+
+Overall, vehicle electrification significantly improves well-to-wheel efficiency. Furthermore, increased adoption of low-carbon electricity sources such as renewables and nuclear energy can substantially reduce the lifecycle carbon emissions associated with BEVs, FCEVs, and PHEVs.
+
+\begin{table}[H]
+\centering
+
+\begin{tabularx}{\TableMediumWidth}{@{}lYY@{}}
+\toprule
+\textbf{Fuel / Vehicle Type} & \textbf{Powertrain efficiency (\%)} & \textbf{Well-to-wheel efficiency (\%)} \\
+\midrule
+Gasoline SI                 & 17 & 14 \\
+Diesel CI                   & 20 & 17 \\
+BEV                         & 80 & 27 \\
+Gasoline Series HEV         & 25 & 21 \\
+Gasoline Parallel HEV       & 28 & 24 \\
+Hydrogen FCEV               & 45 & 27 \\
+\bottomrule
+\end{tabularx}
+\caption{Drivetrain efficiency comparison}
+    \label{tab:veh_energy_sources_1}
+\end{table}
+
+\subsubsection{Conventional IC Engine Vehicle}
+
+The conventional powertrain transmits mechanical energy from the internal combustion (IC) engine to the drive axle through a clutch, transmission, and gearing (Fig.~\ref{fig:conven_veh_arch}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{elec_powertrain/figures/norm_veh_arch.png}
+    \caption{Conventional vehicle architecture and energy flow}
+    \label{fig:conven_veh_arch}
+\end{figure}
+
+Typical engine efficiencies are \(\eta_{eng} \approx 30\text{–}40\%\) for gasoline and up to \(\sim 40\%\) for diesel. Tank-to-wheel efficiency is approximately 17\% (gasoline) and 20\% (diesel), with additional upstream losses yielding a well-to-tank efficiency of \(\eta_{W-T} \approx 84\%\).
+
+Thus, the well-to-wheel efficiency is:
+\begin{equation}
+    \eta_{W-W} = \eta_{W-T}\eta_{T-W}
+\end{equation}
+
+resulting in overall efficiencies of approximately 14\% (gasoline) to 17\% (diesel).
+
+\subsubsection{BEVs -- Battery Electric Vehicles}
+
+BEVs convert stored electrical energy into mechanical work via an electric drivetrain consisting of a battery, inverter, motor, and control system (Fig.~\ref{fig:BEV_arch}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{elec_powertrain/figures/BEV_arch.png}
+    \caption{BEV architecture and energy flow}
+    \label{fig:BEV_arch}
+\end{figure}
+
+Key efficiencies include battery-to-wheel efficiency \(\eta_{B-W} \approx 80\%\), charging efficiency \(\eta_C \approx 85\%\), and grid efficiency \(\eta_{grid} \approx 40\%\) for fossil-dominated grids.
+
+\begin{equation}
+    \eta_{W-W} = \eta_{grid}\eta_C\eta_{B-W} \approx 0.27
+\end{equation}
+
+Lower energy density of batteries limits driving range compared to liquid fuels.
+
+\subsubsection{HEVs -- Hybrid Electric Vehicles}
+
+HEVs improve fuel efficiency through engine idling elimination, regenerative braking, engine load shifting, and operation near optimal efficiency points. Electric motors also provide high low-speed torque and enable engine downsizing.
+
+PHEVs -- Plug-in Hybrid Electric Vehicles
+
+\begin{itemize}
+    \item PHEVs extend HEV functionality by allowing grid charging, enabling limited all-electric operation.
+    \item They operate in two modes:
+
+    \begin{itemize}
+        \item \textbf{Charge-Depleting (CD)} -- vehicle operates primarily as a BEV, reducing battery state of charge
+        \item \textbf{Charge-Sustaining (CS)} -- operates as an HEV, maintaining battery SOC
+    \end{itemize}
+
+    \item This allows flexible operation between electric and hybrid driving depending on energy availability and demand.
+\end{itemize}
+
+
+Series HEV
+
+\begin{itemize}
+    \item In a series HEV, the IC engine drives a generator and all mechanical energy is converted to electrical energy before reaching the wheels via an electric motor.
+
+    \item This enables optimal engine operation but introduces multiple energy conversion stages.
+
+    \item Typical component efficiencies:
+
+    \begin{itemize}
+        \item \(\eta_{eng}=30\text{–}40\%\)
+        \item \(\eta_{gen}=80\text{–}90\%\)
+        \item \(\eta_{B-W}\approx80\%\)
+        \item \(\eta_C\approx90\%\)
+    \end{itemize}
+\end{itemize}
+
+\begin{equation}
+    \eta_{W-W} = \eta_{W-T}\eta_{eng}\eta_{gen}\eta_{B-W} \approx 21\%
+\end{equation}
+
+Parallel HEV
+
+\begin{itemize}
+    \item In a parallel HEV, both the engine and electric motor can directly supply torque to the drive axle. The engine may also recharge the battery.
+
+    \item This architecture reduces conversion losses compared to series hybrids while maintaining electric assist capability.
+\end{itemize}
+
+\begin{equation}
+    \eta_{W-W} = \eta_{W-T}\eta_{eng}\eta_{pt-W}
+\end{equation}
+
+\begin{itemize}
+    \item with \(\eta_{pt-W} \approx 80\%\), yielding a representative efficiency of \(\sim 24\%\).
+\end{itemize}
+
+Series-Parallel HEV
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{elec_powertrain/figures/series_parr_HEV.png}
+    \caption{Series-parallel HEV architecture and energy flow}
+    \label{fig:series_parr_HEV}
+\end{figure}
+
+\begin{itemize}
+    \item Series-parallel (power-split) HEVs use a planetary gear set to distribute engine power between mechanical drive and electrical generation paths.
+
+    \item This allows the vehicle to dynamically switch between series and parallel operation modes, optimizing efficiency across a wide range of driving conditions.
+\end{itemize}
+
+\begin{equation}
+    \eta_{W-W} = \eta_{W-T}\eta_{eng}\eta_{pt-W}
+\end{equation}
+
+\begin{itemize}
+    \item Representative well-to-wheel efficiency is approximately \(\sim 24\%\), similar to parallel HEVs but with improved operating flexibility.
+\end{itemize}
+
+\subsubsection{FCEV -- Fuel Cell Electric Vehicles}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{elec_powertrain/figures/FCEV_arch.png}
+    \caption{FCEV architecture and energy flow}
+    \label{fig:FCEV_arch}
+\end{figure}
+
+Fuel cell vehicles, similar in concept to HEVs, use a battery to buffer transient power demands and absorb regenerative braking energy, since energy cannot be directly regenerated into the fuel cell system.
+
+A unidirectional DC-DC boost converter interfaces the fuel cell stack to the high-voltage DC link supplying the electric drive. This converter operates at high efficiency, typically \(\eta_{conv} \approx 98\%\).
+
+Hydrogen production and delivery (often via steam reforming of CNG) introduces upstream losses, with a representative well-to-tank efficiency of \(\eta_{W-T} \approx 60\%\). The fuel cell stack operates at an efficiency of approximately \(\eta_{fc} \approx 58\%\) under optimal operating conditions with battery buffering.
+
+The drivetrain (including power electronics and motor system) has a wheel-to-powertrain efficiency of approximately \(\eta_{pt-W} \approx 78\%\), slightly lower than BEVs due to conversion stages.
+
+Thus, the overall well-to-wheel efficiency is:
+\begin{equation}
+    \eta_{W-W} = \eta_{W-T}\eta_{fc}\eta_{pt-W}
+\end{equation}
+
+Resulting in a representative overall efficiency of approximately:
+\begin{equation}
+    \eta_{W-W} \approx 0.27
+\end{equation}
+
+\subsubsection{Case Study Comparison of Conventional, Hybrid, Battery, and Fuel Cells Vehicles}
+
+A case study is conducted evaluate carbon emissions, powertrain efficiency, and fuel economy for a representative test vehicle operating over a simple drive cycle. The following powertrain configurations are investigated: gasoline, diesel, battery electric (BEV), series hybrid electric (series HEV), series-parallel hybrid electric (series-parallel HEV), and fuel cell electric (FCEV).
+
+The results are summarized in Table 1.10. Conventional gasoline and diesel vehicles are modeled with 40 L fuel tanks, the BEV with a 60 kWh battery, and the FCEV with 5 kg of hydrogen storage. Estimated powertrain efficiencies indicate that the BEV is the most efficient configuration, followed by the FCEV, while the conventional gasoline vehicle is the least efficient at approximately 20.4\%. Similar trends are observed in fuel consumption (Wh/km or L/100 km) and fuel economy (mpge).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\TableLargeWidth}{@{}llccccYYZ{2cm}@{}}
+\toprule
+& \multirow{2}{*}{\textbf{Fuel}} 
+& \multirow{2}{*}{\textbf{Storage}} 
+& \multirow{2}{*}{\textbf{\makecell{\(\eta_{\text{pt}}\)\\(\%)}}} 
+& \multicolumn{2}{c}{\textbf{FC\(_{\text{in}}\)}} 
+& \multirow{2}{*}{\textbf{\makecell{mpge\\(US) (mpg)}}} 
+& \multirow{2}{*}{\textbf{\makecell{\ce{CO2}\\(g\ce{CO2}/km)}}} 
+& \multirow{2}{*}{\textbf{\makecell{Range\\(km)}}} \\
+\cmidrule(lr){5-6}
+& & & & (Wh/km) & (L/100 km) & & & \\
+\midrule
+
+SI & Gasoline & 40 L & 20.4 & 512 & 5.78 & 40.7 & 134 & 692 \TableRowSpace
+CI & Diesel & 40 L & 24.1 & 434 & 4.32 & 54.4 & 115 & 926 \TableRowSpace
+BEV & Electricity & 60 kWh & 84.6 & 146 &  & 144 & 73/1.5 & 485 \TableRowSpace
+\makecell[l]{Series\\HEV} & Gasoline & 40 L & 26.4 & 396 & 4.47 & 52.7 & 103 & 895 \TableRowSpace
+\makecell[l]{Series-\\Parallel HEV} & Gasoline & 40 L & 32.7 & 320 & 3.6 & 65.2 & 84 & 1108 \TableRowSpace
+FCEV & Hydrogen & 5 kg & 47.1 & 222 &  & 94 & 69 & 750 \\
+
+\bottomrule
+\end{tabularx}
+\caption{Drivetrain comparison across different vehicle types}
+    \label{tab:veh_energy_sources_2}
+\end{table}
+
+Carbon emissions are below 100 g\ce{CO2}/km for the BEV, FCEV, and series-parallel HEV, which correspond to the most efficient architectures. BEV emissions are approximately 73 g\ce{CO2}/km in the United States, but can be as low as 1.5 g\ce{CO2}/km in countries such as Norway.
+
+This variation highlights the strong dependence of BEV emissions on grid carbon intensity. Typical grid emissions in the United States and many regions are near 500 g\ce{CO2}/kWh, while Norway’s predominantly hydroelectric grid operates near 10 g\ce{CO2})/kWh, leading to significantly lower lifecycle emissions. These results emphasize the importance of decarbonizing electricity generation through renewables such as wind, solar photovoltaics, and hydroelectric power.
+
+Finally, the BEV exhibits a nominal driving range of approximately 485 km, which is lower than that of the other evaluated technologies, highlighting an important trade-off between efficiency and energy storage density.
+
+
+\subsection{Comparison of Automotive and Other Transportation Technologies}
+
+Fuel consumption per kilometer per metric ton for various transportation modes is shown in Figure 1.13. On a normalized basis, jet aircraft exhibit efficiency comparable to light-duty vehicles, while rail, shipping, and trucking modes are significantly more efficient. Similar trends are observed when considering fuel economy on a per-passenger-distance basis.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/fc_liter_ton.png}
+    \caption{Fuel consumption per kilometer per tonne [liter/km/tonne]}
+    \label{fig:fc_liter_ton}
+\end{figure}
+
+Figure 1.14 compares peak power-to-weight ratios across transportation technologies. Commercial trucks and buses exhibit substantially lower power-to-weight ratios than light-duty vehicles such as sedans and SUVs, reflecting their emphasis on load capacity rather than acceleration performance.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/power_weight_rat.png}
+    \caption{Power-to-weight ratio for various transportation options in kW/tonne}
+    \label{fig:power_weight_rat}
+\end{figure}

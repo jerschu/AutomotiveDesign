@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   version="1.1"
+   id="svg1"
+   width="584"
+   height="362.39999"
+   viewBox="0 0 584 362.39999"
+   sodipodi:docname="beam_sec.svg"
+   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#999999"
+     borderopacity="1"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="1.5082604"
+     inkscape:cx="348.08314"
+     inkscape:cy="193.26902"
+     inkscape:window-width="1920"
+     inkscape:window-height="991"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g1">
+    <inkscape:grid
+       id="grid2"
+       units="px"
+       originx="0"
+       originy="0"
+       spacingx="1"
+       spacingy="0.99999999"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="5"
+       enabled="true"
+       visible="false" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Image"
+     id="g1">
+    <path
+       style="fill:none;stroke:#000200;stroke-width:3;stroke-dasharray:none"
+       d="m 128.92626,85.794565 -2.34411,33.286415 -66.572837,8.90763 -34.224061,34.69289 -0.468823,31.41112 9.376455,9.37646 v 15.00233 l -10.3141,7.03234 -1.406469,29.53583 8.907633,9.37646 -1.406469,12.65821 -10.3141,9.84528 0.468822,13.12704 11.720569,10.78292 94.7022,9.37646 1.87529,28.12936 3.28176,-24.37878 87.20103,-36.09936 33.75524,-69.85459 -3.75058,-11.25174 -10.78292,-4.21941 -2.81294,-9.84528 0.46882,-36.09935 -7.50116,-9.37645 -85.79457,-11.72057 -2.34411,-12.65822 -11.72057,-8.90763 z"
+       id="path1"
+       sodipodi:nodetypes="cccccccccccccccccccccccccccc" />
+    <path
+       style="fill:#7f7f7f;fill-opacity:1;stroke:#000200;stroke-width:3;stroke-dasharray:none"
+       d="m 370,125 v 15 l 82.41396,5 L 450,315 l -80,5 v 15 h 180 v -15 l -80,-5 V 145 l 80,-5 v -15 z"
+       id="path2" />
+    <text
+       xml:space="preserve"
+       style="font-size:26.6667px;line-height:1.2;font-family:arial;-inkscape-font-specification:arial;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#7f7f7f;fill-opacity:1;stroke:none;stroke-width:3;stroke-dasharray:none"
+       x="122.99197"
+       y="36.87859"
+       id="text2"
+       inkscape:transform-center-y="-14.064683"><tspan
+         sodipodi:role="line"
+         id="tspan2"
+         x="122.99197"
+         y="36.87859"
+         style="font-size:26.6667px;text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1">Automotive Rocker</tspan><tspan
+         sodipodi:role="line"
+         x="122.99197"
+         y="68.878632"
+         style="font-size:26.6667px;text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1"
+         id="tspan3">Typical Section</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:26.6667px;line-height:1.2;font-family:arial;-inkscape-font-specification:arial;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#7f7f7f;fill-opacity:1;stroke:none;stroke-width:3;stroke-dasharray:none"
+       x="449.55844"
+       y="36.87859"
+       id="text2-9"
+       inkscape:transform-center-y="-14.064683"><tspan
+         sodipodi:role="line"
+         x="449.55844"
+         y="36.87859"
+         style="font-size:26.6667px;text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1"
+         id="tspan3-0">Civil Enginering</tspan><tspan
+         sodipodi:role="line"
+         x="449.55844"
+         y="68.878632"
+         style="font-size:26.6667px;text-align:center;text-anchor:middle;fill:#000000;fill-opacity:1"
+         id="tspan4">Typical Section</tspan></text>
+    <rect
+       style="fill:none;fill-opacity:1;stroke:none;stroke-width:3;stroke-dasharray:none"
+       id="rect4"
+       width="194.26355"
+       height="155.80864"
+       x="219.45813"
+       y="99.452324"
+       rx="2.5" />
+    <path
+       style="fill:none;fill-opacity:1;stroke:none;stroke-width:3;stroke-dasharray:none"
+       d="M 128.926 170.528 l 284.795 0 M 128.926 255.261 l 0 -169.466 M 128.926 170.528 C 132.882 169.743 136.837 168.959 140.793 168.175 C 144.748 167.391 148.704 166.608 152.659 165.826 C 156.615 165.044 160.57 164.263 164.526 163.485 C 168.481 162.707 172.437 161.93 176.392 161.156 C 180.348 160.383 184.303 159.612 188.259 158.844 C 192.214 158.077 196.17 157.312 200.125 156.552 C 204.081 155.792 208.036 155.036 211.992 154.284 C 215.947 153.533 219.903 152.786 223.858 152.045 C 227.814 151.304 231.769 150.568 235.725 149.837 C 239.68 149.107 243.636 148.383 247.591 147.666 C 251.546 146.948 255.502 146.238 259.457 145.534 C 263.413 144.83 267.368 144.134 271.324 143.446 C 275.279 142.757 279.235 142.076 283.19 141.404 C 287.146 140.732 291.101 140.068 295.057 139.413 C 299.012 138.758 302.968 138.113 306.923 137.476 C 310.879 136.84 314.834 136.213 318.79 135.597 C 322.745 134.98 326.701 134.374 330.656 133.778 C 334.612 133.182 338.567 132.597 342.523 132.023 C 346.478 131.449 350.434 130.886 354.389 130.335 C 358.345 129.783 362.3 129.244 366.256 128.716 C 370.211 128.189 374.167 127.673 378.122 127.17 C 382.078 126.667 386.033 126.177 389.989 125.7 C 393.944 125.222 397.9 124.758 401.855 124.307 C 405.811 123.856 409.766 123.418 413.722 122.994"
+       title="sin(x)"
+       id="path6" />
+  </g>
+</svg>

@@ -1,0 +1,1200 @@
+\section{Response Prediction by Numerical Methods}
+
+Systems involving more than two masses and/or nonlinear energy absorbers become too complex to solve in closed form, requiring numerical methods for dynamic response evaluation.
+
+Closed-form solutions are explored first for simpler configurations — including two non-isomorphic hybrid/standard solid models, combinations of hybrid models, and point-mass special cases — with the goal of comparing dynamically equivalent hybrid models.
+
+When models exceed two masses or include non-linear absorbers, closed-form solutions become impractical, making numerical evaluation and integration techniques necessary.
+
+In multi-mass systems, unloading behavior of spring elements is just as important as loading, since one mass unloading can trigger loading in neighboring masses, affecting the entire system's response. The analysis also covers power curve loading/unloading with hysteresis energy loss and permanent deformation.
+
+A lumped-parameter software tool called CRUSH II (with animation capability) is used to accelerate dynamic model solving. The introduction also covers force-deflection formulas for simple structures, lumped-parameter models for full frontal, side, and frontal offset impacts, and the concept of splitting a spring-mass model for offset impact analysis, including model validation.
+
+
+ hybrid model is a combination of Maxwell and Kelvin models. It has three elements: two springs and one damper. 
+
+ \begin{figure}[H]
+     \centering
+     \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/hybrid1.png}
+     \caption{Hybrid Model \#1 \cite{huang2002vehicle}}
+     \label{fig:hybrid1}
+ \end{figure}
+  \begin{figure}[H]
+     \centering
+     \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/hybrid2.png}
+     \caption{Hybrid Model \#2 \cite{huang2002vehicle}}
+     \label{fig:hybrid2}
+ \end{figure}
+
+These three elements are connected in such a way that the two hybrid models are structurally and functionally different (non-isomorphic).
+
+Each hybrid model has two mass systems with a closing speed of \(V_{12}\)
+
+The effective mass system is utilized to simplify the two mass system.
+
+The hybrid model has been used in an impact dynamics study of the body mount in a body-on-frame vehicle, and the lateral impact modeling of the thorax of a driver in a car accident.
+
+\begin{derivation}[Effective-mass characteristic equation]
+Using the effective mass system approach, the E.O.M. can be expressed as one second-order D.E. and one first-order D.E., or as one third-order D.E.
+
+\begin{equation}
+    s^3-ts^2+us-v=0
+\end{equation}
+
+For hybrid model 1:
+\begin{equation}
+    \begin{array}{ccc}
+        \displaystyle  t = \frac{-R\omega_e}{2\zeta} & u = (1+R)\omega_e^2 & \displaystyle  v = \frac{-R\omega_e^3}{2\zeta}  \\
+    \end{array}
+\end{equation}
+
+For hybrid model 2:
+\begin{equation}
+    \begin{array}{ccc}
+        \displaystyle  t = \frac{-(1+R)\omega_e}{2\zeta} & u = R\omega_e^2 & \displaystyle  v = \frac{-R\omega_e^3}{2\zeta}  \\
+    \end{array}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(\omega_e=\sqrt{k_1/m_e}\) -- undamped natural frequency
+    \item \(\zeta=c/(2m_e\omega_e)\) -- damping factor
+    \item \(m_e = m_1m_2/(m_1+m_2)\) -- effective mass
+    \item \(R=k_2/k_1\) -- stiffness ratio
+\end{itemize}
+
+The three roots consist of one real root 
+\(\beta\) and a pair of complex conjugates \(\epsilon\pm i\omega\)
+
+In the Kelvin model (spring and damper in parallel), the initial deceleration is non-zero at time zero. The initial slope of the deceleration vs. displacement curve depends only on \(\omega\) and \(\zeta\), independent of impact speed.
+
+\begin{equation}
+    \frac{d\dot{x}}{dt}\bigg|_{t=0}=\omega^2 (4\zeta^2-1)
+\end{equation}
+
+The initial slope changes sign when \(\zeta >0\). The jerk at time zero is given by:
+
+\begin{equation}
+    j=v_0\cdot k
+\end{equation}
+
+Since the hybrid model is linear, the principle of superposition applies. For example, transient displacement at 10 mph equals twice that at 5 mph.
+
+Two hybrid models in series (vehicle-to-vehicle impact) can be combined into one effective hybrid model. The combined parameters are:
+
+\begin{equation}
+    \begin{array}{ccc}
+        \displaystyle K_1 = \frac{K_{11}k_{12}}{K_{11}+k_{12}} & \displaystyle  K_2 = \frac{K_{21}k_{22}}{K_{21}+k_{22}} & \displaystyle  c = \frac{c_1c_2}{c_1+c_2} \\
+    \end{array}
+\end{equation}
+
+Two hybrid models are dynamically equivalent when their characteristic equation coefficients match. Given parameters for Hybrid \#1, those for Hybrid \#2 can be computed. Equivalency applies to kinematic, crush, and energy responses of the masses, but not to individual energy absorbers.
+
+\end{derivation}
+
+\subsection{Two Mass-Spring-Damper Model (2-MSD)}
+
+The 2-MSD model simulates rigid barrier impacts where:
+
+\begin{itemize}
+    \item \(m_1\) -- frame rail (chassis) mass
+    \item \(m_2\) -- passenger compartment mass
+
+    
+\end{itemize}
+
+Alternative applications: 
+
+\begin{itemize}
+    \item \(m_1\) --  vehicle structure with energy absorbers
+    \item \(m_2\) -- torso with restraint system.
+\end{itemize}
+
+
+The characteristic equation is a 4th-order polynomial with all positive coefficients (a posinomial). No positive roots exist. Three possible root combinations:
+
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{clc}\toprule
+        Case& Root Combination&Damping Level\\ \midrule
+        1& Two pairs of complex conjugates&Moderate damping\\
+        2&   One complex conjugate pair + two real negative roots&Moderate to high\\
+        3&   Four real negative roots&Large damping (no oscillation)\\  \bottomrule \end{tabular}
+    \caption{Solutions of characteristic Equations \cite{huang2002vehicle}}
+    \label{tab:char_eq_sols}
+\end{table}
+
+\begin{example}[31 mph Fixed Barrier Impact Example]
+
+\begin{equation*}
+    \begin{array}{cc}
+       m_1 = 1\text{ klb}  & m_2 = 2\text{ klb}\\
+    \end{array}
+\end{equation*}
+\begin{equation*}
+    \begin{array}{cc}
+       k_1 = 6.28 \text{ klb/in}  & k_2 = 3.96 \text{ klb/in} \\
+    \end{array}
+\end{equation*}
+\begin{equation*}
+    \begin{array}{cc}
+       c_1 = 0.076 \text{ klb-s/in}  & c_2 = 0.056 \text{klb-s/in} \\
+    \end{array}
+\end{equation*}
+\begin{equation*}
+    s^4+62.1s^3 +5043.2s^2 +48974s+1856910=0
+\end{equation*}
+\begin{equation*}
+    s_{1,2}= -2.86 \pm i 20.61
+\end{equation*}
+\begin{equation*}
+    s_{3,4}= -28.21 \pm i 59.09
+\end{equation*}
+\begin{center}
+    \begin{tabular}{>{\centering\arraybackslash}p{0.15\linewidth}>{\centering\arraybackslash}p{0.25\linewidth}>{\centering\arraybackslash}p{0.25\linewidth}}\toprule
+    k & 1 & 2 \\\midrule
+    \(p_k\) & 2.87 & 28.21 \\
+    \(q_k\) & 20.61 \text{ rad/s } (3.3 \text{ Hz}) & 59.09 \text{ rad/s } (9.4 \text{ Hz})\\ \bottomrule
+    \end{tabular}
+\end{center}
+
+The closed for displacement equation for mass \(i\) is:
+
+\begin{equation*}
+    x_i = x_{i1}+x_{i2} = A_{i1}e^{-p_1 t}S(q_1t+\phi_{i1})+A_{i2}e^{-p_2 t}S(q_2t+\phi_{i2})
+\end{equation*}
+\end{example}
+
+Pre-Program Vehicle Structural Analysis -- Using the Imbedded Random Search (IRS) technique, stiffness and damping coefficients can be estimated to meet crush requirements (maximum displacement and timing).
+
+Post-Crash Structural Analysis -- Given accelerometer data from A-pillar and B-pillar locations, structural parameters between the locations can be computed.
+
+ \subsection{Natural Frequencies in Two-mass Systems}
+
+ A two mass-spring-damper system has two modes of vibration with two undamped natural frequencies.
+
+
+\begin{equation}
+    \begin{array}{cc}
+      \displaystyle f_1 = \sqrt{\frac{k_1/m_1}{1+r_k(1-x)}}  &  \displaystyle f_2 =\sqrt{\frac{r_k(1-x)}{1+r_k(1-x)}}\cdot \sqrt{\frac{k_2}{m_2}} \\
+    \end{array}
+\end{equation}
+
+The dynamic coupling factor \(x\) depending on:
+
+\begin{itemize}
+    \item mass ratio \(r_m=m_1/m_2\)
+    \item stiffness ratio \(r_k=k_1/k_2\)
+\end{itemize}
+
+\begin{equation}
+    x = \frac{(1+r_m+r_k)-\sqrt{(1+r_m+r_k)^2-4r_mr_k}}{2r_k}
+\end{equation}
+
+Decoupling Special Cases:
+
+\begin{enumerate}
+    \item \(m_1=0\) (point mass) \(\rightarrow\) system decouples, effective spring rate \(k_x=k_1k_2/(k_1+k_2)\)
+    \item \(m_2 = \infty\) \(\rightarrow\) natural frequency of \(m_1\) depends on springs in parallel
+    
+\end{enumerate}
+
+Adding an identical spring-mass system in series creates two natural frequencies: one higher and one lower than the original. The lower frequency mass has a longer crash duration and haversine pulse shape.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/nf_double_up.png}
+    \caption{Natural Frequencies of a Double-Up Spring-Mass System \cite{huang2002vehicle}}
+    \label{fig:double_up_nf}
+\end{figure}
+
+The mass ratio and stiffness ratio are equal to one (\(r_k = r_m =1\)) so 
+\begin{equation}
+    x = \frac{(1+r_m+r_k)-\sqrt{(1+r_m+r_k)^2-4r_m r_k}}{2r_k}=\frac{3-\sqrt{9-4}}{2}=0.382
+\end{equation}
+\begin{equation}
+ f_1' = \frac{1}{2\pi}\sqrt{\frac{k_1}{m_1}}=1Hz
+\end{equation}
+\begin{equation}
+ f_2' = \sqrt{\frac{r_k(1-x)}{1+r_k (1-x)}}=\sqrt{\frac{0.618}{1+0.618}}=0.62 \text{ Hz}
+\end{equation}
+
+\subsection{Numerical Searching Techniques}
+\begin{derivation}[Embedded Random Search (IRS)]
+
+Used to find optimal solutions satisfying an objective function. The probability of hitting the target zone after \(n\) random drawings:
+
+\begin{equation} 
+    P = 1 - (1-a)^n \label{eq:proba}
+\end{equation}
+\begin{equation}
+    n = \frac{\ln(1-p)}{\ln(1-a)}
+\end{equation}
+Where
+
+\begin{itemize}
+    \item \(P\) -- probability of having at least one event being on the target
+    \item \(a = V'/V\) -- volume ratio of target zone (\(V'\)) to design space (\(v\))
+    \item n - number of random drawings (shootings in the design space
+\end{itemize}
+
+
+
+The design space \(v\) is a 3-dimensional unit cube (with 3 design variables) where the volume is 1 so the relation of each side of the target cube is:
+
+\begin{equation}
+    a=\frac{v'}{v}=\frac{s'^3}{s^3}=0.1
+\end{equation}
+
+Where
+\begin{itemize}
+    \item \(s'\) -- the length of each side of cube \(v'\)
+    \item \(s\) -- length of each side of \(v\)
+\end{itemize}
+
+since \(s=1\) for the original unit sube then:
+
+\begin{equation}
+    s' = a^{1/3} = 0.1^{1/3}=0.464
+\end{equation}
+
+The above computation (\autoref{eq:proba}) is for the first pass of the searching process. If the same process is repeated, then after \(N\) passes, the final confidence level becomes \(P_{final}\)
+
+\begin{equation}
+    P_{final}=P^N
+\end{equation}
+
+
+
+For a design space of d-dimensions (with d variables) the relolution of each variable after each pass is then 
+
+\begin{equation}
+    a = \frac{v'}{V}=\frac{s'^d}{S^d}
+\end{equation}
+\begin{equation}
+    s'_{final}=(a^N)^{1/d}S = (a^N)^{1/d}
+\end{equation}
+
+Where
+
+\begin{itemize}
+    \item d -- number od design variables in space (or d-dimensional hypercube)
+\end{itemize}
+
+\end{derivation}
+\begin{example}[Imbedded Random Search Example]
+
+For confidence level of 99\% and a volume ratio of 0.1 \(P=0.99\) and \(a=0.1\) then:
+
+\begin{equation*}
+    n=\frac{\ln(1-0.99)}{1-0.1}=\frac{-4.6052}{-1.054}=44
+\end{equation*}
+
+
+In each pass \(a=0.1\), \(P=0.99\) then \(n=44\) for \(N \text{(number of passses)}=3\)
+ \begin{equation*}
+     P_{final} = P^N=(0.99)^3=0.97
+ \end{equation*}
+ \begin{equation}   
+ S'_{final}=(a^3)^{1/3}=a=0.1
+ \end{equation}
+    
+\end{example}
+
+\begin{derivation}[Newton-Raphson Search Algorithm]
+
+Numerical method used to solve \(f(F)=0\) iteratively
+
+\begin{equation}
+    F_{i+1}=F_i - \frac{f(F_i)}{f'(F_i)}
+\end{equation}
+
+Converges rapidly (typically \(<3\) iterations for error \(<0.001\)).
+
+\end{derivation}
+
+\subsection{Loading and Unloading Simulation}
+
+loading and unloading curves for the struck (\#1) and striking (\#2) vehicles are shown in \autoref{fig:load_unload}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/load_unload.png}
+    \caption{Loading and Unloading Phases of Two Vehicles \cite{huang2002vehicle}}
+    \label{fig:load_unload}
+\end{figure}
+
+Loading phase -- Defined by power curve
+
+\begin{equation}
+    F=kD^n
+\end{equation}
+
+\begin{itemize}
+    \item In dynamic simulation newton raphson mention is used for computation to compute individual deflection of the nonlinear springs
+\end{itemize}
+ 
+Unloading phase -- defined by a constant slope
+
+\begin{equation}
+    F = k'D
+\end{equation}
+
+\begin{itemize}
+    \item the relative deformations of the two EA's and the corresponding unloading force are explicitly computed.
+\end{itemize}
+
+\subsubsection{Loading Phase Simulation}
+
+Generally there are two non-linear springs involved in the force-deflection computation. 
+
+Given a total deflection of the two springs obtained from the numerical integration at each time step, the method computes the force and individual deflection
+
+\begin{derivation}[Loading Phase Simulation]
+    Given \(D_t\) (total deformation = \(D_1+D_2\)), \(k_i\), \(n_i\) where \(i=1,2\) 
+    
+    Find \(F\), \(D_1\) and \(D_2\)
+
+    \begin{equation*}
+        \text{Let: }\alpha = 1/n_1 \text{ and } \beta=1/n_2
+    \end{equation*}
+    \begin{equation}
+        D_t = D_1+D_2=\left(\frac{F}{k_1}\right)^{\alpha}+\left(\frac{F}{k_2}\right)^{\beta}
+    \end{equation}
+    \begin{equation*}
+        \text{Let: }f = \left(\frac{F}{k_1}\right)^{\alpha}+\left(\frac{F}{k_2}\right)^{\beta}-D_t=0
+    \end{equation*}
+    \begin{equation*}
+        \text{then: }f' =\frac{df}{dF}= \alpha \frac{F^{\alpha-1}}{k_1^\alpha}+\beta\frac{F^{\beta-1}}{k_2^\beta}
+    \end{equation*}
+
+    The solution of \(F\) and \(F^*\) can be obtained by applying the newton-raphson algorithm
+\end{derivation}
+
+\subsubsection{Unloading Phase Simulation}
+
+The initial conditions of the unloading phase simulation are the final conditions of the loading phase simulation. 
+
+The force and the individual deflections of the two springs depend on the total
+deflection and unloading stiffnesses of the two springs. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/f_def_unload.png}
+    \caption{Force-Deflection Computation in the Unloading Phase \cite{huang2002vehicle}}
+    \label{fig:f_def_unload}
+\end{figure}
+
+Where:
+
+\begin{itemize}
+    \item \(F_{max}\) -- maximum force developed in the loading phase
+    \item \(D_{i,max}\) - maximum deflection of the non-linear spring \(i\)
+    \item \(k_1'\), \(k_2'\) -- unloading stiffness of the two springs
+    \item \(F'\) -- unloading force
+    \item \(D_1'\), \(D_2'\) -- individual unloading deflections of the two springs
+    \item \(P_1\), \(P_2\) -- permanent deformations of the two springs
+\end{itemize}
+
+\begin{derivation}[Unloading Phase Simulation]
+Since:
+\begin{equation*}
+    k_i' = F_{max}/(D_{i,max}-P_i)
+\end{equation*}
+\begin{equation*}
+    P_i= D_{i,max}-F_{max}/k_i'
+\end{equation*}
+
+ Given: \(D_t\) (Total Deformation = \(D_1'+D_2'\)), \(k_i\), \(i=1,2\)
+
+ Find: \(F'\), \(D_1'\), \(D_2'\) (3 unknowns)
+
+ \begin{equation*}
+     \begin{array}{c}
+          (D_1'-P_1)k_1'=F'\\
+          (D_2'-P_2)k_2'=F'\\
+          D_1'+D_2'=D_t\\
+     \end{array}
+ \end{equation*}
+
+    Solution:
+
+    \begin{equation}
+        \begin{array}{c}
+             \displaystyle D_2'=\left[\frac{k_1'}{k_1'+k_2'}\right]\left[\left(\frac{k_2'}{k_1'}\right)P_2-P_1+D_t\right]\\
+             D_1'=D_t-D_2'\\
+             F' = (D_1'-P_1)k_1'
+        \end{array}
+    \end{equation}
+\end{derivation}
+
+\subsubsection{Model with Power Curve Loading and Unloading}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/parametric_load_unload.png}
+    \caption{Parametric Relationships in Loading/Unloading Cycles \cite{huang2002vehicle}}
+    \label{fig:para_load_unload}
+\end{figure}
+
+\autoref{fig:para_load_unload} shows the general loading, reloading, and unloading power curves. 
+Unloading starts at the end of loading.
+
+Where:
+
+\begin{itemize}
+    \item \(x_i\) -- starting point of loading
+    \item \(U\) -- starting point of unloading
+    \item \(x_r\) -- reloading point
+    \item \(k'\) and \(n'\) -- the two parameters defining the unloading power curve
+    \item \(E_h\) -- specified hysteresis energy
+    \item \(x_p\) -- permanent deformation
+\end{itemize}
+
+
+\begin{derivation}[Model with Power Curve Loading and Unloading]
+    
+
+The loading and unloading curves are defined as
+
+\begin{equation}
+a_x = k(x-x_i)^n
+\label{eq:loading_curve}
+\end{equation}
+
+for loading, and
+
+\begin{equation}
+a_x = k'(x-x_p)^{n'}
+\label{eq:unloading_curve}
+\end{equation}
+
+for unloading.
+
+The loading energy is
+
+\begin{equation}
+E_L
+=
+\int_{x_i}^{U} a_x \, dx
+=
+\int_{x_i}^{U} k(x-x_i)^n \, dx
+=
+\frac{k}{n+1}(U-x_i)^{n+1}
+\label{eq:loading_energy}
+\end{equation}
+
+and the unloading energy is
+
+\begin{equation}
+E_U
+=
+\int_{x_p}^{U} a_x \, dx
+=
+\int_{x_p}^{U} k'(x-x_p)^{n'} \, dx
+=
+\frac{k'}{n'+1}(U-x_p)^{n'+1}.
+\label{eq:unloading_energy}
+\end{equation}
+
+The hysteresis energy is defined as
+
+\begin{equation}
+E_h = E_L - E_U.
+\label{eq:hysteresis_energy}
+\end{equation}
+
+Define the permanent deformation ratio as
+
+\begin{equation}
+p = \frac{x_p-x_i}{U-x_i}
+\label{eq:perm_ratio}
+\end{equation}
+
+and the hysteresis energy factor as
+
+\begin{equation}
+h = \frac{E_h}{E_L}.
+\label{eq:hysteresis_factor}
+\end{equation}
+
+Substituting \autoref{eq:loading_energy} and \autoref{eq:unloading_energy} into \autoref{eq:hysteresis_factor} gives
+
+\begin{equation}
+h = 1 - \frac{E_U}{E_L} = 1 - \frac{\dfrac{k'}{n'+1}(U-x_p)^{n'+1} }{ \dfrac{k}{n+1}(U-x_i)^{n+1}} = \frac{n+1}{n'+1}(1-p)
+\label{eq:hysteresis_closed}
+\end{equation}
+
+For the special case of a perfectly elastic component, \(x_p=x_i\), hence
+
+\begin{equation}
+p = 0.
+\end{equation}
+\begin{equation}
+h = \frac{n'-n}{n'+1}
+\end{equation}
+
+\end{derivation}
+
+For a spring-damper model with power curve loading and unloading characteristics, the numerical simulation follows the flow chart:
+
+\begin{figure}[H]
+    \centering
+    \begin{ScaledTikz}[\FigureLargeWidth][
+    >=Latex,
+    node distance=1.2cm and 1.8cm,
+    font=\small,
+    block/.style={
+        draw,
+        rectangle,
+        align=center,
+        minimum width=4.8cm,
+        minimum height=1.3cm
+    },
+    smallblock/.style={
+        draw,
+        rectangle,
+        align=center,
+        minimum width=3.8cm,
+        minimum height=1.2cm
+    },
+    decision/.style={
+        draw,
+        diamond,
+        aspect=2,
+        align=center,
+        inner sep=1pt
+    },
+    term/.style={
+        draw,
+        rectangle,
+        rounded corners,
+        minimum width=2.2cm,
+        minimum height=0.9cm,
+        align=center
+    },
+    io/.style={
+        draw,
+        trapezium,
+        trapezium left angle=75,
+        trapezium right angle=105,
+        minimum width=5.2cm,
+        minimum height=1.2cm,
+        align=center
+    },
+    line/.style={->,thick}
+]
+%------------------------------------------------
+% Top initialization
+%------------------------------------------------
+\node[io] (init)
+{
+(1) $f(\mathrm{Hz}),\ \zeta,\ h$ (hysteresis factor),\\
+$p$ (perm. deform/rate factor)\\
+(2) $x_0=0,\ A^l=0,\ L^u=0$, and\\
+(3) $t_0,\ T_{\mathrm{final}}$
+};
+\node[io, below=of init] (pulse)
+{Test frame pulse, $p(t)$};
+\node[decision, below=of pulse] (timecheck)
+{$t>T_{\mathrm{final}}$};
+\node[term, left=3cm of timecheck] (stop)
+{Stop};
+\node[block, below=1.5cm of timecheck] (integration)
+{
+$A=a_{x/k}+a_{x/c}$\\
+$t=t+\Delta t$\\
+Integration : $\ddot{\alpha}=-P(t)-A$\\
+$\dot{\alpha}=\dot{\alpha}+\ddot{\alpha}\Delta t,\quad
+\alpha=\alpha+\dot{\alpha}\Delta t$
+};
+%------------------------------------------------
+% Left / right acceleration blocks
+%------------------------------------------------
+\node[smallblock, below left=1.8cm and 0.8cm of integration] (spring)
+{
+Compute $a_{x/k}$ $(x^u=\alpha,\ \dot{x}=a)$\\
+Accel function due to\\
+spring loading,\\
+unloading $(k,n/k',n')$
+};
+\node[smallblock, below right=1.8cm and 0.8cm of integration] (damper)
+{
+Compute $a_{x/c}$ $(x=\dot{\alpha},\ \ddot{x}=\omega)$\\
+Accel function due to\\
+damper loading,\\
+unloading $(k,n/k',n')$
+};
+\node[decision, below=4.5cm of integration] (signcheck)
+{$\dot{x}$};
+
+\node[io, right=8cm of signcheck, minimum width=1cm] (I) {I};
+
+
+\node[above right=-0.1cm and 1cm of signcheck] {\small $=0$};
+\node[above left=-.1cm and 0.5cm of signcheck] {\small \(>0\)};
+\node[below left=0cm and 1cm of signcheck] {\small $-$ unloading};
+\node[below right=0.5cm and -0.2cm of signcheck] {\small $+$ Loading};
+\node[below left=0.5cm and 0cm of signcheck] {\small \(>0\)};
+%------------------------------------------------
+% Loading branch
+%------------------------------------------------
+\node[term, below=1.2cm of signcheck] (loadindex)
+{Set Loading Index, $L_u=2$};
+\node[decision, below=1.3cm of loadindex] (loadtest)
+{$L_u<L'_u$};
+\node[smallblock, right=2.8cm of loadtest] (loadexpr)
+{
+$x^u=x-x_i$\\
+$a_x=kx^n$\\
+$a_x=a_x^l$\\
+$x_i=a_u(1/h)$
+};
+
+\node[smallblock, below=0.5cm of loadexpr] (reloadexpr)
+{
+$a_x=a_x'$\\
+$x_i=a_x/(k^{1/n})$
+};
+%------------------------------------------------
+% Unloading branch
+%------------------------------------------------
+\node[block, below=2cm of loadtest] (unloadindex)
+{
+Set Unloading Index\\
+$L_u=3$\\
+$x_u=x-x_i$
+};
+\node[decision, below=1.3cm of unloadindex] (unloadtest)
+{$L_u>L'_u$};
+\node[smallblock, right=2.8cm of unloadtest] (unloadexpr)
+{
+$a_x=k'x_u^{\,n'}$
+};
+\node[smallblock, below=1.2cm of unloadexpr] (define)
+{
+Define unloading $k'=k$\\
+$r=x^u(1-a)^n$\\
+$d=pc$\\
+$c$ (max. crush) $=x_u$
+};
+%------------------------------------------------
+% Arrows
+%------------------------------------------------
+\draw[line] (init) -- (pulse);
+\draw[line] (pulse) -- (timecheck);
+\draw[line] (timecheck.west) -- node[above]{Yes} (stop.east);
+\draw[line] (timecheck.south) -- node[right]{No} (integration.north);
+\draw[line] (integration) -- ++(0,-2) -| (spring);
+\draw[line] (integration) -- ++(0,-2) -| (damper);
+\draw[line] (spring.south) -- ++(0,-0.5) -|(signcheck.north);
+\draw[line] (damper.south) -- ++(0,-0.5) -| (signcheck.north);
+\draw[line] (signcheck) -- (I);
+\draw[line] (signcheck) -- ++(-4,0) |- (unloadindex);
+\draw[line] (signcheck) -- (loadindex);
+\draw[line] (loadindex) -- (loadtest);
+\draw[line] (loadtest.east) -- 
+node[pos=0.4]{\parbox{2cm}{\centering No\\(loading)}} (loadexpr.west);
+\draw[line] (loadtest.south) |- node[pos=0.75]{\parbox{3cm}{\centering Yes\\(reloading 1st point)}} (reloadexpr);
+\draw[line] (unloadindex) -- (unloadtest);
+\draw[line] (unloadtest.east) -- node[above]{\parbox{2cm}{\centering No\\(unloading)}} (unloadexpr.west);
+\draw[line] (unloadtest.south) |- node[pos=0.75]{\parbox{3cm}{\centering Yes\\(reloading 1st point)}} (define);
+\draw[line] (define.north) -- (unloadexpr.south);
+% feedback loop
+\coordinate (rightloop) at ($(pulse.east)+(4.2,0)$);
+\draw[line]
+(unloadexpr.east) -| (I);
+\draw[line]
+(loadexpr.east) -| (I);
+\draw[line] (I) |- (pulse);
+\draw[line]
+(reloadexpr.east) -| (I);
+\end{ScaledTikz}
+    \caption{Power Curve loading and Unloading Flow Chart \cite{huang2002vehicle}}
+    \label{fig:power_load_unload}
+\end{figure}
+
+A Kelvin model with non-linear stiffness and damping is used to simulate the dynamic characteristics of a body mount on a frame vehicle. 
+
+By optimizing the stiffness and damping, a 'best' model is then found, where the output pulse matches that from the test.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/test_body_opt.png}
+    \caption{Test Body and Optimal Model Responses w/ and w/o Damping in a 35 mph Test \cite{huang2002vehicle}}
+    \label{fig:test_body_opt}
+\end{figure}
+
+The body impulsive response is the result of the frame impulsive loading being transmitted by the body mount.
+
+In a spring--damper system, the overall body deceleration response can be understood as the combined effects of the spring force (\(a_k\)), which depends on deflection (\(d\)), and the damping force (\(a_c\)), which depends on deflection rate (\(v\)). Their roles are most clearly distinguished during the transient and steady-state phases of motion
+
+During the initial transient response, the system behavior is dominated by the damper contribution, ac. Because damping is proportional to velocity, it reacts strongly to rapid changes in motion. As the system is first excited, the deflection rate rises quickly, producing a sharp initial peak in body acceleration. This peak is primarily governed by ac. As velocity reaches its maximum (around the peak of \(v\)), the damper experiences a transition from loading to unloading. In the described response, this occurs very early (around 10 ms), when the velocity begins to decrease after reaching its peak. As \(v\) continues to fall, the damping contribution steadily weakens. Periodic reloading and unloading can occur as \(v\) fluctuates, but once the velocity decay becomes sustained, the damper’s contribution to overall deceleration becomes minimal.
+
+In contrast, the spring contribution, \(a_k\), evolves more gradually and becomes dominant in the later stages of response. Since spring force depends on deflection, it increases as displacement accumulates over time. Even when velocity has diminished, deflection continues to build, meaning the spring continues to store and release energy. 
+
+As a result, in the steady-state or quasi-static portion following the transient event, the spring governs the system response and contributes more significantly to the overall deceleration than the damper.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/sp_contrib.png}
+    \caption{Spring and Damper Contributions in Model Body Response \cite{huang2002vehicle}}
+    \label{fig:sp_d_contrib1}
+\end{figure}
+
+The system response shows a clear division of roles: 
+
+\begin{itemize}
+    \item the damper controls the short-duration, high-intensity initial pulse driven by rapid velocity changes
+    \item the spring governs the longer-duration response through accumulated deflection
+\end{itemize}, 
+
+This behavior is consistent with experimental comparisons such as the 35 mph truck-barrier test, where the model captures both the sharp transient peak and the subsequent sustained response, reflecting the combined but time-dependent influence of damping and stiffness.
+
+\subsection{Lumped Parameter Model - Crush II}
+
+A system can be modeled by a lumped mass model with an infinite number of natural frequencies. The motion of a system can be studied by the summation of many subsystems with different natural frequencies. These subsystems, which generate high frequency noise, can be excluded from system modeling.
+
+CRUSH II (Crash Reconstruction Using Static History) is a one-dimensional mathematical model used to simulate the impact dynamics of objects or masses connected by springs and dampers. Since it uses connecting masses, it is frequently referred to as a lumped-mass model (or lumped-parameter model), and the springs and dampers are referred to as energy absorbers (EA) . The original version was developed under contract with the U.S. Department of Transportation [1] for simulating collinear car-to-car and car-to-barrier collisions.
+
+\subsubsection{Simple Structure Force-Deflection Table}
+
+The operation of CRUSH II requires quasi-static force-deflection data. In a component test laboratory, a testing device called a Crusher generates this data. Components are placed between reaction fixtures and load plates. As the ram is extended (generally in \(0.3in\) steps), force measurements are recorded.
+
+In the elastic range, stiffness \(K\)
+ is the slope of the force-deflection curve:
+
+ \begin{equation}
+     K=\frac{AE}{L}
+ \end{equation}
+
+ Where:
+
+ \begin{itemize}
+     \item E -- Young's Modulus (slope of the stress-strain curve)
+     \item A -- cross-sectional area
+     \item L -- length of the material
+ \end{itemize}
+
+ Ductile materials (e.g., structural steel) have a yield point.
+
+Brittle materials have no yield point; the last point on the curve is the fracture point.
+
+The elastic stiffness of a structure under a specific loading can be obtained from deflection formulas (e.g., using Castigliano's Theorem). Fifteen simple structures are provided in \autoref{fig:stiff_cast} with deflection formulas:
+
+\begin{figure}[H]
+    \centering
+
+    \begin{tabular}{c}
+        \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/stiff_1.png} \\ 
+        \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/stiff_2.png}\\
+        \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/stiff_3.png}\\
+        \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/stiff_4.png}\\
+    \end{tabular}
+    
+    \caption{Deflection and Stiffness of Structural Members \cite{huang2002vehicle}}
+    \label{fig:stiff_cast}
+\end{figure}
+Most deflection due to axial and shear forces is neglected. Formulas use:
+
+\begin{itemize}
+    \item  E -- young's modulus
+    \item G -- modulus of rigidity
+    \item I -- moment of inertia
+\end{itemize}
+
+
+\begin{example}
+
+A push bumper mounted on a police car must not affect airbag crash sensor performance. The quasi-static component test force-deflection data (Fig. 5.36) shows a slope 
+\(k=18 \text{ klb/in}\).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/push_bump_data.png}
+    \caption{Push Bumper Force vs. Deflection \cite{huang2002vehicle}}
+    \label{fig:push_bump_data}
+\end{figure}
+
+The push bumper is modeled as a half-circular spring with a beam supported by free and fixed ends. Assuming a concentrated load at the midpoint, the combined force-deflection is estimated using formulas \#8 and \#15 from \autoref{fig:stiff_cast}. The computed stiffness is approximately \(19 \text{  klbs/in}\), which is close to the test value of \(18 \text{ klbs/in}\).
+    
+\end{example}
+
+
+\subsubsection{Basic Operation of EA Types}
+
+In addition to quasi-static force-deflection data, there are eight types of EA and five types of CV (velocity sensitive) factors to choose from. The EA type specifies how loading/unloading are simulated; the CV type specifies the material strain rate effects.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/fd_data_unload.png}
+    \caption{Force-Deflection Data with Unloading Properties \cite{huang2002vehicle}}
+    \label{fig:fd_data_unload}
+\end{figure}
+
+EA Type 4 allows the user to input discrete force-deflection (F-D) data points. In addition to the loading portion, it permits unloading and reloading along the same slope, \(k_u\). If unloading is driven lower such that it intercepts a second unloading slope, \(k_u'\), unloading then follows this new path. During unloading along \(k_u'\), if reloading is encountered, a new reloading path is created with the same slope as \(k_u\).
+
+Purpose of EA Type 4: To model material properties where permanent deformation and hysteresis energy can be specified using two unloading slopes (\(k_u\) and \(k_u'\)).
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\TableSmallWidth}{@{}YYYY@{}}\toprule
+        Pt. & d & \(F_{load}\) & \(F_{unload}'\) \\ \midrule
+        0 & 0 & 0 & 0 \\
+        1 & \(d_1\) & \(F_1\) & \(F_1'\) \\
+        2 & \(d_2\) & \(F_2\) & \(F_2\) \\ \bottomrule
+    \end{tabularx}
+    \caption{Data format for EA Type 4}
+    \label{tab:data_EA4}
+\end{table}
+
+\(k_u\): initial unloading or subsequent reloading stiffness for the EA Type 4 with F-D tabular input.
+
+\(k_u'\): the second unloading slope, equal to \(F_2'/d_2\).
+
+If \(k_u'=0\) the intercept of the unloading slope \(k_u\) on the zero force level is the permanent deformation \(d_p\)
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/load_unload_events.png}
+    \caption{Loading and Unloading Events \cite{huang2002vehicle}}
+    \label{fig:load_unload_events}
+\end{figure}
+
+\subsubsection{Basic Operation of CV Factor (Velocity Sensitive Factor)}
+
+CV factors provide an important link in converting static force-deflection data to dynamic. Strain-rate has a significant effect on dynamic response.
+
+\begin{itemize}
+    \item At crush rates of \(30 mph\), CV factors for heavy frame sections range from \(1.3\) to \(1.5\).
+
+    \item The effect is less important for light elements like sheet metal.
+
+    \item Highly elastic rubber mounts are nearly independent of strain-rate.
+\end{itemize}
+
+CV Factor 3 (example) is based on hot-rolled steel with various carbon contents:
+
+\begin{equation}
+    CV= A+K_R \times \log_e{\left(\frac{CR}{SCR}\right)}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(A\) -- constant (usually 1.0)
+    \item \(K_R\) -- material factor (see \autoref{tab:kr_mat})
+    \item \(CR\) -- instantaneous crush rate
+    \item \(SCR\) -- test specimen crush rate (usually \(0.03333 \text{ in/sec}\))
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\TableSmallWidth}{@{}cYY@{}}
+\toprule
+\multicolumn{2}{c}{Material} & KR \\
+\midrule
+\multirow{3}{*}{\makecell{Hot-Rolled Steel\\ \% Carbon}} & 0.10 \% & .087 \\
+ & 0.47 \% & .0456 \\
+& 0.82 \% & .0363 \\
+\multicolumn{2}{c}{Hard-Roll 1010}& .0413 \\
+\multicolumn{2}{c}{Aluminum-6061}& .0 \\
+\multicolumn{2}{c}{Fiberglass}& .1178 \\
+\bottomrule
+\end{tabularx}
+\caption{Some \(K_R\) Values for Various Materials \cite{huang2002vehicle}}
+\label{tab:kr_mat}
+\end{table}
+
+CRUSH II does not permit a crush rate less than SCR; if it becomes less, it is set equal to SCR.
+
+\subsubsection{Coefficient of Restitution, Static, and Dynamic Crush Relationship}
+
+The coefficient of restitution \(e\) equals the square root of the ratio of elastic rebound displacement to dynamic crush, analogous to a ball dropped from height \(h\) (dynamic crush) rebounding to height \(h'\) (elastic rebound displacement).
+
+\begin{equation}
+    \text{Force at dynamic crush: }f_1 = k_Ld_c = k_ud_e
+\end{equation}
+\begin{equation}
+    \text{ratio: }\frac{d_e}{d_c} = \frac{k_L}{k_u}
+\end{equation}
+\begin{equation}
+    \text{Crush energy at \(d_c\): }\Delta E = \frac{1}{2}k_L d_c^2 = \frac{1}{2}mv^2
+\end{equation}
+\begin{equation}
+    \text{Rebound energy: }\Delta E' = \frac{1}{2}k_u d_e^2 = \frac{1}{2}mv'^2
+\end{equation}
+\begin{equation}
+    \frac{\Delta E'}{\Delta E} = \left(\frac{v'}{v}\right)^2=e^2=\frac{k_ud_e^2}{k_Ld_c^2}
+\end{equation}
+\begin{equation}
+    e^2 = \frac{k_L}{k_u} 
+\end{equation}
+\begin{equation}
+    e = \sqrt{\frac{d_e}{d_c}}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(f_1\) -- force at \(d_c\)
+    \item \(d_c\) -- dynamic crush
+    \item \(k_l\) -- loading stiffness
+    \item \(k_u\) -- unloading stiffness
+    \item \(d_p\) -- permanent deformation
+    \item \(d_e\) -- elastic rebound displacement (\(=d_c-d_p\))
+    \item \(\Delta E\) -- total crush energy absorbed at \(c\)
+    \item \(\Delta E'\) -- elastic energy recovered
+    \item \(v\) -- vehicle rigid barrier impact speed
+    \item \(v'\) -- rebound velocity in rigid barrier test
+    \item \(e\) -- coefficient of restitution 
+\end{itemize}
+
+\begin{example}[Mass Model with Elasto-Plastic Spring]
+    A vehicle impacting a fixed barrier is modeled with a spring-mass system. Test data: 
+    \(V=14mph\), \(W=3000lb\), \(C=7in\)
+
+    Linear stiffness (loading phase):
+
+    \begin{equation*}
+        k = 0.8w \left(\frac{v}{c}\right)^2 = 0.8(3000)\left(\frac{14}{7}\right)^2=9.6 \text{ klb/in}
+    \end{equation*}
+
+    \begin{table}[H]
+        \centering
+        \begin{tabularx}{\TableMediumWidth}{@{}ccccY@{}}\toprule
+            Scenario & Type  & \(e\)& \(e^2\) (\% elastic rebound)&\makecell{\((1-e^2)\)\\(\% energy dissipated)}\\\midrule
+ (A)& Elastic& \(1.0\)& \(100\%\)&\(0\%\)\\
+ (B)& Elasto-Plastic& \(0.283\)& \(8\%\)&\(92\%\)\\
+(C)& Plastic & 0.0& \(0\%\)&\(100\%\)\\ \bottomrule\end{tabularx}
+        \caption{Summary of the Spring-Mass Impact Models \cite{huang2002vehicle}}
+        \label{tab:impact_summ}
+    \end{table}
+
+The more plastic the EA, the longer the mass tends to "stick" to the barrier.
+
+\end{example}
+
+\subsection{Side-Impact and Frontal Offset models}
+
+Unlike full frontal rigid barrier tests (distributed loading), offset and side impact tests involve localized, concentrated loading. In high-speed localized impacts, the major concern is not crash pulse severity, but large-magnitude intrusion into the passenger compartment which directly impacts the occupant.
+
+\subsubsection{Side Impact Model}
+
+Two typical side impact configurations:
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\FigureLargeWidth}{@{}YY@{}}
+        T-Type Side Impact & L-Type Side Impact\\
+        \includegraphics[width = \linewidth]{crash_mech/figures/type_t.png} &  \includegraphics[width = \linewidth]{crash_mech/figures/type_l.png}\\
+        \includegraphics[width = \linewidth]{crash_mech/figures/impact_t.png} &  \includegraphics[width = \linewidth]{crash_mech/figures/impact_l.png}\\
+    \end{tabularx}
+    \caption{Side Impact Models \cite{huang2002vehicle}}
+    \label{tab:side_impact}
+\end{table}
+
+\begin{itemize}
+    \item T-Type: Impactor strikes along the front seat occupant location.
+
+    \item L-Type: Area in front of the occupant location is directly hit; the compartment moves, carrying the door and occupant.
+\end{itemize}
+
+
+List of Parameters for Side Impact Models (\(M\):Mass, \(EA\): Energy Absorber)
+
+\begin{itemize}
+    \item \(M1\) -- impactor
+    \item \(M2\) -- door (fender or quarter panel in L-Type
+    \item \(M3\) -- sill, A and B Pillar
+    \item \(M4\) -- struck vehicle
+    \item \(M5\) -- rib cage
+    \item \(M6\) -- torso
+    \item\(EA1\) -- impactor front end
+    \item \(EA2\) -- impactor to sill
+    \item \(EA3\) -- door to sill (side panel to sill in L-Type
+    \item \(EA4\) -- Door Pad (Bolster
+    \item \(EA5\) -- sill to struck vehicle compartment
+    \item \(EA6\) -- torso to rib cage
+    \item \(\delta 4\) -- torso to pad clearance
+\end{itemize}
+
+Velocity profiles:
+
+\begin{itemize}
+    \item Impactor crushes door panel, then picks up sill, floor pan, rocker panel, and/or B-pillar.
+
+    \item Before the crushed door moves with the major structure as one big mass, it impacts the occupant with an impulsive loading.
+
+    \item The occupant rebounds after contacting the door at a peak velocity (\(\approx 25\) mph), higher than the common door/vehicle velocity (\(\approx 15\) mph).
+\end{itemize}
+
+
+\subsubsection{Frontal Offset Impact}
+
+Due to the smaller contact area, effective stiffness is reduced from full frontal impact. Effective mass is also less than full vehicle mass.
+
+A simple spring-mass model is used for frontal rigid barrier impact, with total stiffness \(k\) evenly distributed.
+
+Stiffness/mass distribution laterally (Fig. 5.49): Outer springs (frame rails) are stiffer (\(0.3k\) than inner positions (\(0.2k\)).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/front_dist_veh.png}
+    \caption{A Frontal Distributed Vehicle Model \cite{huang2002vehicle}}
+    \label{fig:font_dist_veh}
+\end{figure}
+
+For a \(50\%\) offset barrier test 50\% of the frontal area sustains direct impact, but induced damage occurs on the non-impacting side via shearing, bending, and buckling.
+
+Assuming \(3/4\) of the frontal springs account for offset resistance: effective spring stiffness \(\approx 0.7k\).
+
+Effective mass is greater than half but less than full mass: effective mass \(\approx 0.7M\).
+
+The non-impacting section (\(0.3M\)) is connected to the impacting side by a very stiff spring
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/offset_dist_veh.png}
+    \caption{An Offset Distributed Vehicle Model \cite{huang2002vehicle}}
+    \label{fig:offset_dist_veh}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/eff_spring_off_model.png}
+    \caption{An Effective Spring-Mass Offset Model \cite{huang2002vehicle}}
+    \label{fig:eff_off_mod}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/simp_off_model.png}
+    \caption{A Simplified Offset Model \cite{huang2002vehicle}}
+    \label{fig:simp_off_mod}
+\end{figure}
+
+Full rigid barrier: half-sine pulse shape.
+
+50\% offset: haversine pulse shape (indicates two masses, two modes of vibration).
+
+Full barrier: dynamic crush = 32 in at 92 ms; 100\% of initial kinetic energy absorbed.
+
+Offset: dynamic crush = 32 in at 59 ms; vehicle still moving at 23 mph (65\% of initial velocity).
+
+Percentage of initial kinetic energy for the second part of offset crush (40 - 32 = 8 in) is \(0.65^2=43\%\)
+
+Intrusion concerns: Floor pan, firewall, toe board intrusion; front wheel pushed back; compartment intrusion when deformation exceeds available crush space. Toe board intrusion can cause high HIC and lower extremity injuries.
+
+
+\begin{example}[Modeling the Full Barrier and Frontal Offset Tests]
+    Given dynamic crush \(C=32in\) in for full barrier test at \(35 mph\), \(W=4000lb\):
+
+    Offset model parameters (\autoref{fig:simp_off_mod}):
+    \begin{equation*}
+        \begin{array}{cc}
+            k_1 = 0.7 k = 2680 lb/in & m_1 =0.7 w= 2800 lb \\
+            k_2 = 5 k = 19150 lb/in & m_2 =0.3w= 1200 lb \\
+        \end{array}
+    \end{equation*}
+
+    CRUSH II simulations (Fig. 5.55) show good agreement for dynamic crush and time of dynamic crush, especially for the offset test. A damping coefficient would improve the one-mass full barrier model.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/model_test_disp.png}
+        \caption{Model and Test Displacements for the Full and Offset Barrier Impacts \cite{huang2002vehicle}}
+        \label{fig:model_test_disp}
+    \end{figure}
+\end{example}
+
+\subsubsection{Optimal Vehicle Structure for Both Full Frontal and Offset Tests}
+
+Since effective stiffness in offset is smaller than in full barrier, large deformation occurs in offset with the same crush energy input. Goals:
+
+\begin{itemize}
+    \item Reduce intrusion of toe board and dash panel (e.g., stiffeners inside frame rails, wishbone or tuning fork frame geometry to distribute loading and prevent lateral buckling).
+
+    \item However, reinforcement for offset may become too stiff for high-speed fixed barrier tests, exceeding FMVSS 208 occupant deceleration requirements.
+\end{itemize}
+
+\begin{example}[Simplified offset analysis (2-mass model, spring \#2 assumed infinite):]
+
+Using simple spring-mass formulas (\(A=vw\), \(c=v/w\). \(w=\sqrt{k/m}\), \(v= 35mph\), \(W= 4000lb\))
+
+\begin{itemize}
+    \item Full barrier: \(k=3830 lb/in\): \(A(g) = 0.5\sqrt{k}\), \(C(in) = 1992 \sqrt{k}\)
+    \item 50\% barrier: \(k=2680 lb/in\): \(A(g) = 0.42\sqrt{k}\), \(C(in) = 2381 \sqrt{k}\)
+\end{itemize}
+
+Assuming available crush space = \(28\) in, intrusion = \(C=28\text{ in}\)
+
+Results:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/veh_decel_intrusion.png}
+    \caption{Vehicle Deceleration and Intrusion in Full and Offset Barrier Tests (35mph) \cite{huang2002vehicle}}
+    \label{fig:veh_decel_intru}
+\end{figure}
+
+Baseline full barrier (\(k=3830 \text{ lb/in}\)): intrusion = 4 in, peak deceleration = 31g.
+
+Full barrier deceleration \(>\) offset deceleration.
+
+Offset intrusion \(>\) full barrier intrusion.
+
+Worst case for peak deceleration: too stiff.
+
+Worst case for intrusion: too soft.
+
+Optimal vehicle structure balances peak deceleration (full barrier) and intrusion (offset) for best overall occupant responses.
+\end{example}
+
+\subsubsection{An Offset Lumped-Mass Model}
+
+For better modeling of intrusion response and crash pulse in offset tests, a 12-mass, 20-EA lumped-parameter model (Cheva et al. [14], \autoref{fig:12_mass_20EA}) is presented.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureLargeWidth]{crash_mech/figures/12_mass_20_EA.png}
+    \caption{A 12-Mass 20-EA Offset Impact Model \cite{huang2002vehicle}}
+    \label{fig:12_mass_20EA}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{List of Parameters for an Offset Impact Model (M: Mass, E: Energy Absorber) \cite{huang2002vehicle}}
+\label{tab:offset_impact_model}
+\begin{tabularx}{\TableSmallWidth}{@{}lX@{}}
+\toprule
+\textbf{Parameter} & \textbf{Description} \\ \midrule
+M1  & Barrier \\ 
+M2  & R. Bumper \\ 
+M3  & L. Bumper \\ 
+M4  & R. Towhook \\ 
+M5  & L. Towhook \\ 
+M6  & R. Shotgun \\ 
+M7  & L. Shotgun \\ 
+M8  & R. Engine Cradle \\ 
+M9  & L. Engine Cradle \\ 
+M10 & Radiator \\ 
+M11 & Engine \\ 
+M12 & Compartment \\ 
+E1  & Crush Can \\ 
+E2  & Bumper Beam \\ 
+E3  & Radiator Bracket \\ 
+E4  & R. Shotgun Fender \\ 
+E5, E6 & L \& R Cross Members \\ 
+E7  & R. Lower Radiator Bracket \\ 
+E8  & First Cross Member Center \\ 
+E9  & Engine Intake Manifold \\ 
+E10 & L. Lower Radiator Bracket \\ 
+E11, E14 & R \& L Frame Rails \\ 
+E12, E13 & R \& L Subframe Mount \\ 
+E17, E21 & R \& L Rear Frame Rails \\ 
+E18, E20 & R \& L Cradle Support \\ 
+E19 & Engine/Powertrain \\ \bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,519 @@
+\section{Design for Body Bending}
+
+\subsection{Static Weight Loading Analysis}
+The basic structural requirement involves supporting vehicle subsystems (powertrain, occupants, suspension, etc.) in their correct positions. The body structure is idealized as a beam in side view, reacting distributed weights from various subsystems.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/subsys_weight.png}
+    \caption{Body loaded by subsystem weight distribution \cite{malen_fundamentals_2011}}
+    \label{fig:subsystem_loading}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/shear_bend_weight.png}
+    \caption{Shear and bending moment due to subsystem weight\cite{malen_fundamentals_2011}}
+    \label{fig:shear_bend_weight}
+\end{figure}
+
+
+Using standard bending moment analysis techniques, we can determine shear loads and moments at any position along the structure:
+
+\begin{equation}
+    V = \frac{dM}{dx}, \quad M = \int V\,dx
+\end{equation}
+
+The peak bending moment occurs where shear force crosses zero.
+
+\subsection{Dynamic and Extreme Loading Conditions}
+
+Dynamic Loading
+
+Inertia loads during vehicle operation exceed static conditions. This is addressed using dynamic acceleration factors:
+\begin{itemize}
+    \item Typical factor: 2-g loading (twice static loads)
+    \item Accounts for road irregularities and driving maneuvers
+\end{itemize}
+
+Jacking and Towing Conditions
+
+Extreme cases where one support point moves to vehicle end create severe bending scenarios:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureLargeWidth]{body_design/Figures_body/front_tow.png}
+    \caption{Front towing/jacking condition with passenger loads \cite{malen_fundamentals_2011}}
+    \label{fig:towing_condition}
+\end{figure}
+
+Both front and rear jacking produce larger maximum bending moments than static loading.
+
+\subsection{Bending Moment Envelope}
+Considering all loading conditions, we define an envelope of maximum bending moments that the body must withstand without excessive permanent deformation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureLargeWidth]{body_design/Figures_body/envel_moment.png}
+    \caption{Envelope of maximum bending moments for various loading conditions \cite{malen_fundamentals_2011}}
+    \label{fig:moment_envelope}
+\end{figure}
+
+\subsection{H Point Bending Test}
+A simplified test configuration approximates the bending moment envelope using loads applied at seating positions (H points).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureLargeWidth]{body_design/Figures_body/equiv_load_pass_pos.png}
+    \caption{Equivalent loading at passenger positions for bending strength requirement \cite{malen_fundamentals_2011}}
+    \label{fig:h_point_loading}
+\end{figure}
+
+Test Procedure:
+\begin{itemize}
+    \item Body supported at suspension attachments with ball/socket conditions
+    \item Loads applied incrementally through seat attachment fixtures
+    \item Vertical deflections measured along longitudinal elements
+    \item Load-unload cycles determine permanent deformation threshold
+\end{itemize}
+
+The measured bending strength \( F_s \) is compared against calculated requirements.
+
+\subsection{Benchmarking Data}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureLargeWidth]{body_design/Figures_body/bend_test_benchmark.png}
+    \caption{Bending strength benchmarking across vehicle segments \cite{malen_fundamentals_2011}}
+    \label{fig:strength_benchmarking}
+\end{figure}
+
+Bending strength requirements depend on:
+\begin{itemize}
+    \item Subsystem mass placement
+    \item Vehicle longitudinal dimensions
+    \item Wheelbase length
+\end{itemize}
+
+\subsection{Body Bending Stiffness Requirement}
+
+\subsubsection{Structural Solidness and Vibration}
+Customer perception of solidness correlates with body vibration resonance characteristics. The body acts as a vibrating beam with free-end conditions.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureLargeWidth]{body_design/Figures_body/body_vib_test.png}
+    \caption{Body vibration test setup and frequency response \cite{malen_fundamentals_2011}}
+    \label{fig:vibration_test}
+\end{figure}
+
+\subsubsection{Target Frequency Range}
+Customer testing indicates desirable vehicle bending frequency range: 22-25 Hz. This range:
+\begin{itemize}
+    \item Avoids major exciting forces and responders
+    \item Falls within human vibration sensitivity minima
+    \item Correlates with perception of structural solidness
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureLargeWidth]{body_design/Figures_body/bend_resonant_freq.png}
+    \caption{Bending resonant frequency benchmarking for various vehicle configurations \cite{malen_fundamentals_2011}}
+    \label{fig:frequency_benchmarking}
+\end{figure}
+
+\subsubsection{Stiffness-Frequency Relationship}
+
+\begin{derivation}
+Primary bending frequency for uniform beam:
+\begin{equation}
+    \omega_n = \frac{22.4}{L^2}\sqrt{\frac{EI\zeta}{w}} = 22.4L^{3/2}\sqrt{\frac{EI}{M}}
+\end{equation}
+
+where:
+\begin{itemize}
+    \item \( w \) -- Weight per unit length
+    \item \( M \) -- Total mass = \( wL/\zeta \)
+    \item \( \omega_n \) -- Bending resonant frequency
+    \item \( L \) -- Beam length
+    \item \( EI \) -- Section bending stiffness
+\end{itemize}
+
+Static Stiffness Relationship
+
+For simply supported beam with center load:
+\begin{equation}
+    K = \frac{48EI}{l^3} \quad \Rightarrow \quad EI = \frac{Kl^3}{48}
+\end{equation}
+
+where 
+
+\begin{itemize}
+    \item \( l \) --  wheelbase.
+\end{itemize}
+
+Combined Relationship
+
+Eliminating \( EI \) gives relationship between resonant frequency and static stiffness:
+\begin{equation}
+    \omega_n = \frac{22.4}{\sqrt{48}} \left( \frac{l}{L} \right)^{3/2} \sqrt{\frac{K}{M}}
+\end{equation}
+\end{derivation}
+
+
+
+
+\subsubsection{Stiffness Requirements by Vehicle Type}
+\begin{itemize}
+    \item Higher mass vehicles require higher stiffness for same frequency
+    \item Longer vehicles require higher stiffness
+    \item Luxury/option-heavy vehicles have increased stiffness demands
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/bend_stiff_bench.png}
+    \caption{Bending stiffness benchmarking across vehicle segments \cite{malen_fundamentals_2011}}
+    \label{fig:stiffness_benchmarking}
+\end{figure}
+
+\subsubsection{Typical Requirements}
+For midsize vehicles:
+\begin{itemize}
+    \item Bending strength: 6680 N (no permanent deformation)
+    \item Bending stiffness: 7000 N/mm (restraints at suspension attachments)
+\end{itemize}
+
+\subsection{Internal Loads During Global Bending: Load Path Analysis}
+
+\subsubsection{Idealized Structural Elements}
+
+Structural Surfaces
+\begin{itemize}
+    \item React only in-plane loads
+    \item No moment transmission at edges
+    \item Cannot react normal loads or bending moments
+\end{itemize}
+
+Bar Elements
+\begin{itemize}
+    \item React only axial loads (tension/compression)
+    \item No moment transmission at ends
+    \item Can react shear loads along length
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/ideal_struct.png}
+    \caption{Idealized structural elements for body modeling \cite{malen_fundamentals_2011}}
+    \label{fig:structural_elements}
+\end{figure}
+
+\subsubsection{Body Structural Model}
+Using structural surfaces and bars, we construct a simplified body model for bending analysis.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/strcut_surf.png}
+    \caption{Structural surface and bar model for body bending analysis \cite{malen_fundamentals_2011}}
+    \label{fig:body_model}
+\end{figure}
+
+\begin{derivation}
+Using exploded structure technique, we analyze equilibrium for each element.
+
+\textbf{Global Equilibrium}
+
+Summing moments about front axle:
+\begin{equation}
+    2R_R(a+b+c+d) - 2F(a+b) = 0
+\end{equation}
+
+Summing vertical forces:
+\begin{equation}
+    2R_F + 2R_R - 2F = 0
+\end{equation}
+
+Solving for reaction forces:
+\begin{equation}
+    R_F = F\frac{(c+d)}{(a+b+c+d)}, \quad R_R = F\frac{(a+b)}{(a+b+c+d)}
+    \label{eq:reaction_forces}
+\end{equation}
+
+\textbf{Element-by-Element Analysis}
+
+Each structural element (a through f) is placed in static equilibrium to determine internal loads.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{body_design/Figures_body/internal_load_mot_comp.png}
+    \caption{Internal load determination for structural surface elements \cite{malen_fundamentals_2011}}
+    \label{fig:internal_loads}
+\end{figure}
+
+\end{derivation}
+\subsubsection{Load Path Summary}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{body_design/Figures_body/int_load_struct_surf.png}
+    \caption{Summary of internal loads in structural surface model \cite{malen_fundamentals_2011}}
+    \label{fig:load_summary}
+\end{figure}
+
+Key load paths identified for each structural subsystem enable targeted strength design.
+
+\subsubsection{Structural Subsystem Design Examples}
+
+Motor Compartment Side Panel
+\begin{itemize}
+    \item Loaded in shear during bending
+    \item Prone to elastic plate buckling
+    \item Mass-effective solution: Add ribs to reduce buckling plate width
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{body_design/Figures_body/buck_mot_comp.png}
+    \caption{Buckling behavior and reinforcement of motor compartment side panel \cite{malen_fundamentals_2011}}
+    \label{fig:compartment_panel}
+\end{figure}
+
+\subsection{Analysis of Body Bending Stiffness}
+
+\subsubsection{Side Frame Modeling}
+Focus on side frame due to its dominant effect on bending stiffness.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{body_design/Figures_body/side_frame_fem.png}
+    \caption{Basic side frame finite element model with pinned connections \cite{malen_fundamentals_2011}}
+    \label{fig:side_frame_model}
+\end{figure}
+
+\subsubsection{Design Procedure}
+Iterative process for meeting stiffness requirements:
+\begin{itemize}
+    \item Initial subsection size estimation
+    \item Stiffness prediction using FEA
+    \item Comparison with requirements
+    \item Adjustment of beam sizes
+    \item Mass optimization
+\end{itemize}
+
+\subsubsection{Joint Flexibility Effects}
+
+Localized Deformation -- Thin-walled beam joints exhibit significant localized deformation, reducing overall stiffness.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{body_design/Figures_body/observed_local_def.png}
+    \caption{Observed localized deformation at beam joints \cite{malen_fundamentals_2011}}
+    \label{fig:joint_deformation}
+\end{figure}
+
+\begin{derivation}
+
+Rotational stiffness determined by:
+\begin{equation}
+    K_J = \text{slope of } M \text{ vs } \phi \text{ plot}
+\end{equation}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{body_design/Figures_body/meas_joint_rate.png}
+    \caption{Experimental setup for joint stiffness measurement \cite{malen_fundamentals_2011}}
+    \label{fig:joint_stiffness_measurement}
+\end{figure}
+
+Joint Efficiency
+\begin{equation}
+    f = \frac{K_{BEAM+JOINT}}{K_{BEAM}} = \frac{1}{1 + \frac{2EI}{LK_J}}
+    \label{eq:joint_efficiency}
+\end{equation}
+
+where:
+\begin{itemize}
+    \item \( L \): Beam length
+    \item \( EI \): Beam subsection stiffness
+    \item \( K_J \): Joint stiffness
+\end{itemize}
+    
+\end{derivation}
+
+
+
+\subsubsection{Benchmark Joint Stiffness Data}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{body_design/Figures_body/joint_rate_side.png}
+    \caption{Typical joint stiffness values for various body connections \cite{malen_fundamentals_2011}}
+    \label{fig:joint_stiffness_data}
+\end{figure}
+
+\subsubsection{Strain Energy Analysis}
+
+Beam Strain Energy
+For end-loaded beam:
+\begin{equation}
+    e_{BEAM} = \frac{L}{6EI}(M_1^2 + M_1M_2 + M_2^2)
+    \label{eq:beam_strain_energy}
+\end{equation}
+
+Joint Strain Energy
+\begin{equation}
+    e_{JOINT} = \frac{M^2}{2K_J} = \frac{\phi^2 K_J}{2}
+    \label{eq:joint_strain_energy}
+\end{equation}
+
+Design Optimization Principle -- To maximize structural stiffness efficiency, improvements should be directed toward the structural element contributing the largest fraction of total strain energy.
+
+\subsubsection{Iterative Design Process}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/iter_stiff_stren.png}
+    \caption{Iterative process for meeting stiffness and strength requirements \cite{malen_fundamentals_2011}}
+    \label{fig:design_process}
+\end{figure}
+
+\subsubsection{Door Effects on Bending Stiffness}
+\begin{itemize}
+    \item Static bending stiffness unchanged with/without doors
+    \item Current hinge/latch designs lack sufficient stiffness to contribute
+    \item Alternative through-subsection attachments can provide stiffness benefits
+\end{itemize}
+
+\subsection{Principles of Good Joint Design}
+
+\subsubsection{Joint Loading Classification}
+
+In-Plane Bending
+\begin{itemize}
+    \item Moments and rotations within beam plane
+    \item Primary concern for global body bending
+\end{itemize}
+
+Out-of-Plane Bending
+\begin{itemize}
+    \item Moments and rotations perpendicular to beam plane
+    \item Primary concern for global body torsion
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/in_plane_bend.png}
+    \caption{In-plane bending at B-pillar-to-rocker joint \cite{malen_fundamentals_2011}}
+    \label{fig:in_plane_bending}
+\end{figure}
+
+\subsubsection{Flexible Joint Analysis}
+
+Undesirable Configuration
+\begin{itemize}
+    \item Beams of unequal width
+    \item Corner loads applied to plate centers
+    \item High local deformation in thin-walled plates
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/deform_top_plate.png}
+    \caption{Deformation in joint with beams of unequal width \cite{malen_fundamentals_2011}}
+    \label{fig:flexible_joint}
+\end{figure}
+
+Improved Configuration
+\begin{itemize}
+    \item Aligned shear walls between beams
+    \item Corner loads reacted by shear in side surfaces
+    \item Significantly reduced joint flexibility
+\end{itemize}
+
+\subsubsection{Key Design Principle}
+For high joint stiffness, shear walls of connected beams should be aligned and flow smoothly from one beam to another
+
+\subsubsection{Joint Reinforcement Strategies}
+
+Doubler Plates
+\begin{itemize}
+    \item Inhibit shear buckling
+    \item Mass penalty but effective
+    \item Stiffness improvement: 1.9x base
+\end{itemize}
+
+Filleted Transitions
+\begin{itemize}
+    \item Reduce corner forces by increasing span
+    \item \( X_p = \frac{hF}{b} \)
+    \item Stiffness improvement: 2.1x base
+\end{itemize}
+
+Bulkheads
+\begin{itemize}
+    \item Provide additional load paths
+    \item React corner loads effectively
+    \item Stiffness improvement: 1.8x base
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/joint_rigidity_inplane.png}
+    \caption{Joint reinforcement methods and their effectiveness \cite{malen_fundamentals_2011}}
+    \label{fig:joint_reinforcement}
+\end{figure}
+
+\subsubsection{Practical Joint Design Examples}
+
+A-Pillar-to-Hinge-Pillar Joint
+\begin{itemize}
+    \item Typical design: Lack of shear surface continuity
+    \item Improved design: Aligned shear surfaces
+    \item Requires styling and packaging coordination
+\end{itemize}
+
+Hinge-Pillar-to-Rocker Joint
+\begin{itemize}
+    \item Critical parameter: Offset between shear planes
+    \item Zero offset ideal for maximum stiffness
+    \item Offset > 5mm significantly reduces joint efficiency
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{body_design/Figures_body/joint_eff_rocker_sec.png}
+    \caption{Joint efficiency vs. rocker subsection stiffness for various offsets \cite{malen_fundamentals_2011}}
+    \label{fig:joint_efficiency_curve}
+\end{figure}
+
+Floor-Cross-Member-to-Rocker Joint
+\begin{itemize}
+    \item Out-of-plane bending application
+    \item Poor: Flanges perpendicular to loads (peel condition)
+    \item Better: Formed flanges for shear load transfer
+\end{itemize}
+
+\subsubsection{Geometric Transition Joints}
+
+Curved Beam subsections
+\begin{itemize}
+    \item Act as flexible joints within single beams
+    \item Compressive web force: \( w = \frac{P}{R} \)
+    \item Smaller radius increases compressive forces and distortion
+\end{itemize}
+
+Improvement Strategies
+\begin{itemize}
+    \item Increase radius of curvature
+    \item Add radial ribs to react compressive loads
+    \item Use smooth, gradual transitions
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{body_design/Figures_body/stabilize_curve_beam.png}
+    \caption{Stabilization of curved beam subsections \cite{malen_fundamentals_2011}}
+    \label{fig:curved_beam_stabilization}
+\end{figure}
+

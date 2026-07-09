@@ -1,0 +1,181 @@
+\section{Occupant Packing}
+
+
+\subsection{Importance of Occupant packaging }
+Occupant packaging is a critical aspect of vehicle design. 
+
+Drivers and passengers directly or indirectly influence nearly every element of a vehicle's architecture, from interior layout to powertrain placement. 
+
+It is often said that vehicles should be designed \textit{from the inside out}. This concept emphasizes that the design process begins with the occupants rather than the exterior styling or secondary systems.  
+
+The primary goal of occupant packaging is to:
+\begin{itemize}
+    \item Ensure \textbf{comfort and safety} for the driver and passengers.
+    \item Establish an \textbf{envelope} around occupants that defines usable interior space.
+    \item Use the geometry of occupants as \textbf{reference data} to guide placement of controls, seating, visibility zones, and vehicle components.
+\end{itemize}
+
+By setting up the occupant package first, designers can systematically determine the layout of interior systems, vehicle proportions, and even structural components such as bumper beams, wheel/tire positioning, and powertrain placement.
+
+\subsection{Driver and Passenger Reference Points}
+The most critical reference in occupant packaging is the \textbf{driver's hip point (H-point)}, also called the \textbf{Seating Reference Point (SgRP)}. This point represents the pivot of the occupant's torso and legs and serves as the primary anchor for the interior package.  
+
+\begin{itemize}
+    \item Almost every element of the vehicle layout, including seat position, steering wheel height, pedal location, and visibility angles, is influenced by the H-point.
+    \item Any modification to the H-point can have cascading effects on legroom, headroom, dashboard layout, and even vehicle exterior proportions.
+    \item Proper H-point placement ensures ergonomic alignment, comfort, and safety for a broad range of occupants.
+\end{itemize}
+
+Occupant geometries derived from the H-point are used to:
+\begin{itemize}
+    \item Position interior systems and controls within comfortable reach.
+    \item Conduct vision and line-of-sight studies for safety and driver awareness.
+    \item Determine powertrain and transmission tunnel packaging.
+    \item Establish wheel/tire placement and suspension geometry relative to occupants.
+    \item Set structural components such as bumper beams and crumple zones.
+\end{itemize}
+
+\subsection{Manikins and Applications}
+Vehicle designers use \textbf{manikins}—geometrical representations of human occupants—to define and validate interior space.  
+
+95th Percentile Male Manikin
+\begin{itemize}
+    \item The SAE 95th percentile male manikin is a widely used standard in occupant packaging.
+    \item It represents a male occupant whose dimensions exceed 95\% of the US population, effectively encompassing 97.5\% of all potential occupants, including females.
+    \item The manikin is constructed from measured body segments (limbs, torso, and head) to reflect real-world proportions and movement.
+\end{itemize}
+
+Applications of Manikins
+\begin{itemize}
+    \item The manikin is used to define the initial interior envelope, ensuring the majority of the population can sit comfortably.
+    \begin{itemize}
+        \item H-point to feet -- defines legroom and pedal clearance.
+        \item H-point to head -- defines headroom and roofline requirements.
+    \end{itemize}
+    \item Smaller manikins, such as the \textbf{5th percentile female} and \textbf{50th percentile male}, are later used to verify comfort and accessibility for a wider range of occupants.
+    \item Occupant geometries inform placement of:
+    \begin{itemize}[itemsep=0.2em]
+        \item Seats and seat adjusters
+        \item Dashboard and control layout
+        \item Visibility zones (mirrors, windows, and A-pillars)
+        \item Vehicle exterior proportions, including bumper and wheel locations
+    \end{itemize}
+\end{itemize}
+
+By starting with occupant geometry and H-point placement, designers can create a vehicle that balances comfort, safety, and functional packaging for the largest possible portion of the population.
+
+
+\begin{figure}[H]
+    \centering
+    % Placeholder for diagram showing H-point reference and body angle relationships
+    \includegraphics[width = \FigureMediumWidth]{H_point/figures/hpt.png}
+    \caption{Illustration of the driver's H-point (Seating Reference Point) and its influence on vehicle geometry \cite{stewart2017fundamentals}
+    \label{fig:occupant_packaging_1}}
+\end{figure}
+
+\subsubsection{Anatomy of the SAE (J826) 95th Percentile male Driver Manikin}
+
+\textbf{H-Point (Hip Point) or SgRP (Seating Reference Point)} - primary reference point for the occupant and one of the major datum points for packaging.  Located along the comfort curve
+
+\textbf{Accommodation Curve (SAE J1515-1517)} -- a curve representing the relationship between the H-Point and the feet, based on a comfortable driver posture while operating the foot pedals.
+
+\textbf{Accelerator Heel Point (AHP)} -- The heel-point location is referenced to define floor and step-in height
+
+\textbf{Ball of Foot Point (BoF)} --  located on the accelerator plane.  The main reference for frontal impact crush space measurement
+
+\textbf{Torso-Line} -- Defines the back angle inclination
+
+\textbf{95th eyellipse (Eye Ellipse) (J941)} -- the 95th eye ellipsoid represents a 3D-volume within which 95 percent of drivers eyes will be contained its location remains constant to the head contour.
+
+\textbf{95th Percentile Head Contours (SAE 1052)} -- defined by 3D surfaces and represents the ares within which  the 95th percentile occupant heads are contained.  Incorporate seat track travel and head movement 
+\begin{itemize}
+    \item determined by H-Point and back angle
+\end{itemize}
+
+\textbf{Vision Angles} -- upper and lower vision lines are tangent to the eyellipse  and touch the first element that obscure under and lower vision.  
+\begin{itemize}
+    \item determine windsheild aperture
+\end{itemize}
+
+\textbf{Effecting headroom Point} -- intersection of the headliner trim and the line \(8^\circ\)  from verticle through the H point.  Let up har points on roof surface above headline trim or sunroof
+
+\textbf{Lower Libs} -- consists of shins and thigh centerlines constrained by angle pivot and H-point.  Configuration is adjusted as H-Point changes. 
+\begin{itemize}
+    \item Thigh center line sets up steering wheel location
+    \item Shin center line determines knee-blocker surface on instrument panel
+\end{itemize}  
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{H_point/figures/95per_occ.png}
+    \caption{Labeled 95th Percentile occupant along the Seating Curve \cite{stewart2017fundamentals}}
+    \label{fig:95_per_occ}
+\end{figure}
+
+\subsection{Driver height and Posture}
+
+Governed by Several Factors
+
+\begin{itemize}
+    \item Center of gravity
+    \item aerodynamics
+    \item ingress/egress
+    \item comfort
+    \item visibility
+\end{itemize}
+
+Vehicle height is established based on these factors
+
+for crossover vehicles you have to consider several vehicle attributes
+
+\subsection{Rear occupant}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\linewidth]{H_point/figures/rear-occ.png}
+    \caption{Setting Up Rear Occupant \cite{stewart2017fundamentals}}
+    \label{fig:rear_occ_setup}
+\end{figure}
+
+These occupants don't control the vehicle so their leg posture is note controlled by the accommodation curve
+
+
+Additionally the demographic for rear occupant can be different (smaller) as it may be children or people who are shorter than the driver and front passenger.
+
+The function of the rear compartment will often be quite different to the front, so space may be needed for reclining passengers, swiveling or stowing
+seats, video monitor viewing, etc. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{H_point/figures/driver_posture.png}
+    \caption{Driver heights from Ground and Posture \cite{stewart2017fundamentals}}
+    \label{fig:d_height_ground}
+\end{figure}
+
+sports cars -- driver height is low to lower vehicle center of gravity and reduce drag.  Ingress and egress may be difficult but sports car owners accept that compromise
+
+passenger cars -- H-points are cent up for both easy ingress/egress and low center of gravity.  not as extreme as sports cars but are relatively low
+
+minivans -- usually high H-point to provide sense of security and good visibility.  tall chair  hight create an efficient package and excellent ingress/egress
+
+SUVs -- combination of high ground clearance and durable underbody structure push heel height up.  Chair height is tall to help driver see over the engine (which is mounted above the front axle)
+
+Large off-road trucks -- similar to SUVs.  occupants sit hight because of ground clearance and the separate from the body sits on.  Engines are large and mount high and the drivers eye point ends up in a very high position.  
+
+\subsection{Occupant environment Dimensions}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{H_point/figures/J1100.png}
+    \caption{Illustration of major Dimensions from Interior around Occupant package}
+    \label{fig:J1100}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{H_point/figures/ex_occ_dims.png}
+    \caption{Occupant Reference Dimensions \cite{stewart2017fundamentals}}
+    \label{fig:occ-dims}
+\end{figure}

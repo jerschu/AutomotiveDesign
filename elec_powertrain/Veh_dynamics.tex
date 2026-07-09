@@ -1,0 +1,933 @@
+\section{Vehicle Dynamics}
+
+There is a relationship that relates vehicle motion to power and energy demand by analyzing key resistive forces (aerodynamic drag, rolling resistance, and grade resistance) and acceleration. 
+
+These results are used to determine vehicle power requirements and convert driving conditions into torque and speed specifications for motors or internal combustion engines.
+
+ \begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}llYYYYYYY@{}}
+\toprule
+\textbf{Parameters} 
+&  & \textbf{GM EV1} 
+& \textbf{Nissan Leaf} 
+& \textbf{Tesla Model S} 
+& \textbf{Toyota Prius} 
+& \textbf{Lexus RX 450h} 
+& \textbf{Chevy Volt} 
+& \textbf{Toyota Mirai} \\
+
+\midrule
+
+Model year & & 1996 & 2015 & 2014 & 2015 & 2015 & 2015 & 2016 \\
+
+Vehicle type & & BEV & BEV & BEV & HEV & HEV & PHEV & FCEV \\
+
+Model & & S & S & 85D & -- & -- & -- & -- \\
+
+Drag Coefficient  & \(C_D\) & 0.19 & 0.28 & 0.24 & 0.25 & 0.33 & 0.28 & 0.29 \\
+
+Rolling Resistance  & \(C_R\)& -- & 0.0083 & 0.0084 & 0.0055 & 0.0064 & 0.0065 & 0.0076 \\
+
+Curb weight (kg) & & 1400 & 1477 & 2100 & 1365 & 2091 & 1720 & 1850 \\
+
+EPA test weight (kg)  & \(m\)& -- & 1645 & 2155 & 1531 & 2268 & 1814 & 1928 \\
+
+Rated Power  (kW) & \(P_r\)& 100 & 80 & 270 & 73 & 183 & 111 & 113 \\
+
+Rated Torque  (Nm) & & 150 & 254 & 440 & -- & -- & 335 & -- \\
+
+\makecell[t]{Max. speed (km/h)\\\text{[mph]}} 
+& & \makecell[t]{129\\{[80]}} 
+& \makecell[t]{144\\{[90]}} 
+& \makecell[t]{224\\{[140]}} 
+& \makecell[t]{180\\{[112]}} 
+& \makecell[t]{180\\{[112]}} 
+& \makecell[t]{160\\{[100]}} 
+& \makecell[t]{180\\{[112]}} \\
+
+\makecell[l]{0--60 mph (s)\\ {*}0--100 km/h}
+& & 8.5 & 11.5 & 5.4 & *10.4 & 7.7 & 9.2 (e-only) & *9.6 \\
+
+\(A\) (N) & & -- & 133.3 & 177.2 & 82.3 & 141.8 & 115.9 & 143.8 \\
+
+\(B\) (N/ms\(^{-1}\)) & & -- & 0.7094 & 1.445 & 0.222 & 3.273 & -0.119 & 1.990 \\
+
+\(C\) (N/m\(^2\)s\(^{-2}\)) & & -- & 0.491 & 0.354 & 0.403 & 0.569 & 0.405 & 0.407 \\
+
+Gear Ratio  & \(n_g\) & 10.9 & 8.19 & 9.73 & CVT & CVT & CVT & -- \\
+
+Wheel radius (m) & & 0.292 & 0.315 & 0.352 & 0.313 & 0.370 & 0.334 & 0.334 \\
+
+\bottomrule
+\end{tabularx}
+\caption{Vehicle specifications}
+\label{tab:veh_spec}
+\end{table}
+
+\subsection{Vehicle Load Forces}
+
+Vehicle drive requirements and performance specification must be understood to develop the electric powertrain.
+
+The main load forces are:
+
+\begin{itemize}
+    \item \(F_D\) -- aerodynamic drag
+    \item \(F_R\) -- rolling resistance
+    \item \(F_C\) -- climbing resistance
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{elec_powertrain/figures/veh_loads.png}
+    \caption{Vehicle load forces}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{derivation}[Basic Power energy ans Speed Relationships]
+
+Power -- work done per section (standard using is Watt [W])
+
+\begin{equation}
+    P = Fv = F\frac{s}{t}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item P - power
+    \item F - Force [N]
+    \item v - velocity [m/s]
+    \item s - distance [m]
+    \item t - time [s]
+\end{itemize}
+
+An object is said to possess energy if it can do work.  The unit of energy and work is the joule (J).
+
+The energy \(E\) required to propel the vehicle at a constant speed is simply the product of power and time:
+
+\begin{equation}
+    E = P\times t = P \times \frac{s}{d}
+\end{equation}
+
+This equations can be rewritten to express the distance in terms of energy, speed, and power:
+
+\begin{equation}
+    s = \frac{Ev}{P}
+\end{equation}
+
+\end{derivation}
+
+\subsubsection{Aerodynamic Drag}
+
+Aerodynamic Drag is the resistance of air to the movement of the vehicle:
+
+\begin{equation}
+    F_D = \frac{1}{2} \rho C_D A(v+v_{air})^2
+\end{equation}
+\begin{equation}
+    P_D=F_Dv
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(\rho\) -- the density of air
+    \item \(C_D\) -- the aerodynamic drag coefficient
+    \item \(A\) -- cross-sectional area of the vehicle \
+    \item \(v\) -- vehicle speed in m/s
+    \item \(v_{air}\) -- wind speed in m/s
+\end{itemize}
+
+
+
+aerodynamic drag power is a function of the cube of the speed, and this load generally is the most significant load at high speed:
+
+\begin{equation}
+    P_D \propto v^3
+\end{equation}
+
+The energy \(E_D\) required to overcome the high-speed drag is directly proportional to the aerodynamic drag force, or the square of the speed. Thus, at high speeds it can be approximated by:
+
+\begin{equation}
+    E_D \propto v^3
+\end{equation}
+
+Similarly, when dominated by drag, the distance
+which a vehicle can travel for a given energy storage is inversely proportional to the square of the speed:
+
+\begin{equation}
+    s \propto \frac{1}{v^2}
+\end{equation}
+
+The drag force increases with the cross-sectional area of the vehicle and also increases  or decreases depending on whether the vehicle is experiencing a headwind or a tailwind.
+
+\begin{itemize}
+    \item tailwind results in a negative speed and reduced drag and the net air velocity relative to the vehicle \((v-v_{air})\)  is reduced
+    \item headwind results in a positive speed and increases the drag, as air has a velocity (\(v+v_{air}\)) relative to the car
+\end{itemize}
+
+Vehicle aerodynamic drag increases with speed and scales approximately with the cube of velocity, making it the dominant energy loss mechanism at highway cruising speeds. 
+
+Air density—affected by temperature, altitude, and humidity—also influences drag; colder conditions increase density and therefore increase required propulsion power. 
+\begin{itemize}
+    \item Low temperatures further raise energy demand due to increased drivetrain and lubricant viscosity.
+\end{itemize}
+
+the aerodynamic drag coefficient \(C_D\) depends strongly on vehicle design and streamlining.  some example values are shown in \autoref{tab:veh_spec}.
+
+\begin{itemize}
+    \item Highly optimized electric vehicles such as the GM EV1 achieved very low drag through features like tapered body shaping, integrated antennas, and reduced external protrusions. 
+    \item Experimental modifications to the EV1 prototype, including wheel covers, reduced ground clearance, and removal of mirrors, further minimized drag for high-speed performance, although such changes are not practical for everyday use.
+    \item Among modern production vehicles, typical low drag coefficients are achieved by models such as the Tesla Model S and Toyota Prius (\(\sim 0.24-0.25\))
+    \item Slightly higher values for vehicles like the Nissan Leaf, Chevrolet Volt, and Toyota Mirai (\(\sim 0.28-0.29\))
+    \item SUVs such as the Lexus RX 450h exhibit higher drag due to size and form factor.
+\end{itemize}
+
+\begin{example}[Aerodynamic Drag]
+
+An electric vehicle has the following attributes: drag coefficient \(C_D = 0.225\), vehicle cross section \(A =2m^2\), and available propulsion energy of \(E_b = 20 kWh \:(1 kWh = 3.6 \times 10^6 J)\). Let the density of air \(\rho_{air} = 1.2 \text{kg m}^{-3}\).
+
+At a vehicle speed of 120 km/h, calculate the aerodynamic drag force,
+power, and range, while driving in 
+(a) calm conditions with no wind
+(b) windy conditions with a 12 km/h headwind.
+
+\begin{equation*}
+    v = 120\frac{km}{h} = 120 \times \frac{1000m}{3600s} = \frac{120}{3.6} \frac{m}{s} = 33.33 \frac{m}{s}
+\end{equation*}
+
+a) Under calm conditions, the force, power, and range are given by
+
+\begin{equation*}
+    F_D = \frac{1}{2}\rho C_D Av^2 = \frac{1}{2}\times 1.2 \times 0.25 \times 2\times 33.33^2 N = 333N
+\end{equation*}
+\begin{equation*}
+    P_D = F_D v = 333\times 33.33 W = 11.1 kW
+\end{equation*}
+\begin{equation}
+    s = \frac{E_b v}{P_D} = \frac{20\times  3.6\times 10^6\times 33.33}{11.1\times 10^3}m = 216 \text{ km}
+\end{equation}
+
+b) The wind speed is calculated to be
+
+\begin{equation*}
+    v_{air} = \frac{12}{3.6} \frac{m}{s} = 3.33 \frac{m}{s}
+\end{equation*}
+
+The headwind reduces the range as the drag force and power increase to
+
+\begin{equation*}
+    F_D = \frac{1}{2}\rho C_D A (v+v_{air}) = \frac{1}{2}\times 1.2 \times 0.25\times 2 \times (33.33+3.33)^2 N = 403 N
+\end{equation*}
+\begin{equation*}
+    P_D = F_D v =403 \times 33.33 W = 13.4 kW
+\end{equation*}
+while the range drops to
+
+\begin{equation*}
+    s = \frac{E_Dv}{P_D} = \frac{20\times 3.6\times 10^6 \times 33.33}{13.4 \times 10^3}m = 179 km
+\end{equation*}
+\end{example}
+
+\begin{example}[Aerodynamic Drag and Fuel Consumption]
+
+Determine the percentage increase in the required power and fuel consumption when a driver who normally drives at 120 km/h increases the speed to 150 km/h. Consider drag forces only:
+
+Since the drag power is related to the cube of the speed, the ratio of the drag powers at the two speeds is given by
+
+\begin{equation*}
+    \frac{P_D (150 km/h)}{P_D (120 km/h)}\approx \left(\frac{150 km/h}{120 km/h}\right)^3 = 1.95
+\end{equation*}
+\begin{equation*}
+    P_D(150 km/h) = 1,95 P_D(120 km/h)
+\end{equation*}
+
+the power required at 150 km/h is 95\% greater than the power at 120 km/h.
+
+\begin{equation*}
+    \frac{E_D(150 km/h)}{E_D(120 km/h)} \approx \left(\frac{150}{120}\right)^2 = 1.56
+\end{equation*}
+\begin{equation*}
+    E_D(150 km/h) = 1.56 E_D (120 km/h)
+\end{equation*}
+
+Thus, the energy required at 150 km/h is 56\% greater than at 120 km/h
+    
+\end{example}
+
+\subsubsection{Rolling Resistance}
+
+ Rolling resistance (\(F_R\)) is the combination of all frictional load forces due to the deformation of the tire on the road surface and the friction within the drivetrain. 
+
+ \begin{equation}
+     F_R = C_R mg
+ \end{equation}
+
+ Where:
+
+ \begin{itemize}
+     \item \(m\) -- mass of the vehicle
+     \item \(g\) -- acceleration due to gravity (nominally 9.81 \(m/s^2\)
+     \item \(C_R\) -- coefficient of rolling resistance
+     
+ \end{itemize}
+
+ The weight of the vehicle directly affects the rolling resistance. 
+ 
+ The coefficient of rolling resistance tends to be relatively constant at low speeds and while it increases at higher speeds the effects are not significant (as vehicles losses are dominated by drag)
+
+ EVs use high pressure times to minimize rolling resistance.
+
+ Estimates for \(C_R\) are presented in \autoref{tab:veh_spec}
+
+\begin{example}[Ford Explorer Recall]
+ in the late 1990s there was a recall of the Ford Explorers in which rolling resistance played a interesting role.  
+
+ The Ford explore had a high center of gravity making a vehicle more prone to rolling over during a sharp turn.
+
+Ford specified a tire pressure lower than that which was specified by the manufacturer to mitigate the effects of rollover and improve road holding, due to greater rolling resistance.  This would also cause tire overheating and delamination in hot climates  resulting in tire blow-outs
+\end{example}
+
+\begin{example}[The Tesla Model S in 2013]
+    The Tesla Model S had an active suspension to raise and lower the car.
+
+    Lowering the car results in a lower drag coefficient and improves road handling.  But this lowers the battery which is arranged along the floor of the vehicle and becomes more susceptible to damage from road debris and potholes.  
+    
+    There were a small number of related accidents in 2013, and the problem was corrected by a number of fixes, including reinforcing the vehicle floor using a titanium plate
+\end{example}
+
+\begin{example}[Rolling Resistance]
+An electric vehicle has the following attributes:
+
+\begin{itemize}
+    \item coefficient of rolling resistance \(C_R = 0.0085\)
+    \item mass \(m=2000kg\)
+    \item speed \(v=10 km/h\)
+    \item let \(g=9.81 m/s^2\)
+\end{itemize}
+
+Calculate the rolling resistance and power required to overcome it.
+
+\begin{equation*}
+    F_R = C_R mg = 0.0085 \times 2000 \times 9.81 N = 166.77 N
+\end{equation*}
+
+Vehicle Speed in \(m/s\) is given by
+\begin{equation*}
+    v = \frac{10}{3.6} m/s = 2.77 m/s
+\end{equation*}
+
+The rolling resistance power is:
+
+\begin{equation*}
+    P_R = F_R v = 166.77 \times 2.77 W = 462 W
+\end{equation*}
+
+\end{example}
+
+\subsubsection{ Vehicle Road-Load Coefficients from EPA Coast-Down Testing}
+
+Vehicle Manufactures do significant testing for regulatory agencies including fuel economy and emission data.
+
+The EPA requires US manufacturers to supply data on vehicle road-load coefficients based on "coast-down" test.  In this test the vehicle costs down from \(120 km/h\) in neutral and 3 coefficients are generated to simulate rolling spinning and aerodynamic resistances.
+
+The Vehicle road-load force \(F_v\) as a function of speed is defined as:
+
+\begin{equation*}
+    F_v=A+Bv+Cv^2
+\end{equation*}
+
+Where:
+
+\begin{itemize}
+    \item \(v\) -- vehicle speed in m/s
+    \item \(A\) -- the constant term representing rolling resistance and drivetrain losses
+    \item \(B\) -- the linear term representing speed-dependent rolling resistance and drivetrain losses
+    \item \(C\) -- the quadratic term representing aerodynamic drag
+\end{itemize}
+
+Using coast-down coefficients is  more accurate that using values for rolling resistance  and drag forces and are provided in the EPA database in units of pound force (lbf) and mph
+
+\begin{table}[H]
+\centering
+\caption{2015 Nissan Leaf coast-down coefficients in US and metric units}
+\begin{tabularx}{\TableMediumWidth}{@{}l Y Y c Y c@{}}
+\toprule
+\textbf{Coefficient} & \textbf{Value} & \textbf{Unit} & \textbf{Conversion} & \textbf{Value} & \textbf{Unit} \\
+\midrule
+A & 29.97  & lbf        & 4.448 & 133.3 & N \\
+B & 0.0713 & lbf/mph    & 9.950 & 0.7094 & N/m\,s$^{-1}$ \\
+C & 0.02206 & lbf/(mph)$^2$ & 22.26 & 0.491 & N/(m\,s$^{-1}$)$^2$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/road_load_F.png}
+    \caption{Road-load forces for various vehicles.}
+    \label{fig:road_load_F}
+\end{figure}
+
+The vehicle road power \(P_v\) can be determined by multiplying the road-load force by the speed:
+
+\begin{equation}
+    P_v = F_v v = Av + Bv^2 + Cv^3
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/road_load_P.png}
+    \caption{Road-load power for various vehicles.}
+    \label{fig:road_load_P}
+\end{figure}
+
+\begin{table}[H]
+    \footnotesize
+    \begin{tabularx}{\TableLargeWidth}{@{}X*{10}{Y}@{}}
+\toprule        
+        \multirow{2}{*}{\parbox{\linewidth}{Vehicle (km/h)}}& \multicolumn{2}{c}{2015 Nissan leaf} & \multicolumn{2}{c}{2014 Tesla Model S} & \multicolumn{2}{c}{2015 Toyota Prius} & \multicolumn{2}{c}{2015 Chevy Volt} & \multicolumn{2}{c}{2015 Lexus RX 450h} \\
+        \cline{2-3} \cline{4-5} \cline{6-7} \cline{8-9} \cline{10-11}
+         & (kW) & (Wh/km) & (kW) & (Wh/km) & (kW) & (Wh/km) & (kW) & (Wh/km) & (kW) & (Wh/km) \\ \midrule
+        30 & 1.44 & 48 & 1.78 & 59 & 0.93 & 31 & 1.19 & 40 & 1.74 & 58 \\
+        60 & 4.7 & 78 & 5.0 & 83 & 3.3 & 55 & 3.8 & 63 & 5.9 & 98\\
+        90 & 11.4 & 127 & 10.9 & 121 & 8.5 & 94 & 9.2 & 102 & 14.5 & 161\\
+        120 & 23.4 & 195 & 20.6 & 172 & 17.9 & 149 & 18.7 & 156 & 29.4 & 245\\
+        150 & & & 35.5 & 237 & 33.0 & 220 & 33.9 & 226 & 52.8 & 352\\
+        Maximum & 37.9 & 263 & 96.9 & 433 & 55.1 & 306 & 40.5 & 253 & 86.4 & 480\\
+
+        \bottomrule
+
+    \end{tabularx}
+\end{table}
+
+Fuel consumption can then be found using:
+
+\begin{equation}
+    FC = \frac{E}{s}= \frac{P}{v}
+\end{equation}
+
+\begin{example}[Fuel Consumption from Road-Load Power]
+For example, when driving at \(60 km/h\) the Nissan Leaf consumes \(4.7 kWh\) to drive
+\(60 km\) for an energy consumption of:
+\begin{equation*}
+    FC = \frac{P}{v} = \frac{4700 Wh}{60 km} = 78 Wh/km
+\end{equation*}
+\end{example}
+
+\subsubsection{Battery Electric Vehicle Range and Constant Speed}
+
+The electric vehicle range can be estimated once the load power is known. An estimation
+of range is quite complex and depends on many factors. However, a simple estimation
+can be made based on a few basic assumptions
+
+\begin{example}[BEV Range vs. Speed]
+
+    \begin{figure}[H]   
+
+        \centering
+        \includegraphics[width=\FigureSmallWidth]{elec_powertrain/figures/bev_range_const_speed.png}
+        \caption{Plot of high-performance BEV range at constant cruising speed.}
+        \label{fig:BEV_range_const_speed}
+        
+    \end{figure}
+
+With a 90 kWh available battery energy and 85\% powertrain efficiency, and using the Tesla Model S vehicle parameters as inputs to the road-load power and range equations
+, the estimated range falls from approximately 800 km at 70 km/h to 360 km at 140 km/h.
+
+\textbf{Estimating range at 120 km/h}
+
+\begin{equation*}
+    v = \frac{120}{3.6} m/s = 33.33 m/s
+\end{equation*}
+
+Road-load power is given by:
+
+\begin{equation*}
+    \begin{aligned}
+        P_v &= Av + Bv^2 + Cv^3 \\
+         & = 177.2\times 33.33 W + 1.445\times 33.33^2 W + 0.354 \times 33.33^3 W \\
+         & = 20.618 kW
+    \end{aligned}
+\end{equation*}
+
+The battery power must then by:
+
+\begin{equation*}
+    P_b = \frac{P_v}{\eta_{pt}}+P_{HVAC} = \frac{20.618 kW}{0.85} +8kW= 30.256 kW
+\end{equation*}
+
+Driving time drops from \(3.71\) hours to 
+
+\begin{equation*}
+    t = \frac{E_b}{P_b} = \frac{90 kWh}{30.256 kW} = 2.97 \text{ hours}
+\end{equation*}
+
+The range drops from 445 km to:
+
+\begin{equation*}
+    s = vt = 33.33 m/s \times 2.97 \text{ hours} \times 3600 \text{ s/hour} = 356 km
+\end{equation*}
+
+\end{example}
+
+
+\subsubsection{Gradability}
+
+Vehicle Load Power can increase or decrease based on if the car is ascending or descending an incline.
+
+The climbing resistance or downgrade force is given by:
+
+\begin{equation*}
+    F_c = mg\sin{\theta}
+\end{equation*}
+
+Where:
+
+\begin{itemize}
+    \item \(\theta\) -- the angle of the incline
+    \item \(g\) -- acceleration due to gravity
+\end{itemize}
+
+The climbing force is positive results in motoring operation
+
+The downgrade force is negative and can result in energy regeneration
+
+Gradability is the maximum slope that a vehicle can climb at a certain speed.  It is a ratio of rise to the run or tangent of the incline angle.  Thus it is often quoted as a percentage with \(\tan{45^\circ}\) being 100\%.
+
+ Recovering regenerated energy (rather than dissipating the energy in the brakes) is a significant advantage of EVs over ICE vehicles.
+
+ \begin{example}[Downgrade Force and Regeneration]
+    
+    The 2015 Nissan Leaf is traveling down a \(-6^\circ\) at 120 km/h (33.33 m/s)
+     
+    Any downgrade power greater that road-load power can be generated back to the battery
+
+    \begin{table}[H]
+        \centering
+        \caption{Grade and Incline Angle}
+        \label{tab:grade_incline}
+        \begin{tabularx}{\TableSmallWidth}{@{}cY@{}}
+            \toprule
+            Include (\(^\circ\)deg) & Grade (\%)\\ \midrule
+            0 & 0\\
+            6 & 10.5 \\
+            45 & 100 \\
+            \bottomrule
+            
+        \end{tabularx}
+    \end{table}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\FigureSmallWidth]{elec_powertrain/figures/nissan_leaf_road_load_slopes.png}
+        \caption{Nissan Leaf vehicle road-load power versus speed for various slopes.}
+        \label{fig:nissan_leaf_road_load_slopes}
+    \end{figure}
+
+    Downgrade power is given by:
+
+    \begin{equation*}
+        P_c = mg \sin{\theta}\times v = 1645 \times 9.81 \times \sin{-6^\circ} \times 33.33 W = -56.2 kW
+    \end{equation*}
+    The road load is given as:
+
+    \begin{equation*}
+        P_v = 23.4 kW
+    \end{equation*}
+
+    The resultant power \(P_{regen}\) can be regenerated back to the battery
+
+    \begin{equation*}
+        P_{regen} = P_c + P_v = -56.2 kW + 23.4 kW = -32.8 kW
+    \end{equation*}
+ \end{example}
+
+ \subsection{Vehicle Acceleration}
+
+ Nominal vehicle power requirements are based on vehicle acceleration requiremsn specified by the time to accelerated from 0 to 100 km/hr (62mph) or from 0 to 60 mph.  
+
+ Per newtons second low of motion the force required to acclerated or brake a vehcle \(F_a\) is given by:
+ \begin{equation*}
+    F_a = ma = m \frac{\delta v}{\delta t}
+ \end{equation*}
+ Where:
+
+ \begin{itemize}
+    \item \(a\) -- linear acceleration
+ \end{itemize}
+
+ The motive force \(F_m\) required to accelerated the vehicle is the sum of the acceleration load and climbing forces and is given by:
+
+ \begin{equation}
+    F_m = F_a + F_v + F_c
+ \end{equation}
+ \begin{equation}
+    P_m = F_mvF_m = m \frac{dv}{dt} = A+Bv+Cv^2 + mg\sin{\theta}
+ \end{equation}
+
+ motive torque \(T_m\) is the torque required at the drive axle and is obtained by numtipling motive force by wheel radius \(r\):
+ \begin{equation}
+    T_m = F_m r
+ \end{equation}
+
+ From newton's second law the torque can be expressed as:
+
+ \begin{equation}
+    T = J\alpha = J \frac{d\omega}{dt}
+ \end{equation}
+
+ Where:
+ \begin{itemize}
+    \item \(J\) -- the moment of inertia
+    \item \(\alpha\) -- angular acceleration
+    \item \(\omega\) -- angular velocity    
+ \end{itemize}
+
+ \begin{equation}
+    T_{axle} = T_{m} + J_{axle}\alpha_{axle} = F_m r + J_{axle} \frac{d\omega_{axle}}{dt}
+ \end{equation}
+
+ Where:
+\begin{itemize}
+    \item \(T_{axle}\) -- the torque at the drive axle
+    \item \(J_{axle}\) -- the moment of inertia of the drive axle
+    \item \(\alpha_{axle}\) -- the angular acceleration of the drive axle
+\end{itemize}
+
+\begin{equation}
+T_{axle} = r \left( m \frac{dv}{dt} + (A+mg\sin\theta) + Bv + Cv^2 \right) + \frac{J_{axle}}{r}\frac{dv}{dt}
+\end{equation}
+
+\begin{equation}
+T_{axle} = r \left( \left(m+\frac{J_{axle}}{r^2}\right) \frac{dv}{dt} + (A+mg\sin\theta) + Bv + Cv^2 \right)
+\end{equation}
+
+The traction torque \(T_t\) is the torque developed on the  output shaft of the IC engine or electric motor.  
+
+The maximum traction motor or engine torque and power are specified by the manufacturer
+
+\begin{equation}
+    T_{axle} = n_g \eta_g T_f
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(n_g\) =-- powertrain gearing ratio (specified by the manufacturer in the case of more cars)
+    \item \(\eta_g\) -- gearing and transmission efficiency impacted by the required motive torque
+\end{itemize}
+
+\begin{equation}
+    T_t = \frac{r}{n_g \eta_g}\left( \left(m+\frac{J_{axle}}{r^2}\right) \frac{dv}{dt} + (A+mg\sin\theta) + Bv + Cv^2 \right)
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = \FigureLargeWidth]{elec_powertrain/figures/motoring_regen.png}
+    \caption{Vehicle (a) motoring and (b) regenerating.}
+    \label{fig:motoring_regen}
+\end{figure}
+
+Gears have two main losses
+\begin{itemize}
+    \item the no-load or spinning loss
+    \item the load-torque loss
+\end{itemize}
+
+The gearing efficiency is an assumed balue for the load-torque losss within the gearing and transmission and ignores no-load spinning
+
+Gearing efficiency accounts only for load-dependent torque losses; no-load spinning losses (friction/windage) are captured by ABC parameters from coast-down tests. 
+
+Load-torque gear loss is modeled as linearly proportional to both gearing torque and speed, enabling loss estimation across all conditions.
+
+\subsubsection{Regenerative Braking}
+
+The energy used to brake or slow down a vehicle in ICE vehicles is dissipated as heat in the breaking system and lost.
+
+Electric vehicles can capture that energy and store it on the vehicle.
+
+The traction motor applies negative torque (up to its forward rating), reversing power flow so that the vehicle's kinetic energy becomes mechanical power on the shaft, which the motor converts to electrical energy to recharge the battery
+
+The same theory as developed for acceleration applies, except that the efficiency of the gearing must be correctly accounted for as follows:
+
+\begin{equation}
+T_{axle} = \frac{n_g T_t}{\eta_g} \text{ (in regen)}
+\end{equation}
+
+\subsubsection{Traction Motor Characteristics}
+
+Electric motors have a more linear torque-speed relationship that ICE vehicles making them more attractive for powertrains.
+
+Drive units operate in two modes 
+
+\begin{itemize}
+    \item constant-torque
+    \item constant-power
+\end{itemize}
+
+Rated conditions (speed, torque, power) depend on design and environmental factors and typically refer to maximum output.
+
+Constant-torque mode -- low speed mode where the machine outputs a constant rated torque \(T_{r(rated)}\) and the rotor power \(P_r\) increases linearly with speed. 
+\begin{equation}
+    T_r = T_{r(rated)}
+\end{equation}
+\begin{equation}
+    P_r = T_{r(rated)}\omega_r
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(\omega_r\) -- angular frequency or speed of the rotor.
+    
+\end{itemize}
+
+
+This statement holds trum until the rated speed which is defined by:
+\begin{equation}
+    \omega_{r(rated)} = \frac{P_{r(rated)}}{T_{r(rated)}}
+\end{equation}
+
+The rated speed is the base speed of the machine, the minimum speed at which the machine can output rated power
+
+Constant-power mode -- high-speed mode where the drive unit is operated over the rated speed.  The machine can ouput a constant rated power \(P_{r(rated)}\) and the avaiable rottor torque decrease inversely with rotor speed
+
+\begin{equation}
+    P_r = P_{r(rated)}
+\end{equation}
+\begin{equation}
+    T_r = \frac{P_{r(rated)}}{\omega}
+\end{equation}
+
+\begin{example}[ 2015 Nissan Leaf Rated Speed]
+    The rated motor torque and power of the electric motor of the 2015 Nissan Leaf are 254 Nm and 80 kW, respectively. Determine the rated speeds of the electric motor and vehicle.
+
+    The rated speed of the motor is:
+
+    \begin{equation*}
+        \omega_{r(rated)} = \frac{P_{r(rated)}}{T_{r(rated)}} = \frac{80000}{254}Nm = 314.96 \text{rad/s}
+    \end{equation*}
+
+    Given a gear ratio of \(8.19\) and wheel radius of 0.315m the vehicle speed at which the motor reaches the rated speed is:
+
+    \begin{equation*}
+        v = r \frac{\omega_{r(rated)}}{n_g} = 0.315 \times \frac{314.96}{8.19} m/s = 12.11 m/s (27.1mph)
+    \end{equation*}
+
+    Values for the rotor frequency (in Hz) and rotor speed are also calculated using:
+    \begin{equation}
+        f_r = \frac{\omega_r}{2\pi}
+    \end{equation}
+    \begin{equation}
+        N_r = 60 f_r
+    \end{equation}
+    \centering
+    \begin{tabularx}{\TableMediumWidth}{@{}lYYc@{}}
+        \toprule
+        & Unit & Rated Speed & Maximum Speed\\ \midrule
+        Vehicle speed, \(v\) & km/h & 43.61 & 144\\
+        & m/s & 12.11 & 40 \\
+        Rotor angular speed, \(\omega_r\) & rad/s & 31.96 & 1040\\
+        Rotor frequency, \(f_r\) & Hz & 50.13 & 165.52\\
+        Rotor rpm, \(N_r\) & rpm & 3008 & 9931\\ \bottomrule
+    \end{tabularx}
+\end{example}
+
+\subsubsection{Time Step of Vehicle Speed}
+
+As the key vehicle drive and propulsion parameters are known, the vehicle acceleration
+can easily be modeled using any software or spreadsheet program.
+
+The following can be rewritten as a differential equation
+
+\begin{equation}
+    \frac{dv}{dt} = \left\{n_g \eta_g T_r - r\left[(A+mg\sin\theta)+Bv+Cv^2\right]\right\}\bigg/ \left(rm + \frac{J_{axle}}{r}\right) \label{eq:veh_accel_diff}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item It is assumed the accelerating torque is from the rotor of an electrical machine \(T_t=T_r\)
+\end{itemize}
+    This equation can be numerically solved by calculating the differential change in speed for a small differential time step \(\Delta t\)
+
+
+\begin{equation}
+    \frac{dv}{dt} \approx \frac{v(n+1)-v(n)}{\Delta t}
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item \(v(n)\) -- vehicle speed at the nth steps
+    \item \(v(n+1)\) --  vehicle speed at the \(n+1\)th step
+\end{itemize}
+
+Thus:
+
+\begin{equation}
+    v(n+1) = v(n) +\Delta t \left\{n_g\eta_gT_r -r \left[(A+mg\sin\theta)+Bv+Cv^2\right]\right\}\bigg/\left(rm+\frac{J_{axle}}{r}\right)
+\end{equation}
+
+\begin{derivation}[Simplified Equation for characterizing Acceleration by Ignoring Load Forces]
+Neglecting load forces and inertia, \autoref{eq:veh_accel_diff} reduces to:
+
+\begin{equation*}
+    \frac{dv}{dt} = \frac{n_g\eta_g}{rm}T_r
+\end{equation*}
+
+Integrating for the constant-torque and constant-power modes yields:
+
+\begin{equation*}
+    \int_{v_i}^{v_f} dv = \frac{n_g \eta_g}{r m } \int_{t_i}^{t_f} T_r(v) dt
+\end{equation*}
+
+Where:
+
+\begin{itemize}
+    \item \(v_i\) and \(v_f\) are the initial and final speeds  at the initial and final instance \(t_i\) and \(t_f\).
+\end{itemize}
+
+Below the rated speed the maximum torque for acceleration is:
+
+\begin{equation*}
+    T_r(v) - T_{r(rated)}
+\end{equation*}
+
+The integrated equation for constant-torque model results in 
+
+\begin{equation*}
+    v_f-v_i = \frac{n_g\eta_g T_{r(rated)}}{rm}(t_f-t_i)
+\end{equation*}
+The time to accelerated from zero the rated speed is:
+\begin{equation}
+    t_{rated} = \frac{r m v_{rated}}{n_g\eta_g T_{r(rated)}}
+\end{equation}
+
+Above the rated speed when operating in the cosntant power mode the maximum torque is:
+
+\begin{equation*}
+    T_r(v) = \frac{P_{r(rated)}}{\omega_r} = \frac{T_{r(rated)}\omega_{r(rated)}}{\omega_r} = \frac{T_{r(rated)}v_{rated}}{v}
+\end{equation*}
+
+Since \(v=r\omega_r/n_g\) the integral form for the constant-power mode is:
+
+\begin{equation*}
+    \int_{v_i}^{v_f} vdv = \frac{n_g\eta_g}{rm T_{r(rated)}v_{rated}}\int_{t_i}^{t_f}1dt
+\end{equation*}
+\begin{equation*}
+    \frac{1}{2}\left(v_f^2-v_i^2\right) = \frac{n_g\eta_g}{rm}T_{r(rated)}v_{rated}(t_f-t_i)
+\end{equation*}
+\begin{equation*}
+    t_f = \frac{rm}{2\eta_g n_g T_{r(rated)}v_{rated}}\left(v_f^2-v_{rated}^2\right)+t_rated
+\end{equation*}
+
+Where:
+\begin{itemize}
+    \item \(t_i=t_{rated}\)
+    \item \(v_i=v_{rated}\)
+\end{itemize}
+
+ we can calculate the energy \(E_a\) required to accelerated the vehicle :
+
+\begin{equation}
+    E_a = \frac{P_{r(rated)}}{2}t_{rated}+P_{r(rated)}(t_f-t_{rated})= P_{r(rated)}\left(t_f - \frac{t_{rated}}{2}\right)
+\end{equation}
+\end{derivation}
+
+\subsection{Simple Drive Cycle for Vehicle Comparision}
+
+To simplify analysius of drive cycles the following assumptions are made:
+
+\begin{enumerate}
+    \item The various machines operate in steady state.
+    \item The engine, generator and the motor response times are negligible.
+    \item The transient losses of accelerating and braking and the resultant kinetic energy gain and loss are negligible due to the few stops and starts in the drive cycle.
+    \item  The gearing and transmission efficiency, regardless of the vehicle, is 95%.
+    \item  The electric drive efficiency for both motoring and generating is 85%
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = \FigureSmallWidth]{elec_powertrain/figures/simp_veh_pt.png}
+    \caption{Simplified Vehicle Powertrain}
+    \label{fig:simp_veh_pt}
+\end{figure}
+
+
+\begin{example}[2015 Nissan Powertrain ]
+    A test vehicle using parameters of the 2015 Nissan leaf is used for the analysis.
+
+    Over a one hour cycle on a flat road the vehicle is cruising 50 km/h for a tire period \(t_1 = 1800s\), cursing at 90 km/h for \(t_2 = 1200s\) and in idle for \(t_3 = 600s\)
+
+    The vehicle power was determined to be:
+
+    \begin{equation*}
+        v_1 = \frac{50}{3.6} m/s = 13.89 m/s
+    \end{equation*}
+    \begin{equation*}
+        v_2 = \frac{90}{3.6} m/s = 25m/s
+    \end{equation*}
+
+The motive powers \(P_{m1}\) and \(P_{m2}\) and 50 km/h and 90 km/h are:
+
+\begin{equation*}
+    P_{m1} = Av_1 + BV_1^2 + C v_1^3 = 133.3\time 13.89 W + 0.7094 \times 13.89^2 W + 0.491 \times 13.89^3 W = 3.304 kW
+\end{equation*}
+\begin{equation*}
+    P_{m1} = Av_2 + BV_2^2 + C v_2^3 = 133.3\time 25 W + 0.7094 \times 25^2 W + 0.491 \times 25^3 W = 11.448 kW
+\end{equation*}
+
+The traction Power \(P_t\) is the power output of the drive machine (either in an electric motor or IC engine) and equals the road-load power divided by the gear efficiency:
+
+\begin{equation*}
+    P_t = \frac{P_m}{\eta_g}
+\end{equation*}
+
+
+The traction powers \(P_{t1}\) and \(P_{t2}\) are
+
+\begin{equation*}
+    P_{t1} = \frac{P_{m1}}{0.95} kW = 3.478 kW
+\end{equation*}
+\begin{equation*}
+    P_{t2} = \frac{P_{m2}}{0.95} kW = 12.050 kW
+\end{equation*}
+
+\end{example}
+
+The traction energy \(E_t\) is the energy required at the output of the machine or engine to propel the vehicle:
+
+\begin{equation*}
+    E_t = P_t \times t
+\end{equation*}
+
+The traction energy \(E_{t1}\) and \(E_{t2}\)  are:
+
+\begin{equation*}
+    E_{t1} = P_{t1}\times t_1 = 3.478 \times 1800 kJ = 6.260 MJ
+\end{equation*}
+\begin{equation*}
+    E_{t2}= P_{t2}\times t_2 = 12.050 \times 1200 kJ = 14.460 MJ
+\end{equation*}
+
+The total tranction Energy \(E_tC\) required for propulsion of the cycle is:
+
+\begin{equation*}
+    E_{tC} = E_{t1}+E_{t2} = 20.720 MJ
+\end{equation*}
+
+The disance \(s_1\) and \(s_2\) traveled over the intervals are
+\begin{equation*}
+    s_1 = v_1 t_1 = 25.0 km
+\end{equation*}
+\begin{equation*}
+    s_2 = v_2 t_2 = 30 km
+\end{equation*}
+
+And the total distance traveled is:
+
+\begin{equation*}
+    s = s_1 + s_2 = 25 km + 30km = 55.0 km
+\end{equation*}

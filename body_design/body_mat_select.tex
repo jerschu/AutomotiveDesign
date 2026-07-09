@@ -1,0 +1,733 @@
+\section{Material Selection and Mass Estimation in Preliminary Design}
+
+\subsection{Alternative Steel Grades}
+
+Steel Property Range and Trade-offs
+\begin{itemize}
+    \item Steel grades for automotive body-in-white applications span a wide range of mechanical properties:
+
+
+    \item Yield Strength Range: 180 N/mm\(^2\) (26,100 psi) to 1200 N/mm\(^2\) (174,000 psi)
+    \item Critical Trade-off: Inverse relationship between strength and elongation at failure
+    \begin{itemize}
+        \item Higher strength → Reduced elongation
+        \item Elongation crucial for metal forming processes
+        \item Elongation essential for energy-absorbing structures
+    \end{itemize}
+\end{itemize}
+
+Advanced High-Strength Steels (AHSS)
+
+\begin{table}[H]
+    \centering
+\begin{tabularx}{\TableMediumWidth}{
+@{}
+lZ{4cm}YY
+@{}}
+\toprule
+Steel Type & Yield Strength (MPa) & Elongation & Relative Cost \\
+\midrule
+Cold Rolled (Mild) & 180--220 & High & 1.00 \\
+Bake Hardenable & 220--280 & Medium-High & 1.10 \\
+HSLA & 280--550 & Medium & 1.15 \\
+Dual Phase & 500--1000 & Medium & 1.40 \\
+Martensitic & 900--1200 & Low & 1.50 \\
+\bottomrule
+\end{tabularx}
+    \caption{Steel grade properties and relative costs \cite{malen_fundamentals_2011}
+    \label{tab:body_mat_select_1}}
+\end{table}
+
+Application-Specific Material Selection
+
+\begin{itemize}
+    \item High Elongation Applications:
+    \begin{itemize}
+        \item Quarter panels, complex-shaped parts
+        \item Upper left region of elongation-strength graph
+        \item Require good formability for manufacturing
+    \end{itemize}
+    
+    \item High Strength Applications:
+    \begin{itemize}
+        \item B-pillar reinforcements, structural reinforcements
+        \item Lower right region of elongation-strength graph
+        \item Minimal shaping requirements
+    \end{itemize}
+    
+    \item Balanced Performance Applications:
+    \begin{itemize}
+        \item Motor compartment midrails, crash structures
+        \item Center region of elongation-strength graph
+        \item Require both strength and energy absorption
+    \end{itemize}
+\end{itemize}
+
+\begin{example}[B-Pillar Reinforcement Example]
+
+Design Challenge: Substituting high-strength steel for mild steel in B-pillar reinforcement:
+
+\begin{itemize}
+    \item Original mild steel: thickness set so buckling stress equals yield stress
+    \item High-strength steel: must reduce b/t ratio to prevent premature buckling
+    \item Solution: Add ribs while reducing thickness
+    \item Key Insight: Material substitution requires geometric optimization
+\end{itemize}
+
+Plate Buckling Stress:
+\begin{equation}
+\sigma_{CR} = \frac{k\pi^2 E}{12(1-\mu^2)(b/t)^2}
+\end{equation}
+where \( k = 4 \) for simply supported plates.
+
+\end{example}
+
+
+\subsection{Alternative Materials for Body-in-White}
+
+\subsubsection{Material Property Comparison}
+
+\begin{table}[H]
+    \centering
+\begin{tabularx}{\TableMediumWidth}{@{}llYYY
+@{}}
+\toprule
+Material & Strengths & Ductility & Density & Cost \\
+\midrule
+Steel & & & & \\
+\quad Mild Steel & 200--400 MPa & 0.30 & 7860 & 0.80 \\
+\quad AHSS & 1030--1200 MPa & 0.18 & 7860 & 1.00 \\
+Aluminum & 260--290 MPa & 0.05 & 2710 & 2.80 \\
+Magnesium & 150--276 MPa & 0.06 & 1830 & 4.80 \\
+Titanium & 920--1000 MPa & 0.06 & 4430 & 100.00 \\
+GFRP & 130 MPa & 0.01 & 1850 & 20.00 \\
+CFRP & 800 MPa & 0.01 & 1600 & 40.00 \\
+SMC & 80 MPa & 0.01 & 2000 & 6.00 \\
+\bottomrule
+\end{tabularx}
+    \caption{Comprehensive material properties for body structure materials \cite{malen_fundamentals_2011}
+    \label{tab:body_mat_select_2}}
+\end{table}
+
+\begin{example}[Constrained subsection Size]
+Constraints:
+\begin{itemize}
+    \item Width: \( b = 120 \, mm \)
+    \item Height: \( 1.5b = 180 \, mm \)
+    \item Deflection requirement: \( \delta_0 < 1 \, mm \) under \( P = 3335 \, N \)
+\end{itemize}
+
+
+Deflection Equation:
+\[
+\delta_0 = \frac{PL^3}{48EI}
+\]
+
+Moment of Inertia for thin-walled subsection:
+\[
+I = tb^3 r^2 \left( \frac{1}{2} + \frac{r}{6} \right)
+\]
+where \( r = \text{height/width} = 1.5 \)
+
+Thickness calculation:
+\[
+t = \frac{PL^3}{48E b^3 r^2 \left( \frac{1}{2} + \frac{r}{6} \right) \delta_0}
+\]
+
+Mass results for constrained case:
+\begin{table}[H]
+    \centering
+\begin{tabularx}{\TableMediumWidth}{@{}lYYl@{}}
+\toprule
+Material & Thickness (mm) & Mass (kg) & Mass Relative to Steel \\
+\midrule
+Steel & 1.95 & 23.39 & 1.00 \\
+Aluminum & 5.58 & 23.04 & 0.98 \\
+CFRP & 2.44 & 5.95 & 0.25 \\
+GFRP & 15.62 & 44.03 & 1.88 \\
+Magnesium & 8.68 & 24.20 & 1.03 \\
+Titanium & 3.25 & 21.97 & 0.94 \\
+\bottomrule
+\end{tabularx}
+    \label{tab:body_mat_select_3}\end{table}
+
+\end{example}
+
+
+\begin{example}[Unconstrained subsection Size]
+
+Additional Requirement: Strength requirement - no failure under load P
+
+Optimal thickness for buckling:
+\[
+t^* = \left[ \frac{3PL}{8\left( \frac{1}{2} + \frac{r}{6} \right)} \frac{(1 - \mu^2)}{\pi^2 E} \right]^{1/3}
+\]
+
+Optimal subsection width:
+\[
+b^* = \left[ \frac{PL^3}{48E r^2 \left( \frac{1}{2} + \frac{r}{6} \right) t \delta_0} \right]^{1/3}
+\]
+
+Results for unconstrained optimization:
+\begin{table}[H]
+    \centering
+\begin{tabularx}{\TableMediumWidth}{@{}lYYYl@{}}
+\toprule
+Material & $b^*$ (mm) & $t^*$ (mm) & Mass (kg) & Mass Relative to Steel \\
+\midrule
+Steel & 145.6 & 1.09 & 15.87 & 1.00 \\
+Aluminum & 183.9 & 1.55 & 10.13 & 0.64 \\
+CFRP & 152.1 & 1.20 & 3.70 & 0.23 \\
+GFRP & 229.8 & 2.22 & 12.00 & 0.76 \\
+Magnesium & 202.9 & 1.80 & 8.46 & 0.53 \\
+Titanium & 163.2 & 1.29 & 11.88 & 0.75 \\
+\bottomrule
+\end{tabularx}
+    \label{tab:body_mat_select_4}\end{table}
+    
+\end{example}
+
+
+Key Insights from Material Comparison
+
+\begin{itemize}
+    \item Packaging Impact: Alternative materials require larger subsections
+    \item Cost-Mass Trade-off: CFRP offers best mass reduction but highest cost
+    \item Efficient Frontier: Steel, Aluminum, Magnesium, CFRP form optimal set
+    \item Poor Choices: GFRP and titanium always dominated by other options
+\end{itemize}
+
+\subsection{Automobile Body Material Selection Methodology}
+
+Material Index Concept
+
+
+\begin{equation}
+m = \left[ \frac{(1 + r)L^4}{12r^2 \left( 1 + \frac{r}{3} \right) b^2} \right] \left[ \frac{P}{\delta_0} \right] \frac{\rho}{E}
+\end{equation}
+
+\begin{itemize}
+    \item First term: Geometry constraints
+    \item Second term: Structural requirements  
+    \item Third term: Material properties
+\end{itemize}
+
+Maximize \( \frac{E}{\rho} \) for light, stiff beams
+
+
+\renewcommand{\arraystretch}{\TableRowStretch}
+\begin{table}[H]
+    \centering
+\begin{tabularx}{\TableMediumWidth}{@{}lYYY@{}}
+\toprule
+Structural Element & Constrained Dimensions & Stiff Function & Strong Function \\
+\midrule
+Beam & b, r & \( \dfrac{E}{\rho} \) & \( \dfrac{\sigma_y}{\rho} \) \TableRowSpace
+Beam & r & \( \dfrac{E^{1/3}}{\rho} \) & \( \dfrac{\sigma_y}{\rho} \) \TableRowSpace
+Beam & -- & \( \dfrac{E^{1/2}}{\rho} \) & \( \dfrac{\sigma_y^{2/3}}{\rho} \) \TableRowSpace
+Plastic Hinge & b, r & \multicolumn{2}{c@{}}{Adequate ductility required} \\
+\bottomrule
+\end{tabularx}
+    \caption{Material indices for thin-walled beam elements}
+    \label{tab:body_mat_select_5}
+\end{table}
+
+Cost-Based Material Selection -- Replace density with cost-weighted density
+
+\begin{equation}
+\text{Cost} = (\text{material volume}) \times \rho \times C_p
+\end{equation}
+
+Replace \( \rho \Rightarrow \rho C_p \)
+
+
+\begin{example}[Hood Panel Selection]
+
+
+
+Requirements:
+\begin{itemize}
+    \item Normal stiffness requirement: \( K \geq K_{REC} \)
+    \item Constrained dimensions: \( L_1, L_2, H_c \)
+    \item Objective: Minimize panel mass
+\end{itemize}
+
+Normal stiffness equation:
+\[
+K = \frac{\Delta H_C}{L_1 L_2} \cdot \frac{E t^3}{\sqrt{1 - \mu^2}}
+\]
+
+Thickness for required stiffness:
+\[
+t = \left[ \left( \frac{L_1 L_2}{4 \Delta H_C} \right) K_{REC} \left( \frac{\sqrt{1 - \mu^2}}{E} \right) \right]^{1/3}
+\]
+
+Material index for light, stiff panel:
+\[
+M_I = \left( \frac{E / \sqrt{1 - \mu^2}}{\rho} \right)^{1/3}
+\]
+\begin{center}
+    \centering
+\begin{tabularx}{\TableMediumWidth}{@{}lYYYY@{}}
+\toprule
+Material & E (GPa) & $\rho$ (kg/m³) & Material Index & Rank \\
+\midrule
+CFRP & 160 & 1600 & 25.26 & 1 \\
+Aluminum & 70 & 2710 & 10.00 & 2 \\
+GFRP & 25 & 1850 & 8.63 & 3 \\
+Steel & 200 & 7860 & 5.83 & 4 \\
+SMC & 10 & 2000 & 5.12 & 5 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+    
+\end{example}
+
+\subsubsection{Graphical Selection Method}
+
+Log-log relationship:
+\begin{equation}
+\log \left( \frac{E}{\sqrt{1 - \mu^2}} \right) = 2(\log \rho) + (\log C' - \log m)
+\end{equation}
+
+\begin{itemize}
+    \item Slope = 2 for equal mass lines
+    \item Materials above line: lower mass
+    \item Materials below line: higher mass
+\end{itemize}
+
+\subsection{Five-Step Material Selection Process}
+
+\begin{enumerate}
+    \item Determine Primary Function
+
+\begin{itemize}
+    \item Identify structural requirements: Stiffness-dominated applications, Strength-dominated applications, Vibration performance requirements, Energy absorption needs
+    \item Consider loading conditions and performance criteria
+    \item Identify critical failure modes
+\end{itemize}
+
+\item Determine Selection Objective
+
+\begin{itemize}
+    \item Mass minimization: Lightweight design focus
+    \item Cost minimization: Economic optimization
+    \item Balanced approach: Multi-objective optimization
+    \item Consider life-cycle costs and environmental impact
+\end{itemize}
+
+\item Select or Derive Material Index
+
+\begin{itemize}
+    \item Use standard indices from reference tables
+    \item Derive custom indices for specific applications:Analyze governing equations, Isolate material property terms, Formulate appropriate index
+    \item Consider dimensional constraints in index selection
+\end{itemize}
+
+\item Rank Material Alternatives
+
+\begin{itemize}
+    \item Tabular Method:
+\begin{itemize}
+    \item Calculate material indices for all candidates
+    \item Sort materials by descending index value
+    \item Identify top performers
+\end{itemize}
+
+    \item Graphical Method:
+\begin{itemize}
+    \item Plot material properties on appropriate axes
+    \item Draw lines of constant performance
+    \item Identify materials in optimal regions
+\end{itemize}
+\end{itemize}
+
+\item Final Material Selection
+
+\begin{itemize}
+    \item Manufacturing considerations: formability and process compatibility, production volume capabilities, tooling and equipement requirements
+
+    \item Integration opportunities: part consolidation potential, assembly simplification, joining method compatibility
+    \item Corrosion resistance
+    \item Thermal performance
+    \item Acoustic properties
+    \item Recyclability
+     
+    
+    \item Total cost analysis: Material cost, Manufacturing cost, Assembly cost, Maintenance cost, and End-of-life cost
+\end{itemize}
+\end{enumerate}
+
+
+\subsection{Key Methodology Insights}
+
+\begin{itemize}
+    \item Early screening: Material indices enable quick elimination of poor candidates
+    \item Constraint sensitivity: Performance depends heavily on dimensional freedom
+    \item Multi-criteria decision: Final selection balances multiple factors
+    \item Life-cycle perspective: Consider total cost, not just initial material cost
+    \item Manufacturing integration: Early consideration of production methods
+\end{itemize}
+
+\subsection{Practical Implementation Guidelines}
+
+\begin{enumerate}
+    \item Begin with material index screening to identify 2-3 top candidates
+    \item Conduct detailed FEA analysis on top candidates
+    \item Evaluate manufacturing feasibility and costs
+    \item Consider supply chain and availability issues
+    \item Perform prototype testing for final validation
+    \item Implement with consideration for future design iterations
+\end{enumerate}
+
+\subsection{Vehicle Design Stages}
+
+Mass Estimation Throughout Vehicle Development
+
+\begin{itemize}
+    \item Mass estimation occurs throughout the vehicle development process with different objectives at each stage:
+\end{itemize}
+\begin{table}[H]
+    \centering
+\begin{tabularx}{\TableLargeWidth}{@{}
+    p{2.2cm}p{5cm}TT 
+@{}}
+\toprule
+Stage & Objectives & Data Availability & Estimation Methods \\
+\midrule
+
+\textbf{Pre-configuration} & 
+Determine program feasibility\newline
+Set initial mass goals\newline
+Develop structural requirements
+&
+Sparse: Vehicle type, passenger capacity &
+First-order statistical models \TableRowSpace
+
+\textbf{Configuration} &
+Aid mass-reduction technology decisions\newline
+Refine subsystem mass estimates
+&
+Basic vehicle dimensions, subsystem concepts &
+Semi-empirical models + statistical data \TableRowSpace
+
+\textbf{Detail\newline Design} &
+Monitor mass growth\newline
+Ensure target compliance
+&
+Detailed designs, prototypes &
+Actual subsystem designs \\
+
+\bottomrule
+\end{tabularx}
+    \caption{Mass estimation across vehicle development stages \cite{malen_fundamentals_2011}
+    \label{tab:body_mat_select_6}}
+\end{table}
+
+Vehicle Mass Definitions
+
+\begin{itemize}
+    \item \textbf{Curb Mass ($M_{CURB}$)}: Vehicle mass with all fluids
+    \item \textbf{Test Mass}: Vehicle mass with two passengers (140 kg) and high-penetration options
+    \begin{itemize}
+        \item Used to determine Test Weight Class (TWC) for fuel economy testing
+    \end{itemize}
+    \item \textbf{Gross Vehicle Mass ($M_{GVM}$)}: Maximum mass including all passengers, cargo, and options
+    \begin{itemize}
+        \item Critical for structural requirements determination
+        \item Many subsystems sized based on GVM
+    \end{itemize}
+\end{itemize}
+
+\subsection{Regression-Based Mass Estimation}
+
+Statistical Approach for Early Design -- In pre-configuration phase, vehicle definition is sparse - often limited to basic dimensions. Regression-based approach provides initial mass estimates:
+
+Curb Mass Estimation
+
+\begin{equation}
+    M_{CURB} = \beta_0 + \beta_1 \times \text{Area}
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item $M_{CURB}$ = estimated curb mass (kg)
+    \item $\beta_0, \beta_1$ = regression coefficients
+    \item Area = plan view area = overall length × overall width (m²)
+\end{itemize}
+
+
+Subsystem Mass Estimation -- Once curb mass is estimated, subsystem masses are calculated as fractions:
+
+\begin{equation}
+    m_i = \alpha_i \times M_{CURB}
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item $m_i$ = mass of subsystem i
+    \item $\alpha_i$ = mass fraction for subsystem i
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+\begin{tabularx}{\TableSmallWidth}
+{@{}
+    TY
+@{}}
+\toprule
+Functional Subsystem & Mass Fraction ($\alpha_i$) \\
+\midrule
+Body non-structure & 0.215 \\
+Body structure & 0.243 \\
+Front suspension & 0.036 \\
+Rear suspension & 0.032 \\
+Steering & 0.016 \\
+Braking & 0.040 \\
+Powertrain & 0.139 \\
+\quad Engine & 0.094 \\
+\quad Transmission & 0.045 \\
+Fuel \& exhaust & 0.065 \\
+Tires \& wheels & 0.066 \\
+Air conditioning & 0.027 \\
+Electrical & 0.049 \\
+Bumpers & 0.027 \\
+Closures & 0.045 \\
+\bottomrule
+\end{tabularx}
+    \caption{Subsystem mass fractions for 72 sedans (TFWD, BFI, 2002-2008) \cite{malen_fundamentals_2011}
+    \label{tab:body_mat_select_7}}
+\end{table}
+
+\begin{example}[New Vehicle Planning]
+\textbf{Vehicle Specifications}:
+\begin{itemize}
+    \item Passengers: 5
+    \item Cargo capacity: 120 kg
+    \item Width: 1800 mm = 1.8 m
+    \item Length: 4700 mm = 4.7 m
+    \item Target curb mass: 1341 kg (2950 lb)
+    \item Target test weight: 3250 lb
+\end{itemize}
+
+Mass Estimation Calculations:
+
+\begin{enumerate}
+    \item Plan View Area:
+    \[
+    A = 1.8 \times 4.7 = 8.46 \, \text{m}^2
+    \]
+    
+    \item Curb Mass Estimate:
+    \[
+    M_{CURB} = 171 \times 8.46 = 1446.6 \, \text{kg}
+    \]
+    
+    \item Mass Comparison:
+    \[
+    \text{Mass excess} = 1446.6 - 1341 = 105.6 \, \text{kg}
+    \]
+\end{enumerate}
+
+\textbf{Subsystem Mass Breakdown}:
+
+\begin{center}
+\begin{tabularx}{\TableSmallWidth}{@{}p{4cm}T@{}}
+\toprule
+Subsystem & Mass (kg) \\
+\midrule
+Body non-structure & 311.03 \\
+Body structure & 351.54 \\
+Front suspension & 52.08 \\
+Rear suspension & 46.29 \\
+Steering & 23.15 \\
+Braking & 57.87 \\
+Powertrain & 201.09 \\
+Fuel \& exhaust & 94.03 \\
+Tires \& wheels & 95.48 \\
+Air conditioning & 39.06 \\
+Electrical & 70.89 \\
+Bumpers & 39.06 \\
+Closures & 65.10 \\
+\textbf{Total} & \textbf{1446.66} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{example}
+
+
+\subsection{Mass-Compounding Model}
+
+Vehicle design exhibits compounding mass effects:
+\begin{itemize}
+    \item Primary change: Direct mass change in a component
+    \item Secondary changes: Cascading effects through resizing of other components
+    \item A 10 kg reduction can lead to 6.7 kg additional reduction through resizing
+\end{itemize}
+
+Each subsystem has a mass influence coefficient:
+
+\begin{equation}
+\gamma_i = \frac{\partial m_i}{\partial M} \bigg|_{M_0}
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item $\gamma_i$ = change in subsystem mass per unit change in gross vehicle mass
+    \item Physical interpretation: Degree to which subsystem is sized by vehicle mass
+\end{itemize}
+
+Total vehicle mass influence coefficient:
+
+\begin{equation}
+\gamma_v = \sum_{i=1}^{n} \gamma_i
+\end{equation}
+
+Secondary mass coefficient:
+
+\begin{equation}
+S_V = \frac{\gamma_v}{1 - \gamma_v}
+\end{equation}
+
+Final vehicle mass:
+\begin{equation}
+M_V^C = M_V + \Delta + \Delta S_V
+\end{equation}
+
+Final subsystem mass:
+\begin{equation}
+    m_i^C = m_i + \Delta_i + \Delta S_i
+\end{equation}
+
+Where secondary coefficient for subsystem i:
+\begin{equation}
+    S_i = \frac{\gamma_i}{1 - \gamma_v}
+\end{equation}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\TableSmallWidth}{@{}p{3.5cm}T@{}}
+    \toprule
+    Subsystem & Influence Coefficient ($\gamma_i$) \\
+    \midrule
+    Body structure & 0.1545 \\
+    Front suspension & 0.0291 \\
+    Rear suspension & 0.0251 \\
+    Steering & 0.0085 \\
+    Braking & 0.0224 \\
+    Powertrain & 0.1284 \\
+    Fuel \& exhaust & 0.0646 \\
+    Tires \& wheels & 0.0505 \\
+    Bumpers & 0.0360 \\
+    \textbf{Total} $\gamma_v$ & \textbf{0.5191} \\
+    \bottomrule
+    \end{tabularx}
+    \caption{Mass influence coefficients (subsystems with zero coefficient omitted) \cite{malen_fundamentals_2011}
+    \label{tab:body_mat_select_8}}
+\end{table}
+
+Secondary Mass Effect Calculation:
+\begin{equation}
+    S_V = \frac{0.5191}{1 - 0.5191} = 1.079 \, \text{kg/kg}
+\end{equation}
+
+This means each 1 kg primary reduction yields 1.079 kg secondary reduction!
+
+Compounding Example Visualization
+
+\begin{itemize}
+    \item Initial GVM: 1000 kg
+    \item Primary reduction: 10 kg
+    \item $\gamma_v = 0.4$
+    \item Iterative resizing converges to final mass: 983.3 kg
+    \item Total reduction: 16.7 kg (10 kg primary + 6.7 kg secondary)
+\end{itemize}
+
+Mathematical representation:
+\begin{equation}
+        (0.4)(10) + (0.4)[(0.4)(10)] + (0.4)[(0.4)[(0.4)(10)]] + \cdots = \sum_{n=1}^{\infty} (0.4)^n (10)\\
+    = \frac{0.4}{1-0.4} \times 10 = 6.67 \, \text{kg}
+\end{equation}
+
+
+\begin{example}[ Mass Reduction Technologies]
+    Technology Screening and Selection:
+
+\begin{center}
+\footnotesize
+    \centering
+    \begin{tabularx}{\TableLargeWidth}{@{}Z{3cm}Z{4cm}YYYY@{}}
+    \toprule
+    Subsystem & Technology & Mass Saving (kg) & Unit Cost (\$) & Marginal Cost (\$/kg) & Cumulative Saving \\
+    \midrule
+    Body non-structure & Sound treatment optimization & 5 & -5 & -1 & 5 \\
+    Body non-structure & Change trim & 10 & 0 & 0 & 15 \\
+    Body structure & Body joint optimization & 15 & 15 & 1 & 30 \\
+    Front suspension & Lower control arm change & 5 & 10 & 2 & 35 \\
+    Closures & Material change: hood & 5 & 30 & 6 & 40 \\
+    Rear suspension & Material change: control arms & 10 & 100 & 10 & 50 \\
+    \bottomrule
+    \end{tabularx}
+\end{center}
+
+\vspace{\DocBlockSpace}
+
+Decision Criteria:
+\begin{itemize}
+    \item Value of mass: \$6/kg (based on fuel economy benefits)
+    \item Technologies with marginal cost \(\leq\) \$6/kg are selected
+    \item Primary mass reduction: $\Delta = -40$ kg
+\end{itemize}
+
+Without resizing:
+\[
+M_{new} = 1446.6 - 40 = 1406.6 \, \text{kg}
+\]
+
+With resizing (compounding):
+\[
+M_V^C = 1446.6 - 40 - 40 \times 1.079 = 1363.48 \, \text{kg}
+\]
+
+Additional secondary reduction: 43.18 kg
+
+Body structure resizing:
+\begin{itemize}
+    \item Initial mass: $m_2 = 351.54$ kg
+    \item Primary reduction: $\Delta_2 = -15$ kg
+    \item Influence coefficient: $\gamma_2 = 0.1545$
+    \item Secondary coefficient: $S_2 = \frac{0.1545}{1 - 0.5191} = 0.3213$
+\end{itemize}
+
+\[
+m_2^C = 351.54 - 15 - 40 \times 0.3213 = 323.69 \, \text{kg}
+\]
+
+
+\begin{center}
+    \begin{tabularx}{\TableLargeWidth}{lrrrU}
+    \toprule
+    Subsystem & Initial Mass (kg) & Primary $\Delta$ (kg) & Secondary $\Delta$ (kg) & Final Mass (kg) \\
+    \midrule
+    Body non-structure & 311.03 & -10 & 0.00 & 296.03 \\
+    Body structure & 351.54 & -15 & -12.85 & 323.69 \\
+    Front suspension & 52.08 & -5 & -2.42 & 44.66 \\
+    Rear suspension & 46.29 & 0 & -2.09 & 44.21 \\
+    Steering & 23.15 & 0 & -0.71 & 22.44 \\
+    Braking & 57.87 & 0 & -1.86 & 56.00 \\
+    Powertrain & 201.09 & 0 & -10.68 & 190.41 \\
+    Fuel \& exhaust & 94.03 & 0 & -5.37 & 88.66 \\
+    Tires \& wheels & 95.48 & 0 & -4.20 & 91.28 \\
+    Air conditioning & 39.06 & 0 & 0.00 & 39.06 \\
+    Electrical & 70.89 & 0 & 0.00 & 70.89 \\
+    Bumpers & 39.06 & 0 & -2.99 & 36.07 \\
+    Closures & 65.10 & -5 & 0.00 & 60.10 \\
+    \textbf{Total} & \textbf{1446.66} & \textbf{-40} & \textbf{-43.18} & \textbf{1363.48} \\
+    \bottomrule
+    \end{tabularx}
+
+\end{center}
+
+\end{example}

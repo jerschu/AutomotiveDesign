@@ -1,0 +1,1345 @@
+\section{Crash Pulse and Kinematics}
+
+Crash Signature also called crash Pulse is the deceleration time history measured at a specific point in a vehicle during crash.
+
+Crash Pulse represents how the vehicle structure responds dynamically during crash.
+
+The Rocker Panel at the B Pillar is a common reference location  in front impact as it captures structural behavior and gross vehicle motion.  
+
+The radiation and engine are also commonly referenced for component dynamic analysis. 
+
+Crash Pulse is impacted by: 
+
+\begin{itemize}
+    \item Mass 
+    \item Structural Stiffness
+    \item Damping at the chosen location.
+    \item External interactions from neighboring components
+    
+\end{itemize}
+
+\subsection{Vehicle Impact Modes}
+
+There are two common body types:
+
+\begin{itemize}
+    \item Unitized Body \autoref{fig:unitized}
+    \item Body-on-Frame \autoref{fig:b_on_f}
+\end{itemize}
+
+
+\subsubsection{Unitized Body}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/unitized.png}
+    \caption{Unitized Vehicle \cite{malen_fundamentals_2011}}
+    \label{fig:unitized}
+\end{figure}
+
+no separate frame or steel girders
+
+Thin pieces of body steel metal are stamped and welded together to providing strength to the chassis
+
+Usually stiffer and lighter than a structure with a separate frame and body.  
+
+Common an small and compare vehicles
+
+Disadvantages
+
+\begin{itemize}
+    \item More road noise and vibrations are transmitted (as they are not absorbed by the body stiffer body structure)
+    \item Serious safety problem if the attachment points for the engine, transmission or suspension rust. 
+    \item Repair costs for body damage are higher because of large section of the body has to be cut away and replaced in order to maintain structural integrity.
+    \item Manufacturing costs are higher due to need for more sophisticated metal stamping and welding
+\end{itemize}
+
+A unitized body using subframes supporting a powertrain or platform chassis, plus modern rustproofing, can overcome some of these disadvantages. 
+
+\subsubsection{Body-on-Frame Vehicle}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/frame_on_body.png}
+    \caption{Body on Frame Vehicle \cite{malen_fundamentals_2011}}
+    \label{fig:b_on_f}
+\end{figure}
+
+Some large North American passenger cars and most Trucks and sport utility vehicles (SUV) have a separate frame and body.
+
+The frame is made of a heavy rectangular (box section) steel tubes that are welded together.
+
+Frame includes cross members forming a series of open rectangular provides rigidity and powertrain support.  
+
+X-shaped braces are dded across the passenger compartment to increase rigidity
+
+Rust is  not a major safety concern as the load bearing structure (frame) is robust and separate from the body panels. 
+
+The body is fastened to the framed by body mounts as shown in \autoref{fig:mount_b-on-f}.  
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/B_on_F_mount.png}
+    \caption{Body Mount on a Body-on-Frame Vehicle}
+    \label{fig:mount_b-on-f}
+\end{figure}
+
+
+
+There are typically 4 body mounts on each side of the frame and two front end sheet metal (FESM) mounts.
+
+
+Body mounts carry horizontal impact load  and isolate the noise, vibration and harshness (NVH) due to road surface excitation from entering the passenger compartment.
+
+\subsection{Crash Data Recording}
+
+Crash pulse decribes the natural and severity of a vehicle crash and depends on the structure, the measurement site and impact mode.
+
+Crash Test Sensor and Accelerometer Locations:
+
+\begin{enumerate}
+    \item Upper radiator support bracket
+    \item front left/right shotguns (inside fender)
+    \item Left/right shotguns at spring tower
+    \item steering wheel
+    \item Centerline tunnel in passenger compartment
+    \item Front left/right frame rails
+    \item left/right rockeras at A-pillar
+    \item Left/right rockers at B-pillar
+\end{enumerate}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/accel_loc.png}
+    \caption{Crash Test Sensor and Accelerometer Locations \cite{malen_fundamentals_2011}}
+    \label{fig:accel_loc}
+\end{figure}
+
+
+The various locations produce different crash pulses due to local stiffness mass distribution and structural load paths. 
+
+
+\begin{example}[Frontal Impact Crash Test Program (Airbag Performance)]
+
+Purpose: Optimize advanced airbag sensor system; determine correct deployment thresholds.
+
+Data sources: Previous airbag research, accident stats, Ford Tempo real-world crashes.
+
+Test types:
+
+\begin{itemize}
+    \item Car-to-car
+    \item Barrier
+    \item Fixed Pole
+\end{itemize}
+
+Vehicles tested: 22 vehicles in 16 configurations
+
+Goal: Represent crashes near airbag deployment threshold. \(\text{barrier equivalent velocity (BEV)} \approx 12 \text{mph}\).
+
+Impact speeds: Chosen to check sensor performance for must-activate and must-not-activate conditions.
+
+Impact scenarios:
+\begin{itemize}
+    \item Perpendicular (90°) barrier
+    \item Low \& high speed rigid pole
+    \item Front-to-front overlap
+    \item Oblique front-to-front (3 types)
+    \item Vehicle front to MDB (moving deformable barrier)
+    \item Vehicle front-to-side
+    \item Front-to-rear
+    \item Bumper over-ride / truck under-ride
+\end{itemize}
+
+Outcomes:
+
+\begin{itemize}
+    \item Optimized Airbag Sensors: Data enabled calibration of advanced airbag sensor systems for more reliable deployment decisions.
+
+    \item Validated Crash Pulse Data: Provided critical acceleration-time histories for analyzing structural behavior and occupant safety.
+
+    \item Informed Sensor Placement: Reinforced the importance of specific accelerometer locations (e.g., crush zone, passenger compartment) for accurate crash sensing.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/ab_test_config.png}
+        \caption{Crash Test Modes \cite{malen_fundamentals_2011}}
+        \label{fig:ab_test_conf}
+    \end{figure}
+\end{itemize}
+    
+\end{example}
+
+\subsection{Accelerometers Mounting and Coordinate Systems}
+
+Accelerometers record crash test data.
+
+An accelerator uses either a strain gauge mounted on a beam surface or a piezo-electric crystal. 
+
+Accelerometers used in vehicles crush zones and a range of \(\pm 2000 g\) and those in engines, transmissions, passenger compartments and dummies have a range of \(\pm 750g\).
+
+crush zone accelerometers have a sensitivity of \(0.2\text{ millivolts/g}\) with a 10-volt excitation
+
+Damage to accelerometers are not uncommon in crash test
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/accel_type.png}
+    \caption{Accelerometer Schematics  \cite{malen_fundamentals_2011}}
+    \label{fig:accel_type}
+\end{figure}
+
+Triaxial accelerometer -- assembly of three accelerometers on a mounting block oriented along the vehicle axes 
+
+ The initial angles of the accelerometer should not deviate more than \(5^\circ\) from the reference axes. 
+
+ \subsection{Digital Filtering}
+
+Crash test data from an accelerometer is first pre-filtered at 4,000 Hz, creating “wideband” data equivalent to the raw impact signal. 
+
+This data is then sampled at 12,500 Hz to produce the input acceleration, \(A_{in}\). 
+
+To extract the signal within the useful frequency range, a digital filter meeting the SAE J211 frequency response specifications is applied, producing the output acceleration, \(A_{out}\), which follows a defined amplitude gain relationship. 
+
+For an instrumentation system with input power Pin and voltage \(V_{in}\), and output power Pout and voltage \(V_{out}\), the system gain \(G\) in decibels is calculated accordingly.
+
+\begin{equation}
+    G_{dB} = 10\log_{10}{}\frac{P_{out}}{P_{in}}= 10\log_{10}{\frac{v^2_{out}/z_{out}}{v^2_{in}/z_{in}}}
+\end{equation}
+
+if \(z_{out}\) and \(z_{in}\) the output and input impedance, are relatively equal then 
+
+\begin{equation}
+    G_{dB} = 10\log_{10}\frac{v^2_{out}}{v^2_{in}} = 20\log_{10}\frac{v_{out}}{v_{in}} = 20\log_{10}\frac{A_{out}}{A_{in}} 
+\end{equation}
+
+
+AE J211 provides guidelines for selecting filter specifications and frequency response classes to ensure consistency in instrumentation and test reporting. 
+
+It defines channel classes (CFC) with specific tolerances for the passband, transition band, and stopband. 
+
+For example, Channel Class 60 is used for vehicle structural acceleration measurements, with precise decibel tolerances at key frequencies and defined slopes in the transition band. 
+
+The ISO 6487 standard (2000) aligns closely with SAE J211, and both specify frequency response requirements for the same channel classes, including CFC 60 and 180.
+
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\FigureMediumWidth}{@{}lY@{}}\toprule
+         Typical Test Measurement&  Channel Class \(f_H\)\\\midrule
+         \textbf{Vehicle Structure Acceleration for use in:}& 
+    \\
+ \hspace{2em} Total vehicle Comparison& 60\\
+ \hspace{2em} Collsion Simulation (for example, impect sled) input & 60\\
+ \hspace{2em} Component analysis & 600\\
+ \hspace{2em}Integration for velocity or displacement & 180 \\
+ Barrier Face force & 60\\
+ Belt restraint system load & 60 \\
+
+ \textbf{Occupant} & \\
+ \hspace{2em}Head Acceleration & 1000\\
+ \hspace{2em}Chest acceleration & 180\\
+ \hspace{4em}deflection & 180\\
+ \hspace{2em}Pelvis & \\
+ \hspace{4em}acceleration &1000\\
+ \hspace{4em}forces & 1000\\
+ \hspace{4em}moments & 1000\\
+ \hspace{2em} Femur/knee/tibia/ankle &\\
+ \hspace{4em} forces & 600 \\
+ \hspace{4em} moments & 600\\
+ \hspace{4em} displacements & 180\\
+ Sled Acceleration & 60\\
+ Steering column load & 600\\
+ Headform acceleration & 1000\\ \bottomrule
+\end{tabularx}
+    \caption{Channel Class Selection -- SAE J211}
+    \label{tab:chan_sel}
+\end{table}
+
+The selected channel class for a measurement does not mean all frequencies in its band are significant
+
+higher bands may be used to account for biomechanical uncertainties, (for head or femur accelerations).
+
+Crash test data has high frequency components above the channel class (common with undamped accelerometers).  
+
+To prevent aliasing sampling rate should be at least \(5\times\) the \(-3dB\) frequency of the presampling filter.  
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\TableLargeWidth}{@{}YYYYYYYYYY@{}}\toprule
+ Channel& \(f_L\) & \(a\) & \(f_H\) & \(b\) & \(f_N\) & \(c\)& \(d\) & \(e\) & \(g\) \\
+ Class& (Hz)& (dB)& (Hz)& (dB)& (Hz)& (dB)& \multicolumn{2}{c}{(dB/octave)}&(dB)\\\midrule
+ 1000& 0.1& 0.5,-0.5& 1000& 0.5,-1& 1650& 0.5,-4& -9& -24&-30\\
+ 600& 0.1& 0.5,-0.5& 600& 0.5,-1& 1000& 0.5,-4& -9& -24&-30\\
+ 180& 0.1& 0.5,-0.5& 180& 0.5,-1& 300& 0.5,-4& -9& -24&-30\\
+ 60& 0.1& 0.5,-0.5& 60& 0.5,-1& 100& 0.5,-4& -9& -24&-30\\ \bottomrule
+\end{tabularx}
+    \caption{Band Pass Frequency Response Values For Various Channel Classes}
+    \label{tab:bpfreq}
+\end{table}
+\begin{equation}
+    f_{sample} = f_N \times 5
+\end{equation}
+
+Alexander Graham Bell defined a unit (the Bel) to measure the ability of people to hear.  The deciBel (dB), one tenth of a Bel is a common unit used in frequency domain analysis.  It is a used to express the ratio of two singlas of electrical current, voltages acceleration or sound pressure.
+
+\begin{equation}
+    G_{dB} = 20 \log_{10}\frac{A_{out}}{A_{out}}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(A_{in}\) input signal
+    \item \(A_{out}\) output signal
+\end{itemize}
+
+Octave is used in vibrational analysis.  Its is a frequency  band where the upper frequency  is twice the lower frenecy. 
+
+
+\begin{equation}
+    \displaystyle f_j = f_c \, 2^{\frac{j}{12}} 
+    \quad \text{where } j = 0,1,2,3,\ldots,11
+\end{equation}
+
+\subsubsection{SAE J211 Digital Filters}
+
+Raw crash test data (accelerations and forces) often contain high-frequency noise.
+
+This noise should not influence the measurements used for safety analysis.
+
+SAE J211 specifies how crash data should be filtered so that the measured signal represents the true crash response while removing unwanted noise.
+
+In vehicle crash data processing, Butterworth and Chebyshev digital filters are used to condition acceleration (or deceleration) signals. Their main job is to control how different frequency components of a signal are passed or attenuated.
+
+SAE J211 defines Channel Frequency Classes (CFC), which determine the appropriate filtering characteristics for different types of measurements. Each channel class specifies a rolloff frequency that determines the cutoff frequency used in the filter. For the SAE J211 channel classes considered here, the cutoff frequency corresponds to the upper cutoff frequency \(f_H\) listed for each class in \autoref{tab:bpfreq}.
+
+The appropriate channel class depends on the type of measurement being analyzed. For example, vehicle structural accelerations often use CFC 60, while higher frequency measurements such as head accelerations may use CFC 1000.
+
+\subsubsection{Butterworth Filters}
+
+A Butterworth filter is designed to provide a maximally flat frequency response in the passband. This means it introduces no ripple in the passband and produces a smooth response.
+
+The magnitude response of an $n$th order Butterworth filter is:
+
+\begin{equation}
+    \left|H(f)\right|=\frac{1}{\sqrt{1+\left(\frac{f}{f_c}\right)^{2n}}}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(f\) -- frequency component of the signal
+    \item \(f_c\) -- cutoff (rolloff) frequency. In SAE J211 applications this corresponds to the upper cutoff frequency \(f_H\) for the selected channel class listed in \autoref{tab:bpfreq}.
+    \item \(n\) -- order of the filter (typically a 4th order filter for SAE J211 digital filtering)
+    \item \(|H(f)|\) -- ratio of output to input amplitude at that frequency
+\end{itemize}
+
+At the cutoff frequency $f_c$, the amplitude ratio is approximately $0.707$, corresponding to a $-3$ dB attenuation.
+
+Frequencies above $f_c$ are smoothly attenuated while the passband remains flat with no ripple. Increasing the filter order results in a sharper transition between the passband and stopband.
+
+In SAE J211 applications, a 2nd order Butterworth filter is commonly used because it satisfies the required frequency response corridor while minimizing excessive attenuation of the measured signal.
+
+\subsubsection{Chebyshev Filter}
+
+A Chebyshev filter is designed to achieve a faster roll-off (sharper cutoff) than a Butterworth filter by allowing ripples in the passband or stopband.
+
+The magnitude response for an $n$th order Chebyshev filter is:
+
+\begin{equation}
+    \left|H(f)\right| = \frac{1}{\sqrt{1+\epsilon^2T_n^2(f/f_c)}}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item $f$ -- frequency
+    \item $f_c$ -- cutoff frequency (corresponding to the upper cutoff frequency $f_H$ for each channel class listed in \autoref{tab:bpfreq})
+    \item $n$ -- filter order
+    \item $\epsilon$ -- ripple factor that determines the magnitude of passband ripple
+    \item $T_n(x)$ -- Chebyshev polynomial of order $n$
+\end{itemize}
+
+Compared to Butterworth filters, Chebyshev filters achieve a faster cutoff, resulting in a sharper transition from passband to stopband. However, this sharper cutoff comes at the cost of ripple in the passband, meaning the amplitude varies slightly within the passband.
+
+The number of ripple extrema in the passband is related to the filter order $n$.
+
+\subsubsection{Step Function Inputs}
+
+Step inputs simulate sudden changes in acceleration, which commonly occur in crash events.
+
+Butterworth Filter Response -- Butterworth filtering reduces peak magnitude slightly but preserves timing of the event.
+
+\begin{itemize}
+    \item Produces no phase shift relative to the input signal.
+
+    \item The filtered output appears both before and after the actual step event due to the filter’s smoothing behavior.
+
+    \item The peak of the filtered signal occurs at the midpoint of the step input.
+
+    \item The peak magnitude is slightly smaller than the original step input because the filter attenuates high-frequency components.
+\end{itemize}
+
+
+Chebyshev Filter Response -- Chebyshev filtering preserves peak amplitude better but shifts the signal in time.
+
+\begin{itemize}
+    \item The start of the filtered signal closely matches the start of the step input.
+
+    \item Introduces a significant phase delay.
+
+    \item The peak of the filtered signal occurs later, delayed by about half the duration of the step input.
+
+    \item The peak magnitude is slightly larger than the original step input due to passband ripple.
+\end{itemize}
+
+
+\begin{example}[Vehicle Crash Pulse Example]
+
+Test Description:
+
+\begin{itemize}
+    \item Accelerometer located on left rocker at the B-pillar
+    \item 58 mph full frontal truck-to-car crash
+    \item Data filtered with Channel Class 60
+    \item Rolloff frequency: 100 Hz
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/veh_pulse.png}
+    \caption{Vehicle Pulse Filtered by Channel Class 60 -
+Butterworth and Chebyshev}
+    \label{fig:60_veh_dec}
+\end{figure}
+
+Butterworth Filter Effects -- reduces peak magnitude but maintains correct event timing.
+
+\begin{itemize}
+    \item Peaks occur at the same time as in the unfiltered data.
+
+    \item Shows greater attenuation than Chebyshev filtering.
+
+    \item Peak deceleration \(\approx\) 12.5 g
+
+    \item About 1 g lower than the Chebyshev filtered peak
+\end{itemize}
+    
+\end{example}
+
+Chebyshev Filter Effects -- preserves magnitude better but distorts timing.
+
+\begin{itemize}
+    \item Introduces significant phase delay relative to the raw signal.
+
+    \item Produces higher peak magnitudes than Butterworth.
+
+    \item Peaks appear later in time compared to raw data.
+\end{itemize}
+
+\begin{example}[Driver Chest Deceleration Example]
+
+Test Description
+
+\begin{itemize}
+    \item Same crash test
+
+    \item Measurement: driver chest deceleration
+
+    \item Filter: Channel Class 180
+
+    \item Rolloff frequency: 300 Hz
+\end{itemize}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/veh_pulse_180.png}
+    \caption{Chest Decel. Filtered by Channel Class 180 - Butterworth and Chebyshev}
+    \label{fig:180_chest_decel}
+\end{figure}
+
+
+Both filters produced almost identical results to the raw data.
+
+Reason:
+
+\begin{itemize}
+    \item Chest deceleration data contains low-frequency content.
+
+    \item The rolloff frequency (300 Hz) is much higher than the signal frequencies.
+\end{itemize}
+
+
+Therefore:
+
+\begin{equation*}
+    \left|H(f)\right|\approx1
+\end{equation*}
+
+Meaning:
+\begin{itemize}
+    \item very little attenuation
+    \item \(\text{filtered signal} \approx \text{original signal}\)
+\end{itemize}
+    
+\end{example}
+
+\subsubsection{SAE J211 Filtering Recommendations}
+
+Butterworth filters should be used for:
+
+\begin{itemize}
+    \item Channel Class 60
+
+    \item Channel Class 180
+\end{itemize}
+
+
+Flexible Channel Classes -- Any filtering algorithm may be used if the channel performance requirements are satisfied:
+
+\begin{itemize}
+    \item Channel Class 600
+    \item Channel Class 1000
+\end{itemize}
+
+For simplicity, NHTSA (National Highway Traffic Safety Administration) applies Butterworth filters to all channel classes, even though this is not strictly required for CFC 600 and 1000. This is for consistency and simpler processing workflow
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\TableMediumWidth}{@{}ccY@{}}\toprule
+        Feature & Butterworth Effect & Chebyshev Effect \\\midrule
+        Passband ripple & None& Present\\
+        Phase Shift& None (zero-phase implementation) & Significant delay\\
+        Peak Magnitude& Slightly reduced& Slightly Increased\\
+        Timing Accuracy& Preserved& Delayed\\
+        Crash Analysis Use& Preferred by SAE J211& Less commonly used\\ \bottomrule\end{tabularx}
+    \caption{Key Takeaways}
+    \label{tab:filter_takeaway}
+\end{table}
+
+\subsubsection{Moving Window Averaging}
+
+Moving window averaging is used in crash data processing to:
+
+\begin{itemize}
+    \item Reduce the number of discrete data points in wideband (raw) crash data.
+
+    \item Filter out high-frequency noise from measurements.
+
+    \item Produce a smoothed representation of the crash pulse.
+\end{itemize}
+
+The averaging process acts as a simple digital filter.
+
+Moving window averaging works by:
+
+\begin{itemize}
+    \item Selecting a window containing multiple data points.
+
+    \item Averaging all values inside the window.
+
+    \item Assigning the averaged value to the midpoint of that window.
+
+    \item Moving the window forward through the signal and repeating the process.
+\end{itemize}
+
+If the window length is \(n\) then the new data set has approximately \(1/n\) the number of original data points
+
+The window length (\(n\)) is the number of data points inside each averaging window.
+
+it determines the amount of smoothing and the frequency content preserved in the signal
+
+Shoter Window has a higher equivalent cutoff freuqncy, more signal is perserved as there is less smoothing
+
+Long Window has a lower eqeivalent cutoff frenecy, more noise is removed and less high freuency information is retrained.
+
+Window Averaging behaves similarly to a low pas filter
+
+
+\begin{example}[Moving Window Example]
+
+Window Length is 50 bites
+
+1 bite = 0.08ms (sampling rate = 12500 Hz)
+
+
+\begin{equation*}
+    \delta = 50 \frac{\text{bites}}{\text{window}} \times \frac{0.08 \text{ms}}{\text{bites}} = 4 \text{ms}
+\end{equation*}
+
+The distance between the midpoint of the first  window and time 0 is only \(1/2\) the window step size.  Any window after the first one has a full step size
+
+\begin{equation*}
+    \text{total number of points} = \frac{20}{0.08}+1 = 251
+\end{equation*}
+
+Since the window length is 50 bites (or 4 ms/step) 
+
+\begin{equation*}
+    \frac{251}{50}+1\approx6
+\end{equation*}
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/moving_window.png}
+    \caption{Crash Test Data (Acceleration) with Moving Window Averaging}
+    \label{fig:moving_window_avg}
+\end{figure}
+
+\end{example}
+
+The moving average can be regarded as a low pass filter as it averages out high frequency noise.  The cutoff frequency is 
+
+\begin{equation}
+    f_c = \frac{f_s}{2(M+1)}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(f_c\) -- equivalent cutoff frequency (Hz)
+    \item \(f_s\) -- sampling frequency (Hz)
+    \item \(M\) -- length of window (points)
+\end{itemize}
+
+\subsection{Kinematic Relationships}
+    Basic kinematic relationships between deceleration, velocity, and displacement allow crash test data to be used to determine motion in time and displacement domains.
+
+    
+\begin{derivation}
+
+\begin{equation}
+    v = \frac{dx}{dt} \label{eq:kin_x}
+\end{equation}
+\begin{equation}
+    a = \frac{dv}{dt} \label{eq:kin_v}
+\end{equation}
+\begin{equation}
+    adx = vdv \label{eq:kin_a}
+\end{equation}
+
+Where
+\begin{itemize}
+    \item \(x\) -- displacement (change in position
+    \item \(v\) -- velocity (rate of change of displacement)
+    \item \(a\) -- acceleration (rate of change of velocity)
+    \item \(d\) -- diferential operator
+\end{itemize}
+
+\autoref{eq:kin_x}, \autoref{eq:kin_v}, and \autoref{eq:kin_a} represent the kinematic relationships in the time domain.
+
+\begin{equation}
+    e = \int a dx
+\end{equation}
+\begin{equation}
+    de = adx = vdv
+\end{equation}
+\begin{equation}
+    a = \frac{de}{dx}
+\end{equation}
+
+Where
+\begin{itemize}
+    \item e -- energy density (or specific eneergy defined as energy per unit mass)
+\end{itemize}
+\end{derivation}
+
+it is worth noting that energy density at a give time \(t\) is nit equal to the product of the acceleration and displacement at that time 
+\begin{equation}
+    e(t) \neq a(t) \times x(t)
+\end{equation}
+
+to find the energy density the following is used:
+
+\begin{equation}
+    e = \int_{v_0}^{v}vdv = \frac{v^2 -v_0^2}{2}
+\end{equation}
+
+\begin{derivation}[Acceleration from V vs D Curve]
+    The accelerator can also be found using the velocity displacement curve 
+
+\begin{equation}
+    \frac{dv}{dx} = \frac{dv}{dt}\bigg/ \frac{dx}{dt} = a/v = \tan\theta
+\end{equation}
+
+\begin{equation}
+    a = v\tan \theta
+\end{equation}
+
+where
+\begin{itemize}
+    \item \(\theta\) -- = angle between the tangent line to the \(v-\text{vs}-x\) curve and the horizontal axis
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/vel-dis-curve.png}
+    \caption{velocity Displacement Curve}
+    \label{fig:vel_disp}
+\end{figure}
+
+If the convectional units (a, g; v, mph; x, in) are used the formula becomes
+
+\begin{equation}
+    a = 0.8*v \tan(\theta)
+\end{equation}
+\end{derivation}
+
+\begin{derivation}[Car Jumping and Landing ]
+
+Assuming the take-off point is at the origin of a Cartesian coordinate system, the displacement
+relationships for the x and y directions 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/car_jump.png}
+    \caption{Car Jump \& Particle Kinematics}
+    \label{fig:car_jump}
+\end{figure}
+
+\begin{equation*}
+    x: d = v*t*cos(\theta)
+\end{equation*}
+\begin{equation*}
+    y: h = v*t*sin(\theta) - \frac{1}{2}gt^2
+\end{equation*}
+\begin{equation*}
+    v = \frac{d}{\cos (\theta)} \sqrt{\frac{g}{2[d \tan(\theta)-h]}}
+\end{equation*}
+\begin{equation*}
+    t = \frac{d}{v \cos (\theta)}
+\end{equation*}
+\begin{equation*}
+    \frac{v}{\sqrt{2gd}} = \frac{1}{2\cos(\theta)\sqrt{\tan(\theta)-\displaystyle\frac{h}{d}}}
+\end{equation*}
+
+Perfect Landing Without a Crash
+
+    \begin{equation*}
+        y = v\sin(\theta)t - \frac{1}{2}gt
+    \end{equation*}
+    \begin{equation*}
+        x = v \cos{(\theta)} t
+    \end{equation*}
+
+\begin{equation*}
+    \frac{dy}{dx} = - \tan{(\phi)} = \frac{dy}{dt} \frac{dt}{dx} = \frac{v \sin{\theta}-gt}{v \cos (\theta)}
+\end{equation*}
+\begin{equation*}
+    \tan\theta + \tan\phi = \frac{gx}{\left[v cos\theta\right]^2}
+\end{equation*}
+\begin{equation*}
+    y = x \tan\theta  - \frac{g}{2} \left[\frac{x}{v \cos(\theta)}\right]^2
+\end{equation*}
+\begin{equation*}
+    \tan \theta = \tan\phi + \frac{2y}{x}
+\end{equation*}
+at landing:
+\begin{equation*}
+    \tan \theta = \tan\phi + \frac{2y}{x}
+\end{equation*}
+\begin{equation*}
+        v = \frac{d}{cos{\theta}}\sqrt{\frac{g}{2\left[d\tan(\theta)-h\right]}}
+\end{equation*}
+
+\end{derivation}
+
+\subsection{Impact and Excitation}
+
+In a rigid barrier crash test, a vehicle directly impacts a barrier and the occupant is excited by the crash pulse of the passenger compartment. 
+
+
+Many restraint system components are instead tested using a Hyge sled test, which is more economical.
+
+Components commonly tested on sleds
+
+\begin{itemize}
+    \item Airbags
+
+    \item Seat belts
+
+    \item Steering column restraint systems
+
+    \item Instrument panels
+\end{itemize}
+
+Sled vs Barrier Test Concept
+
+\begin{itemize}
+    \item The sled is accelerated by an accelerator system to reproduce the crash pulse of a barrier test.
+\end{itemize}
+
+
+\begin{equation}
+    \text{Vehicle deceleration (barrier test)} = \text{Sled acceleration (sled test)}
+\end{equation}
+
+This allows engineers to evaluate restraint system performance without performing a full crash test.
+
+After maximum crush the vehicle briefly stops and then rebounds away from barrier
+
+\begin{equation}
+    e = \frac{\text{separation velocity}}{\text{approach velocity}}
+\end{equation}
+
+Sled tests reproduce the vehicle crash pulse in a laboratory. (lower cost, repeatable test and easy evaluation of design changes)
+
+\subsubsection{Unbelted Occupant Kinematics}
+
+During the initial crash phase, the occupant is essentially free-flying.
+
+Initial Conditions:
+\begin{equation}
+    a_0 = 0
+\end{equation}
+\begin{equation}
+    v_0 = \text{vehicle impact velocity}
+\end{equation}
+
+Displacement:
+\begin{equation}
+    x = v_0 t
+\end{equation}
+
+The occupant continues forward while the vehicle decelerates.
+
+The occupants acceleration (or deceleration) is zero as it is roughly traveling at a constant velocity
+
+Occupant motion relative to the vehicle can be obtained from:
+
+\begin{itemize}
+    \item Vehicle accelerometer signals
+
+    \item Double integration to obtain velocity and displacement
+\end{itemize}
+
+Crash film digitization provides another method to measure motion.
+
+
+Targets are placed on:
+
+\begin{itemize}
+    \item Head
+
+    \item Shoulder
+
+    \item Vehicle structure
+\end{itemize}
+
+Head and shoulder displacements are similar during early motion.
+
+Small differences occur due to:
+
+\begin{itemize}
+    \item  seat friction
+    \item leg resistance
+    \item body pitching
+\end{itemize}
+
+
+Film analysis agrees closely with accelerometer-based calculations.
+
+\begin{equation}
+    x + x' = v_0 t
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item \(x\) -- vehicle displacement (crush
+    \item \(x'\) -- sled or relative occupant displacement
+    \item \(v_0 t\) -- free-flight displacement
+\end{itemize}
+
+Total occupant motion is split between:
+
+\begin{itemize}
+    \item Vehicle crush
+    \item Relative occupant motion
+\end{itemize}
+
+The centroid of the crash pulse represents the average location of the deceleration energy.
+
+Defined using:
+\begin{itemize}
+    \item slope of displacement curve
+    \item intercept of tangents
+\end{itemize}
+
+
+The relative centroid location is the ratio of the centroid time and the time of dynamic crush:
+
+\begin{equation}
+    \frac{t_c}{t_m}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(t_c\) -- centroid time
+    \item \(t_m\) -- time of maximum crush
+\end{itemize}
+
+\subsection{Kinematics in Fixed Object Impact}
+
+gineers compare crashes to answer two key questions:
+
+\begin{itemize}
+    \item   how severe is the crash
+    \item should the airbag deploy or note
+\end{itemize}
+
+
+Three crash test scenarios are examined for a full-size passenger car:
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\TableMediumWidth}{@{}Z{3cm}YY@{}}\toprule
+        Test & Impact Condition & Purpose \\\midrule
+        C1 & 14mph rigid barrier & Airbag must deploy \\
+        C2 & 8 mph rigid barrier & Airbag must not deploy \\
+        C3 & 21 mph rigid pole & Airbag must deploy
+    \\ \bottomrule\end{tabularx}
+    \caption{Air Bag Deployment Threshold Tests}
+    \label{tab:air_bg_deploy}
+\end{table}
+
+The data from the Test cases are compared in \autoref{fig:veh_decel}, \autoref{fig:veh_vel} and \autoref{fig:veh_disp}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/veh_decel.png}
+    \caption{Vehicle Deceleration in Two Barrier and One Pole (21mph) Crash Tests}
+    \label{fig:veh_decel}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/veh_vel.png}
+    \caption{Vehicle Velocity vs. Time in Three Crash Tests}
+    \label{fig:veh_vel}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{crash_mech/figures/veh_disp.png}
+    \caption{Vehicle Displacement vs. Time in Three Crash Tests}
+    \label{fig:veh_disp}
+\end{figure}
+
+Crash Pulse -- deceleration of the vehicle over time during the crash.
+\begin{itemize}
+    \item The crash pulse for C1 and C2  are about the same \(125 \text{ ms}\)  
+    \item C3 is about \(170 \text{ ms}\) 
+    \item The single pole only hits a small part of the car so the structure collapses more slowly
+\end{itemize}
+
+
+Dynamic Crush -- maximum compression of the vehicle during the crash (when the velocity slows to zero)
+
+\begin{itemize}
+    \item C1 and C2 this occurs at \(\approx 80\) ms
+    \item C3 this occurs at \(140\) ms
+    \item the pole test takes loger because the impact spreads through the vehicle more gradually
+\end{itemize}
+
+Energy Density -- crash energy absorbed per unit mass of the vehicle at dynamic crush (\(v=0\)) then:
+
+\begin{equation}
+    e = -0.5 v_o^2
+\end{equation}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\TableMediumWidth}{@{}Z{3cm}YY@{}}\toprule
+        Test case & Speed \((v_0)\)&  Energy density \((e)\)\\\midrule
+        C1 & 8 mph & 25.6 g-in\\
+        C2 & 14 mph & 78.4 g-in\\
+        C3 & 21 mph & 176.4 g-in\\ \bottomrule
+    \end{tabularx}
+    \caption{Energy Density for Crash Test Cases}
+    \label{tab:e_C_comp}
+\end{table}
+
+\begin{itemize}
+    \item Higher speed crashes become more dangerous
+\end{itemize}
+
+Structural Resistance During Crush -- During a crash, the car structure does not resist evenly. Instead, different parts absorb energy at different times.
+\begin{itemize}
+    \item Typical Sequence 
+\begin{enumerate}
+    \item Front Bumper and sheet metal deform
+    \item frame rails absorb energy
+    \item engine or strong components stop the crush
+\end{enumerate}
+\item When the crash reaches stronger structure deceleration increases and crash becomes more severe
+
+\item  In the 21 mph pole crash at about 27 in of crush the engine hits the pole and deceleration jumps 
+
+\begin{itemize}
+    \item Before engine contact \(\rightarrow\) \(\approx4\) g deceleration
+After engine contact \(\rightarrow\) \(\approx14\) g deceleration
+\end{itemize}
+\end{itemize}
+
+
+\begin{figure}[H]
+    \centering
+
+        \begin{tabularx}{\TableLargeWidth}{@{}YY@{}}
+            \includegraphics[width=\linewidth]{crash_mech/figures/occ_disp_t_unbelt.png} & \includegraphics[width=\linewidth]{crash_mech/figures/occ_vel_disp_unbelt.png} \\
+             & 
+        \end{tabularx}
+    
+    \caption{Unbelted Occupant Kinematic Plots for Test Cases C1 C2 and C3}
+    \label{fig:occ_kinem}
+\end{figure}
+
+When a crash begins the vehicle slows down, but the occupant keeps moving forward due to inertia.
+
+C1 -- 8 mph Barrier Test
+
+\begin{itemize}
+    \item occupant velocity change is \(\approx 10\) mph
+    \item vehicle rebounds slightly
+    \item occupant removes about 5 inches
+    \item injury risk is low so Airbag is \textbf{NOT} needed
+    
+\end{itemize}
+
+C2 -- 14 mph Barrier Test
+
+\begin{itemize}
+    \item larger velocity change
+    \item occupant mvoes faster towards the steering wheel
+    \item airbag  should deploy
+\end{itemize}
+
+C3 -- 21 mph Pole Test
+
+\begin{itemize}
+    \item At first the occupant moves slowly, because the deceleration is low.
+    \item once the engine contacts the pole deceleration increases and occupant accelerates forward quickly
+    \item airbag \textbf{MUST} deploy
+\end{itemize}
+
+Crash Severity Isn't Only Speed related -- two crashes at different speeds can produce similar injury risk (14 mph barrier test and 21 mph pole test have similar occupant velocity so the occupant experiences similar impact severity
+
+Engineers study these kinematics to design 
+
+\begin{itemize}
+    \item airbag sensors
+    crumple zones
+    steering column collapse
+    \item restraint systems
+\end{itemize}
+
+The goal is to slow the occupant down gradually.  This is called \textbf{ridedown}
+
+\subsection{ Kinematic Variables}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\TableMediumWidth}{@{}Z{4cm}YY@{}}\toprule
+        Kinematic Variable & Unit & Expression\\\midrule
+ Acceleration& \(ft/s^2\)&\(\displaystyle a = \frac{dv}{dt}\)\\
+ Veloicty& \(ft/s\)&\(\displaystyle  v = \int a dt =\frac{dx}{dt}\)\\
+ Displacement& \(ft\)&\(\displaystyle x = \int v dt = \iint a dt dt \)\\
+ Jerk& \(ft/s^ 3\)  &\(\displaystyle j = \frac{da}{dt}\)\\Energy Density& \((ft/s)^2)\)&\(\displaystyle e=\int_{x_0}^x a dx = \int_{v_0}^v vdv = \frac{1}{2}(v62 -v_0^2)\) \\
+ Energy & \(lb\cdot ft\) & \(\displaystyle E=\frac{1}{2}m (v^2-v_0^2)\), \(m:\text{mass}\)\\
+ Power & \(lb\cdot ft/s\) & \(\displaystyle \bar p = \frac{dE}{dt}=mva\)\\
+ Power Density& \(ft^2/s^3\)&\(\displaystyle p = \frac{\bar p}{m}=va\)\\
+ Power Rate Density& \((ft/s^2)^2\)&\(\displaystyle p' = \frac{dp}{dt}=vj+a^2\)
+ \\ \bottomrule
+ \end{tabularx}
+    \caption{Kinematic Variables}
+    \label{tab:kin_var}
+\end{table}
+
+Crush Pulses often resemble simple shapes like square pulses, triangular pulses, half sine pulses and haversine pulses.
+
+\begin{derivation}[square pulses]
+\begin{equation}
+    a = A \text{ (constant)}
+\end{equation}
+\begin{equation}
+    v = At
+\end{equation}
+\begin{equation}
+    j=0
+\end{equation}
+\begin{equation}
+    p' = vj+a^2 = A^2
+\end{equation}
+\end{derivation}
+
+
+
+
+\begin{derivation}[half sine pulses]
+\begin{equation}
+    a = A\sin (\omega t)
+\end{equation}
+\begin{equation}
+    v = \frac{A}{\omega}(1-\cos(\omega t))
+\end{equation}
+\begin{equation}
+    j=A\omega \cos(\omega t)
+\end{equation}
+\begin{equation}
+    p' = vj+a^2 = A^2\left[1+\cos(\omega t)*(1-2\cos(\omega t))\right]
+\end{equation}
+\end{derivation}
+
+
+
+\begin{derivation}[haversine pulses]
+\begin{equation}
+    a = \frac{A}{2}(1-\cos(\omega t))
+\end{equation}
+\begin{equation}
+    v = \frac{A}{2}\left(t-\frac{\sin{(\omega t)}}{\omega}\right)
+\end{equation}
+\begin{equation}
+    j=\frac{A}{2}(\omega \sin (\omega t))
+\end{equation}
+\begin{equation}
+    p' = vj+a^2 = A^2\left[\frac{\omega \sin (\omega t)-2\cos(\omega t)(1-\cos(\omega t))}{4}\right]
+\end{equation}
+\end{derivation}
+
+
+
+Residual Energy Density (RED) -- energy remaining above a certain acceleration threshold.
+
+Engineers set a bias acceleration level. Only energy above this level is counted.
+
+Because small accelerations occur in:
+
+\begin{itemize}
+    \item potholes
+    \item bumps
+    \item minor impacts
+\end{itemize}
+
+These should not trigger an airbag.
+
+Modern vehicles often use single-point sensing (SPS). So one accelerometer can determine crash severity
+
+The algorithm processes the acceleration signal to compute:
+
+\begin{itemize}
+    \item velocity
+
+    \item displacement
+
+    \item residual energy density
+
+\end{itemize}
+
+These calculations determine whether the crash is severe enough to deploy the airbag.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/pt_crash_algor.png}
+    \caption{A Single Point Crash Sensing Algorithm}
+    \label{fig:pt_crash_algor}
+\end{figure}
+
+\subsubsection{Time Requirement for Airbag Deployment}
+
+Airbags must deploy before the occupant reaches them.
+
+To determine this, engineers use the 5-inch / 30-ms rule.
+
+Assumptions:
+
+\begin{itemize}
+    \item Occupant initially 15 inches from steering wheel
+
+    \item Airbag depth when fully inflated = 10 inches
+
+\end{itemize}
+
+The occupant can move 5 inches before contacting the airbag.
+
+Airbags take about 30ms to fully inflate.
+
+\subsubsection{Vehicle-Occupant-Restraint (VOR) Interaction}
+
+rashes involve three interacting systems:
+
+\begin{itemize}
+    \item Vehicle
+
+    \item Occupant
+
+    \item Restraints
+\end{itemize}
+
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\TableSmallWidth}{@{}Z{2cm}Y@{}}\toprule
+        Time & Event \\\midrule
+        0 ms & Vehicle contacts barrier \\
+        17 ms & Crash sensor activates \\
+        20 ms & airbag begins inflating \\
+        47 ms & Airbag fully inflated \\
+        80 ms & occupant impacts airbag \\ \bottomrule
+    \end{tabularx}
+    \caption{Airbag deployment timeline}
+    \label{tab:deploy_time}
+\end{table}
+
+This timing ensures the airbag is ready before the occupant reaches it.
+
+\subsubsection{Steering Column Energy Absorption}
+
+Another safety feature is the collapsible steering column.
+
+During a crash it:
+
+\begin{itemize}
+    \item compresses several inches
+    \item absorbs impact energy
+    \item reduces forces on the driver.
+\end{itemize}
+
+Typical load is \(\approx 900 lb\)
+
+If dashboard intrusion pushes the steering column upward or backward, it may not collapse properly, increasing injury risk.
+
+\subsection{Occupant Restraint Interaction and Ridedown}
+
+Restraint Coupling -- Restraint coupling describes how well the occupant stays connected to the vehicle's deceleration during a crash.
+
+\begin{itemize}
+    \item The vehicle slows down first
+
+    \item The occupant keeps moving forward because of inertia
+
+    \item The seatbelt and airbag slow the occupant down
+\end{itemize}
+
+Good Coupling occurs when the occupant slows down at the same rate as the vehicle (reduces injury and keeps occupant inside protection zone)
+
+Poor coupling is when the occupant moves two far forward before being stopped (causes high forces on the body and increases risk of hitting dashboard steering wheel, etc)
+
+The occupant response describes how the human body moves during a crash.  
+Typical motion:
+
+\begin{itemize}
+    \item vehicle hits obstacle
+    \item vehicle starts slowing down
+    \item occupant keeps moving forward
+    \item seatbelt tightens
+    \item airbag inflates
+    \item occupant is slowed down safety
+\end{itemize}
+
+Ridedown -- how the vehicle structure and restraints absorb energy to slow the occupant gradually. Instead of stopping instantly, the system spreads the stopping over time and distance.
+
+\begin{itemize}
+    \item longer stop time results in lower forces on the body
+\end{itemize}
+
+Ridedown efficiency measures how effectively the vehicle and restraint system slow the occupant compared to the vehicle's deceleration.
+
+Good ridedown efficiency means occupant deceleration closely follows vehicle deceleration and lower injury risk
+
+Poor ridedown efficiency means large difference between vehicle and occupant motion and higher forces on the body.
+
+Goal of vehicle design is to increase ridedown time, reduce peak deceleration, and improve restraint coupling
+
+Real Crash Data -- Some vehicles have a crash event data recorder (like a flight recorder).  It records vehicle speed, deceleration, crash pulse and airbag deployment time
+
+\subsection{Energy Density Model for Occupant Crash Response}
+
+Energy density describes how crash energy is absorbed as the occupant slows down.
+
+Energy from the crash is divided into:
+
+\begin{enumerate}
+    \item Ridedown energy -- Energy absorbed by vehicle deformation (Example: front of the car crushing)
+    \item Restraint energy -- Energy absorbed by seatbelts, airbags, and interior structures
+\end{enumerate}
+
+Total crash energy = Initial occupant kinetic energy
+
+The crash model is analyzed using Newton's Second Law:
+\begin{equation}
+    F = ma
+\end{equation}
+This allows engineers to calculate:
+
+\begin{itemize}
+    \item Occupant acceleration
+    \item Occupant displacement
+    \item Energy absorbed by restraints
+    \item Energy absorbed by vehicle structure
+\end{itemize}
+
+hese equations produce formulas for:
+
+\begin{itemize}
+    \item Ridedown energy density
+    \item Restraint energy density
+    \item Occupant deceleration
+\end{itemize}
+
+Maximum Occupant Deceleration Time (\(t_g\)) this when the occupant acceleration (g-force) reaches its maximum
+
+
+Maximum Vehicle Crush Time (\(t_m\)) is when the vehicle reaches maximum dynamic crush
+
+For better safety peak occupant deceleration should occur before vehicle rebound.
+
+\begin{equation}
+    t_g <t_m
+\end{equation}
+
+This allows the occupant to benefit from vehicle ridedown.
+
+Ridedown efficiency measures how much crash energy is absorbed by vehicle deformation compared to total energy.
+
+\begin{equation}
+    \text{Ridedown efficiency} = \frac{\text{Ridedown energy}}{\text{Total occupant energy}}
+\end{equation}
+
+Vehicle Structural Stiffness (ESW) -- equivalent square wave deceleration
+
+Lower ESW means:
+
+\begin{itemize}
+    \item softer crash
+    \item more vehicle deformation
+    \item lower occupant deceleration
+    \item higher ridedown efficiency
+\end{itemize}
+
+Natural frequency describes how stiff the restraint system is. Higher frequency means:
+
+\begin{itemize}
+    \item stiffer restraints
+    \item faster stopping
+    \item higher chest or femur g-forces
+\end{itemize}
+
+Higher frequency \(\rightarrow\) better ridedown efficiency but higher injury risk
+
+A good design goal is to produce smooth occupant deceleration:
+
+\begin{itemize}
+    \item Minimizing restraint slack
+
+    \item Designing restraints to produce a smooth acceleration pulse
+\end{itemize}
+
+When restraint slack = 0 peak occupant deceleration \(\approx 2 \times \text{vehicle}\) ESW

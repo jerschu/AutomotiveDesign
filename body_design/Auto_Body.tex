@@ -1,0 +1,310 @@
+\section{Automobile Body}
+
+The automobile body (\autoref{fig:biw}) is a subsection of the vehicle that performs several key functions. These functions range from basic function of the roof holding the parts of the vehicle to a further, to noise and vibration refinement.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/Body-in-White.png}
+    \caption{Typical Body-in-White \cite{malen_fundamentals_2011}}
+    \label{fig:biw}
+\end{figure}
+
+
+\subsection{Core Functions of Auto Body}
+
+Structural Integration -- Primary framework connecting all vehicle systems
+
+Safety Performance -- Occupant protection cage and crash management
+
+NVH Control -- Determines vibration and acoustic characteristics
+
+Aerodynamics -- External shape affecting drag and fuel economy
+
+Packaging -- Encloses occupants and systems within spatial constraints
+
+Manufacturing Platform -- Foundation for assembly processes
+
+\subsubsection{Materials and Manufacturing}
+
+A typical body is an assembly of metal stampings (\autoref{fig:stamp}). Several different grades of steel (or alloys) are used to meet the structural requirements and form-ability needed to achieve part shapes 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/stamping.png}
+    \caption{Body Stamping \cite{malen_fundamentals_2011}}
+    \label{fig:stamp}
+\end{figure}
+
+
+Steel Grade Distribution (\autoref{fig:rng_steel}):
+
+\begin{itemize}
+    \item Mild Steel (\(<270 MPA): 55\%\)
+    \item High-Strength Steel (for structural reinforcements) \((240-440 MPa): 35\%\) 
+    \item Advanced HSS \((>440 MPa): 10\%\)
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{ScaledTikz}[\FigureMediumWidth]
+        \pie[
+            color={col1!50, col2!50, col3!50}
+        ]{
+            10/\parbox{4.5cm}{\centering Advanced high-strength steel\\ \(\text{tensile strength} > 440 MPA\)}, 55/\parbox{4.5cm}{\centering Mild Steel \(\text{tensile strength} < 270 MPa\)}, 35/\parbox{6.5cm}{\centering High-strength steel\\\(240 MPa< \text{tensile strength} < 440 MPa\)}
+        }
+    \end{ScaledTikz}
+    \caption{Range of Steel Grades in a Typical Car}
+    \label{fig:rng_steel}
+\end{figure}
+
+Manufacturing Process:
+
+\begin{enumerate}
+  \item Stamping operations using progressive dies
+  \item Sub-assembly fabrication
+  \item Body-in-White final assembly
+\end{enumerate}
+
+Stampings are assembled to form thin-walled structural elements which leads to several different body types
+
+\subsection{Body Types}
+
+Space Frame
+\begin{itemize}
+\item 3D beam network with non-structural exterior panels
+\item Advantages: Lower tooling costs, design flexibility
+\item Applications: Low-volume sports and specialty vehicles
+\end{itemize}
+
+
+Central Frame
+\begin{itemize}
+\item Large structural tunnel through vehicle center
+\item Limited interior packaging due to tunnel intrusion
+\item Applications: 2-seat or 4-seat configurations with tunnel accommodation
+\end{itemize}
+
+
+Body-on-Frame
+\begin{itemize}
+\item Separate ladder frame with body shell on isolation mounts
+\item Historical: Predominant until 1980s
+\item Current: Light trucks, SUVs, commercial vehicles
+\end{itemize}
+
+
+Monocoque (Unibody)
+\begin{itemize}
+\item Integral body-frame structure where panels contribute to stiffness
+\item Dominance Factors: Mass efficiency, space utilization, crash management
+\item Topology Variants: Extended, split, and full longitudinal designs
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+\begin{tabularx}{\TableLargeWidth}{@{}YYYY@{}}
+\toprule
+Space Frame & Central Closed Tunnel & Body on Frame & Body-frame integral (Monocoque) \\
+\midrule
+
+3D network of struts react major loads, exterior panels not load bearing &
+Tunnel reacts major loads &
+Frame reacts major loads &
+Exterior panels and underbody share loads \\
+
+\includegraphics[width=\linewidth]{body_design/Figures_body/space_frame.png} &
+\includegraphics[width=\linewidth]{body_design/Figures_body/cent_closed_tunnel.png} &
+\includegraphics[width=\linewidth]{body_design/Figures_body/body_on_frame.png} &
+\includegraphics[width=\linewidth]{body_design/Figures_body/body_frame_int.png} \\
+
+\bottomrule
+\end{tabularx}
+    \caption{Body configurations \cite{malen_fundamentals_2011}}
+    \label{tab:body_config}
+\end{table}
+
+\subsection{Structural Terminology}
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/side_greenhouse.png}
+    \caption{Side and Greenhouse members \cite{malen_fundamentals_2011}}
+    \label{fig:side_green}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/underbody.png}
+    \caption{Underbody members \cite{malen_fundamentals_2011}}
+    \label{fig:underbody}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/underbody_bottom.png}
+    \caption{Underbody members: Bottom view \cite{malen_fundamentals_2011}}
+    \label{fig:underbody_btm}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/body_cross.png}
+    \caption{Body Cross Sections \cite{malen_fundamentals_2011}}
+    \label{fig:cross_sec}
+\end{figure}
+
+Front Section Components
+\begin{itemize}
+    \item Front strut tower -- Reinforced housing where the front suspension strut mounts; carries suspension loads into the body.
+    \item Upper rail -- Longitudinal members above the midrails that carry crash loads in frontal impacts and support the engine bay.
+    \item Mid rail (midrails) -- Longitudinal members located lower in the front floor, important for load transfer and crash energy absorption.
+    \item Cowl -- Structural portion at the base of the windshield that ties the front rails, dash, and A-pillars together; supports the steering column and HVAC.
+    \item Radiator cross member -- Cross member at the front that supports the radiator and ties left/right rails.
+    \item Upper tie bar -- Transverse beam at the top of the front structure; connects left and right front suspension towers/rails and supports hood latch and radiator.
+    \item Front wheel house and strut mount -- Structure around the front wheels that ties into the front rails, strut towers, and firewall.
+\end{itemize}
+
+Roof and Greenhouse
+\begin{itemize}
+    \item Roof rail (side rail) -- Longitudinal members running along the edge of the roof, connecting A-, B-, and C-pillars; provide rollover strength.
+    \item Roof bow -- Cross members that span the roof between the roof rails; stiffen the roof against flexing.
+    \item Front roof header -- Forward transverse member at the top of the windshield opening; ties the A-pillars together and provides roof strength.
+    \item Rear roof header -- Transverse member at the rear edge of the roof (above the backlight); ties C-pillars together for structural rigidity.
+    \item Greenhouse -- The upper portion of the vehicle body above the beltline (includes windshield, windows, pillars, and roof).
+    \item Belt (beltline) -- The horizontal line running along the bottom edge of the greenhouse (top of the doors); visually separates the body from the glass area.
+\end{itemize}
+
+Side Structure and Pillars
+\begin{itemize}
+    \item Front body hinge pillar -- Vertical structure at the front door hinge location; part of the A-pillar area that provides strength for door mounting.
+    \item A-pillar -- Vertical/angled pillar at either side of the windshield, connecting the cowl to the roof rail; critical for roof crush strength.
+    \item B-pillar (center pillar) -- Vertical pillar between the front and rear doors; supports roof structure, provides side impact protection, and anchors seatbelts.
+    \item Lock pillar (dog leg) -- Vertical pillar opposite the hinge pillar where the door latch locks; provides closure strength and crash load paths.
+    \item C-pillar (sail panel) -- Rear-most roof support pillar, located between the rear window and the quarter panel; transfers loads from roof to rear structure.
+    \item Rocker (rocker panel / sill) -- Longitudinal beam at the base of the door openings; connects front and rear of the car, resists side impacts, adds bending stiffness.
+\end{itemize}
+
+Underbody / Floor Structure
+\begin{itemize}
+    \item Cross members (1–5) -- Transverse beams across the floor connecting left and right sides; provide torsional stiffness and distribute loads from seats, drivetrain, and crashes.
+    \item Longitudinal extensions -- Extensions of the midrails toward the rear; improve load path continuity.
+    \item Midrails -- Longitudinal floor members that carry crash and load forces through the center section of the underbody.
+\end{itemize}
+
+Rear Section
+\begin{itemize}
+    \item Rear strut tower -- Reinforced suspension mounting point for rear struts/shocks.
+    \item Rear rail (rear rails) -- Longitudinal frame members extending rearward; absorb crash loads and support trunk floor/rear bumper.
+    \item Rear wheel house and shock mount -- Wheel arch structures that house the wheels and provide mounting points for suspension dampers.
+    \item Shelf panel (rear package tray) -- Horizontal panel behind the rear seatback; connects the C-pillars and rear rails, adds torsional stiffness, and reduces cabin noise.
+    \item Quarter panel -- Large exterior body panel located between the rear door (or B-pillar in coupes) and the trunk/rear bumper; includes the wheel arch area.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/biw_breakdown.png}
+    \caption{Body in white breakdown \cite{malen_fundamentals_2011}}
+    \label{fig:biw_bd}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/sideframe_breakdown.png}
+    \caption{Side Frame breakdown \cite{malen_fundamentals_2011}}
+    \label{fig:sf_bd}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/underbody_breakdown.png}
+    \caption{Underbody breakdown \cite{malen_fundamentals_2011}}
+    \label{fig:ub_bd}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/motor_comp_breakdown.png}
+    \caption{Motor Compartment breakdown \cite{malen_fundamentals_2011}}
+    \label{fig:mc_bd}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{body_design/Figures_body/floor_pan_breakdown.png}
+    \caption{Floor Pan breakdown \cite{malen_fundamentals_2011}}
+    \label{fig:fp_bd}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/rear_comp_breakdown.png}
+    \caption{Rear Compartment breakdown \cite{malen_fundamentals_2011}}
+    \label{fig:rc_bd}
+\end{figure}
+
+\subsection{Body Mass Benchmarking}
+
+The body structure makes up a significant portion of the vehicle mass which influences fuel economy, acceleration and handling.
+
+The average mass for a sedan is approximately 325 kg \cite{malen_fundamentals_2011}
+
+\begin{figure}[H]
+    \centering
+    \begin{ScaledTikz}[\FigureMediumWidth]
+
+\pie[hide number,
+    color={white,col1!50,white,white,white,white,white,white,white,white},
+    radius = 3
+]{
+    2/2\% electrical,
+    15/15\% body,
+    1/1\% cradle,
+    17/17\% trim,
+    9/9\% suspensions,
+    5/5\% wheels and tires,
+    3/3\% fuel and exhaust,
+    14/14\% powertrain,
+    1/1\% bumpers,
+    33/33\% payload
+}
+\end{ScaledTikz}
+    \caption{Internal Combustion Engine (ICE) Vehicle Mass Breakdown}
+    \label{fig:vehicle_mass}
+\end{figure}
+
+\subsection{Body Structure as a System}
+
+A system can be described in two ways:
+
+\begin{itemize}
+    \item By its physical structure -- breaking down into its components or subsystems
+    \item By its functions -- examining the roles and tasks the system must perform and how it relates to the larger design
+\end{itemize}
+
+\subsection{Preliminary Automobile Design}
+
+The preliminary design phase translates the vehicles design intent into a vehicle concept (subsystems, layout, and styling)
+
+The primary challenges of this phase are:
+
+\begin{itemize}
+    \item the design data frequency changes and requirements are not set
+    \item the rapid design changes require fast decision making
+    \item limited analysis tools to evaluate decisions made during this phase
+\end{itemize}
+
+Design in this phase relies heavily on physical intuition and first order analysis models
+
+Goals:
+
+\begin{itemize}
+    \item Identify topology-defining structural requirements.
+
+    \item Understand thin-walled structure behavior intuitively.
+
+    \item Develop first-order analytical models for structure sizing.
+
+    \item Appreciate the vehicle and manufacturing context and common design trade-offs.
+\end{itemize}

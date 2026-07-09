@@ -1,0 +1,510 @@
+\section{Crash Pulse Characteristics}
+
+Crash pulse characterization is used to simplify crash test data so engineers can analyze vehicle safety performance without relying only on full-scale crash tests. 
+
+Mathematical models and laboratory tests (such as Hyge sled tests) are used to study how changes in:
+
+\begin{itemize}
+    \item vehicle structure
+    \item restraint systems
+\end{itemize}
+
+
+
+affect overall safety performance. 
+
+
+Crash pulse characterization represents the vehicle deceleration time history using simplified models while still keeping important crash response parameters. 
+
+
+Key parameters used include:
+
+
+\begin{itemize}
+    \item Dynamic crush -- maximum deformation during impact
+    \item Velocity change (\(\Delta V\)) -- reduction in vehicle speed during crash
+    \item Time of dynamic crush -- time when maximum deformation occurs
+    \item Centroid time -- center of the crash pulse area
+    \item Static crush -- permanent deformation after impact
+    \item Separation (rebound) velocity -- velocity after vehicles separate
+\end{itemize}
+
+Different mathematical approximations are used to represent crash pulses.
+
+They are grouped into two categories:
+
+\begin{enumerate}
+    \item Non-zero initial deceleration
+    \begin{itemize}
+        \item Average Square Wave (ASW)
+        \item Equivalent Square Wave (ESW)
+        \item Tipped Equivalent Square Wave (TESW)
+    \end{itemize}
+    \item Zero initial deceleration
+    \begin{itemize}
+        \item Fourier Equivalent Wave (FEW)
+        \item Trapezoidal Wave Approximation (TWA)
+        \item Bi-Slope Approximation (BSA)
+        \item Basic harmonic pulses
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Moment-Area Method}
+
+The moment-area method is used to determine vehicle displacement (crush) during a crash using accelerometer data.
+
+Normally:
+\begin{itemize}
+    \item Velocity = first integral of acceleration
+    \item Displacement = second integral of acceleration
+\end{itemize}
+
+
+The moment-area method allows displacement to be calculated without performing the double integration of the acceleration data. 
+
+Instead, it establishes a kinematic relationship between:
+
+\begin{itemize}
+    \item dynamic crush
+    \item velocity change
+    \item centroid of the crash pulse
+\end{itemize}
+
+The centroid is the geometric center of the area under the acceleration curve from time \(t=0\) to time \(t=t_m\) where \(t_m\) is the time of dynaimc crush
+
+The centroid location helps describe the shape of the crash pulse and the structural response of the vehicle.
+
+It determines whether the crash pulse is:
+
+\begin{itemize}
+    \item front-loaded -- high deceleration early
+    \item even loaded -- uniform deceleration
+    \item rear-loaded -- higher deceleration later
+\end{itemize}
+
+The centroid time (\(t_c\)  is the time location of the centroid)
+
+For a rigid barrier impact:
+
+\begin{equation}
+    t_c = \frac{C}{v_o}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(C = \text{dynamic crush}\)
+    \item \(v_0 = \text{impact velocity}\)
+\end{itemize}
+
+Characteristic Length is the ratio of 
+\begin{equation}
+    \frac{C}{v_o}
+\end{equation}
+
+whhch represents  the amount of crush per unit of impact speed (inch/mph)
+
+Based on eleven fixed varrier impact test  of mid-sized passenger car and a linear regression analysis the characteristic length is approximately 0.98 inch/mph 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/mid_truck_char_len.png}
+    \caption{Centroid Time of a Mid-Size Passenger Car (slope of C vs. V line)}
+    \label{fig:t_c_mid_pass}
+\end{figure}
+Residual deformation (RD) is the difference between dynamic crush (max crush and the crush at centroid time:
+\begin{equation}
+    RD=C-x(t_c)
+\end{equation}
+
+It represents the amount of crush that occurs after the centroid time.
+
+Higher RD is associated with:
+
+\begin{itemize}
+    \item better occupant ride-down efficiency
+
+    \item lower occupant deceleration during a crash
+\end{itemize}
+
+\subsubsection{Quarter-Sine Reference Model}
+
+A simple spring-mass model produces a quarter-sine displacement curve during impact.
+
+Important properties of this model:
+
+\begin{itemize}
+    \item centroid location = \(64\%\) of crash duration
+
+    \item residual deformation \(\approx 16\%\) of dynamic crush 
+\end{itemize}
+
+\subsection{Pulse Approximations with Non-Zero Initial Deceleration}
+
+A crash pulse consists of many accelerometer data points recorded during a crash test.
+
+To simplify analysis, the pulse is approximated using simple mathematical shapes. These approximations allow engineers to model crash behavior using only a few parameters. 
+
+In this section, the approximations assume non-zero deceleration at time zero, even though real crash pulses start at zero. This assumption simplifies the mathematics because the deformation phase can be represented by a single line segment or constant value. 
+
+
+The number of parameters needed depends on the boundary conditions used.
+
+hree main approximation methods are used:
+
+\begin{itemize}
+    \item ASW – Average Square Wave
+
+    \item ESW – Equivalent Square Wave
+
+    \item TESW – Tipped Equivalent Square Wave 
+\end{itemize}
+
+ASW and ESW require one parameter, while TESW requires two parameters.
+
+\subsubsection{Average Square Wave (ASW)}
+
+
+assumes the crash pulse is a constant deceleration during the deformation phase.
+\begin{equation}
+    a = \frac{dv}{dt}
+\end{equation}
+
+The magnitude of this deceleration is determined from the velocity change during impact.
+
+The area under the acceleration curve must equal the velocity change.
+
+\begin{equation}
+    A_{avg} = \frac{\Delta v}{t_m}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(A_{avg}\) -- average deceleration
+    \item \(\Delta v\) -- velocity change
+    \item \(t_m\) time at dynamic crush
+\end{itemize}
+
+
+Satisfies velocity change boundary condition
+
+Does not necessarily satisfy dynamic crush from the test
+
+Energy density up to \(t_m\) equals the kinetic energy change.
+
+\subsubsection{Equivalent Square Wave (ESW)}
+
+assumes constant deceleration, but instead of matching velocity change, it matches the dynamic crush measured in the crash test. 
+
+\begin{equation}
+    a dx = v dv
+\end{equation}
+
+\begin{derivation}[ESW Maximum Crush]
+    
+Boundary conditions used:
+
+
+\begin{itemize}
+    \item Initial Velocity \(v_0\)
+    \item Final velocity \(v=0\)
+    \item Dynamic crush \(C\)
+\end{itemize}
+
+This gives a constant deceleration that produces the same maximum crush as the test.
+\begin{equation}
+    a = 0.5 \frac{V^2}{C}
+\end{equation}
+
+In conventional units
+\begin{equation}
+    E = 0.4 \frac{V^2}{C}
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item \(ESW\) -- equivalent square wave in \(g\)'s
+    \item \(V\) --  Barrier impact speed, \(mph\)
+    \item \(C\) -- Dynamic crush, \(in\)
+\end{itemize}
+\end{derivation}
+
+
+Satisfies dynamic crush boundary condition
+
+Does not necessarily match the time of dynamic crush from the test
+
+Often produces different crash duration than the real pulse.
+
+\subsubsection{Tipped Equivalent Square Wave (TESW)}
+
+
+improves ASW and ESW by satisfying two boundary conditions simultaneously:
+\begin{enumerate}
+    \item velocity change at time of dynamic crush
+    \item dynamic crush at time \(t_m\)
+\end{enumerate}
+
+Instead of a horizontal line (constant deceleration), TESW uses a tilted line segment.
+
+\begin{equation}
+    a(t) = a_0 +kt
+\end{equation}
+
+Where
+
+\begin{itemize}
+    \item \(a_0 \) -- deceleration at \(t=0\)
+    \item \(k\) -- slope of the TESW line
+    \item \(t_m\) -- time of dynamic crush
+\end{itemize}
+
+TESW differential acceleration equation becomes:
+
+\begin{equation}
+    a(t) = a_0 + \frac{a_m -a_0}{t_m}t
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(a_0\) -- first endpoint deceleration
+    \item \(a_m\) -- second endpoint deceleration (at \(t_m\))
+\end{itemize}
+
+\subsection{Performance Comparison}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\TableMediumWidth}{@{}Z{2cm}YYZ{2cm}@{}}\toprule
+        Method & Matches Velocity Change & Matches Dynamic Crush & Accuracy \\\midrule
+        ASW & Yes & No & Lowest \\
+        ESW & No & Yes & Moderate \\
+        TESW & Yes & Yes & Best \\ \bottomrule
+    \end{tabularx}
+    \caption{General Comparison}
+    \label{tab:pref_approx_comp}
+\end{table}
+
+\subsection{Pulse Approximations with Zero Initial Deceleration}
+
+Real crash test pulses have zero deceleration at time zero, but the previous approximations (ASW, ESW, TESW) assume non-zero initial deceleration.
+
+While this simplification usually has little effect on overall vehicle response, it can cause errors when evaluating:
+
+\begin{itemize}
+    \item g-force
+    \item energy absorption
+    \item deceleration vs. crush relationships
+\end{itemize}
+
+
+Therefore, more realistic pulse models are needed that start from zero deceleration. 
+
+The main methods introduced are:
+
+\begin{itemize}
+    \item Fourier Equivalent Wave (FEW)
+    \item Trapezoidal Wave Approximation (TWA)
+    \item Bi-Slope Approximation (BSA)
+    \item Harmonic pulses (halfsine and haversine) 
+
+\end{itemize}
+
+\subsubsection{Fourier Equivalent Wave (FEW)}
+
+Approximates a crash pulse using a sum of sine waves (harmonics).
+
+According to Fourier theory, any waveform can be represented as a combination of sine waves. 
+
+Crash Pulse -- a fundamental frequency plus multiple higher-order harmonics
+
+\begin{equation}
+    A(t) = \sum_i^n a_i \sin{(i\omega t)}
+\end{equation}
+\begin{equation}
+    a_i = \frac{2t_k}{(i\pi)^2} \sum_{j=i}^k m_j \left[\sin{\left(\frac{i \pi t_j}{t_k}\right)}-\sin{\left(\frac{i\pi t_{j-1}}{t_k}\right)}\right]
+\end{equation}
+\begin{equation}
+    m_j = \frac{A_j-A_{j-1}}{t_j - t_{j-1}}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(A(t)\) -- acceleration at \(t\)
+    \item \(a_i\) -- ith coefficient of FEW
+    \item \(\omega = 2\pi f= \frac{\pi}{t_k}\) -- natural angular frequency
+    \item \(t_k\) -- crush pulse duration
+    \item \(T=2t_k\) -- period
+    \item \(f=1/T\) -- fundamental freuqncy
+\end{itemize}
+
+The FEW coefficients can be adjusted so the approximation satisfies crash test boundary conditions, such as:
+
+
+\begin{itemize}
+    \item displacement at time of dynamic crush
+
+    \item velocity at dynamic crush
+
+    \item separation velocity
+
+    \item centroid displacement
+
+    \item static crush 
+
+\end{itemize}
+
+This adjustment process is called sensitivity analysis.
+
+\subsubsection{Trapezoidal Wave Approximation (TWA)}
+
+The TWA starts with zero deceleration, then:
+
+\begin{itemize}
+    \item deceleration increases linearly to a constant value
+    \item remains constant until maximum crush occurs.
+\end{itemize}
+
+
+The pulse shape therefore looks like a trapezoid.
+
+\begin{equation}
+    a = \begin{cases}
+            et = \frac{A}{T_1}t & 0<t<T_1\\
+            eT_1 = A & T_1 < t  < T_m\\
+            
+        \end{cases}
+\end{equation}
+
+\begin{equation}
+    v = \begin{cases}
+            v_0 + \frac{e}{2} t^2 & 0<t<T_1\\
+            v_0 + \frac{A}{2}T_1^2+A(t-T_1) 
+            
+            & T_1 < t  < T_m\\
+            
+        \end{cases}
+\end{equation}
+
+
+\begin{equation}
+    d = \begin{cases}
+            v_0 t + \frac{e}{6} t^3 & 0<t<T_1\\
+
+            v_0 T_1 + \frac{e}{6} T_1^3+\left[v_0+\frac{A}{2}T_1^2-AT_1\right](t-T_1) + \frac{A}{2} (t-T_1)^2
+            
+            & T_1 < t  < T_m\\
+            
+        \end{cases}
+\end{equation}
+
+
+
+Boundary Conditions Used:
+\begin{itemize}
+    \item Velocity at \(T_m\) (time of dynamic crush)=0
+    \item Displacement at \(T_m\) = test dynamic crush
+\end{itemize}
+
+TWA is useful when the early portion of the crash pulse must be accurately represented, such as structural deformation and air-bag sensor response.
+
+\subsubsection{Bi-Slope Approximation (BSA)}
+
+similar to TWA but uses two line segments with different slopes instead of a ramp followed by constant deceleration.
+
+Thus the deceleration:
+\begin{itemize}
+    \item increases with slope e
+
+    \item then continues with slope f.
+\end{itemize}
+
+    \begin{equation}
+    a = \begin{cases}
+            et = \frac{A}{T_1}t & 0<t<T_1\\
+            eT_1+ft = A+\frac{B}{T_m-T_1}t & T_1 < t  < T_m\\
+            
+        \end{cases}
+\end{equation}
+\begin{equation}
+    v = \begin{cases}
+            v_0 + \frac{e}{2} t^2 
+
+            
+            & 0<t<T_1\\
+            
+            v_0 + \frac{e}{2} T_1^2 + eT_1 (t-T_1) + \frac{f}{2} (t-T_1)^2
+            
+            & T_1 < t  < T_m\\
+            
+        \end{cases}
+\end{equation}
+\begin{equation}
+    v = \begin{cases}
+            v_0 t + \frac{e}{6} t^3
+            
+            & 0<t<T_1
+            
+            \\
+            
+            v_0T_1 + \frac{e}{6}T_1^3+\left[v_0-\frac{e}{2}T_1^2+\frac{f}{2}T_1^2\right]*(t-T_1) + \left[\frac{e}{2}-\frac{f}{2}\right]T_1 (t-T_1)^2 + \frac{f}{6}(t-T_1)^3& 
+            
+            T_1 < t  < T_m\\
+            
+        \end{cases}
+\end{equation}
+
+
+
+
+\subsubsection{Harmonic Pulses}
+
+Halfsine pulse
+
+\begin{itemize}
+    \item Based on sine wave behavior
+
+    \item Starts and ends at zero
+
+    \item Often closely matches vehicle crash responses. 
+\end{itemize}
+
+    \begin{equation}
+    a(t) = A \sin{\left(\frac{\pi t}{t_m}\right)}
+\end{equation}
+\begin{equation}
+    v(t) = v_0 - \frac{At_m}{\pi}\left(1-\cos{\left(\frac{\pi t}{t_m}\right)}\right)
+\end{equation}
+\begin{equation}
+    x(t) = v_0 t - \frac{A t_m^2}{\pi ^2}\left[\pi t_m \sin{\left(\frac{\pi t}{t_m}\right)}+\cos{\left(\frac{\pi t}{t_m }\right)-1}\right]
+\end{equation}
+
+Haversine pulse
+
+\begin{itemize}
+    \item Similar harmonic shape
+
+    \item Also begins at zero deceleration
+
+    \item Used for comparison with halfsine pulses. 
+\end{itemize}
+
+    \begin{equation}
+    a(t) = \frac{A}{2}\left[1-\cos{\left(\frac{2\pi t}{t_m}\right)}\right]
+\end{equation}
+
+\begin{equation}
+    v(t) = v_0 - \frac{A}{2}\left[t-\frac{t_m}{2\pi} \sin{\left(\frac{2\pi t}{t_m}\right)}\right]
+\end{equation}
+\begin{equation}
+    x(t) = v_0 t -\frac{A}{4}t^2-\frac{A t_m^2}{8 \pi ^2}\left[\cos{\left(\frac{2\pi t}{t_m}\right)}-1\right]
+\end{equation}
+
+
+Both pulses are useful because their shape matches real crash pulse behavior at impact start.
+
+Studies show the halfsine pulse often approximates velocity and displacement responses better than the haversine pulse. 
+

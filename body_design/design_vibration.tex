@@ -1,0 +1,749 @@
+\section{Design for Vibration}
+
+Body structure is a resonant system with infinite natural frequencies
+
+If resonances occur at wrong frequencies, objectionable or destructive vibration levels result
+
+Design perspective: where to place body structure resonances for satisfactory vibration performance
+
+Early design stages focus on avoiding large amplitudes rather than precise amplitude estimation
+
+
+\subsection{First-Order Vibration Modeling}
+
+ Assume well-designed vehicle has uncoupled vibration (source frequency doesn't coincide with path resonance)
+
+Model as independent single-degree-of-freedom (SDOF) oscillators with non-coincident natural frequencies
+
+\begin{example}[First-order vibration model of steering column]
+    Steering column mounting structure designed for static stiffness: 200 N/mm vertical stiffness at steering wheel
+
+    Mass: 5 kg, behaves as SDOF oscillator
+
+    Natural frequency calculation:
+
+    \[
+            \omega_n = \sqrt{\frac{k}{m}} = \sqrt{\frac{(200 \, \text{N/mm})(1000 \, \text{mm/m})}{5 \, \text{kg}}} = 200 \, \text{rad/sec}
+    \]
+
+    In Hz: 
+        \[
+            f_n = \frac{\omega_n}{2\pi} = 31.8 \, \text{Hz}
+        \]
+
+    Goodness depends on coincidence with forcing frequency and driver perception
+\end{example}
+
+
+\begin{example}[First-order model of vibration source]
+    Four-cylinder engine in transverse front-wheel-drive configuration with automatic transmission
+    
+    Torque pulses occur at crankshaft: once every two revolutions per cylinder for four-stroke engine
+    
+    Torque pulse excitation frequency:
+
+        \[
+            \Omega = (4 \, \text{cylinders}) \left(\frac{1 \, \text{pulse}}{2 \, \text{rev}}\right) \left(\frac{N \, \text{rev}}{\text{min}}\right) \left(\frac{1 \, \text{min}}{60 \, \text{sec}}\right) = \frac{N}{30} \, \text{Hz}
+        \]
+    At idle speed \(N=700 rev/min: \Omega = 23.3 Hz\)
+    
+    
+    No coincidence with steering column resonance (31.8 Hz) \(\rightarrow\) no troublesome vibration
+    
+\end{example}
+
+\begin{example}[Coupled resonance]
+
+
+Addition of Air Cushion Restraint System (ACRS) adds 4.5 kg mass to steering wheel
+
+
+    New total mass: 9.5 kg
+    New natural frequency:
+        \[
+            \omega_n = \sqrt{\frac{(200 \, \text{N/mm})(1000 \, \text{mm/m})}{9.5 \, \text{kg}}} = 145 \, \text{rad/sec}
+        \]
+        \[
+            f_n = 23.1 \, \text{Hz}
+        \]
+     Now coincides with engine torque pulse excitation frequency (23.3 Hz) \(\rightarrow\) large steering column vibration
+    
+    Static behavior unaffected, only dynamic vibration problem
+    
+\end{example}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/source_path_int.png}
+    \caption{Source-path interaction showing resonance shift with added mass\cite{malen_fundamentals_2011}}
+    \label{fig:source_path_int}
+\end{figure}
+
+\subsection{Source-Path-Receiver Model of Vibration Systems}
+
+System consists of: Source \(\rightarrow\) Path \(\rightarrow\) Receiver
+
+\begin{itemize}
+    \item Source -- vibration energy (engine torque pulses)
+
+    \item Path -- series of subsystems (steering column with ACRS) 
+
+    \item Receiver -- determines vibration acceptability (driver's hands)
+\end{itemize}
+
+General vibration model:
+\begin{equation}
+    F(\omega) \cdot P(\omega) = X(\omega)
+\end{equation}
+where:
+\begin{itemize}
+    \item \(F(\omega)\) = Source amplitude
+    \item \(P(\omega)\) = Path transfer function [response per unit input]
+    \item \(X(\omega)\) = Response amplitude sensed by receiver
+\end{itemize}
+
+For multiple subsystems in path:
+\begin{equation}
+    F(\omega) \cdot T(\omega) \cdot P(\omega) = X(\omega)
+\end{equation}
+where:
+\begin{itemize}
+    \item \(T(\omega)\) = Isolation characteristic of subsystem
+    \item \(F_T(\omega)\) = Force transmitted through subsystem
+\end{itemize}
+
+
+
+
+\begin{table}[H]
+    \centering
+    \caption{Four Automobile Vibration Systems}
+    \label{tab:7-1}
+    \begin{tabularx}{\TableLargeWidth}{@{}lYZ{3cm}Z{3cm}Y@{}}
+        \toprule
+        System & Source \(F(\omega)\) & Isolator \(T(\omega)\) & Force into Body \(F_T(\omega)\) & Body Response \(X(\omega)\) \\
+        \midrule
+        1 & Powertrain unbalance force & Mounted powertrain & Force through engine mounts & Deflection at seat, steering column \TableRowSpace
+        2 & Force at suspension spindle & Suspension & Force through shock absorber and ride spring & Deflection at seat, steering column \TableRowSpace
+        3 & Road deflection at tire patch & Suspension & Force through shock absorber and ride spring & Deflection at seat, steering column \TableRowSpace
+        4 & High frequency chassis deflections & Chassis links with end bushings & Body panel vibrations & Interior sound pressure \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Automobile Vibration Spectrum}
+
+Below 10 Hz: Body structure acts as rigid body
+
+10-100 Hz: Primary bending and torsion resonances - most critical for body structure design
+
+Above 100 Hz: Body vibration behavior more localized, influenced by structural details
+
+Primary design focus: 10-100 Hz range where overall body architecture determines behavior
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/veh_vib_spec.png}
+    \caption{Vehicle vibration spectrum showing frequency ranges and human perception\cite{malen_fundamentals_2011}}
+    \label{fig:veh_vib_spec}
+\end{figure}
+
+\subsection{Human Response to Vibration}
+
+Objective: Create acceptable vibration environment for passengers
+
+Human preference data relates vertical seat vibration level to comfort
+
+Janeway curve describes boundary of acceptable vibration amplitude
+
+Iso-comfort curves are U-shaped with least tolerance in 6-20 Hz range
+
+Data provides guidance for acceptable vibration levels in design
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/vib_lim.png}
+    \caption{Comparison of recommended vibration limits (Courtesy of SAE International)\cite{malen_fundamentals_2011}}
+    \label{fig:vib_lim}
+\end{figure}
+
+\subsection{Frequency Response of a Single-Degree-of-Freedom System}
+
+\begin{example}[Powertrain mounted on engine mounts with vertical sinusoidal force applied]
+
+    Sinusoidal forcing function: \(f(t) = F \sin(\omega t)\)
+    
+    Sinusoidal displacement response: \(x(t) = X \sin(\omega t)\)
+    
+\end{example}
+
+
+Equation of motion for SDOF system
+\begin{equation}
+    m \frac{d^2 x(t)}{dt^2} + kx(t) = F \sin(\omega t)
+\end{equation}
+
+Steady-state response:
+\begin{equation}
+    \frac{X}{F} = \frac{1}{k - m\omega^2}
+\end{equation}
+
+Natural frequency:
+\begin{equation}
+    \omega_n^2 = \frac{k}{m}
+\end{equation}
+
+Transfer function:
+\begin{equation}
+    \frac{X}{F} = \frac{1/k}{1 - (\omega/\omega_n)^2} = P(\omega)
+\end{equation}
+
+
+\begin{example}[Mounted powertrain vertical bounce]
+     Mass: 100 kg, Combined mount vertical stiffness: 600 N/mm
+     Natural frequency:
+        \[
+            \omega_n = \sqrt{\frac{(600 \, \text{N/mm})(1000 \, \text{mm/m})}{100 \, \text{kg}}} = 77.46 \, \text{rad/sec}
+        \]
+        \[
+            f_n = 12.33 \, \text{Hz}
+        \]
+     At \(15 Hz\) with \(500 N\) force: deflection amplitude = \(-1.738 \times 10^{-3} m\) (\(180^\circ \) out of phase)
+     Dynamic deflection greater than static deflection (\(0.833 \times 10^{-3} m\))
+\end{example}
+
+
+\begin{derivation}[Relation of Vibration Amplitudes]
+
+\begin{equation*}
+    \begin{array}{c}
+         \text{Displacement: } x(t) = X \sin(\omega t)\\
+         \text{Velocity: } v(t) = X\omega \cos(\omega t)\\
+         \text{Acceleration: } a(t) = -X\omega^2 \sin(\omega t)\\
+    \end{array}
+\end{equation*} 
+
+
+Amplitude relationships:
+
+\begin{equation*}
+    \begin{array}{c}
+         \text{Displacement Amplitude: } X\\
+         \text{Velocity Amplitude: } X\omega\\
+         \text{Acceleration Amplitude: } X\omega^2\\
+    \end{array}
+\end{equation*}
+
+
+Regions of Vibration Behavior
+
+\begin{itemize}
+    \item \(\omega \ll \omega_n\): stiffness-dominated response, \(F \approx kX\), \(|X/F| = 1/k\)
+    \item \(\omega \gg \omega_n\): inertia-dominated response, \(F \approx m\omega^2 X\), \(|X/F| = 1/(m\omega^2)\)
+    \item \(\omega \approx \omega_n\): resonance, with amplitude limited by damping
+\end{itemize}
+
+Amplitude at Resonance
+
+\begin{itemize}
+    \item Viscous damping: \(F_D = C\dot{x}\), \(\zeta = \frac{C}{2\sqrt{km}}\)
+    \item Structural damping: \(|F_D| = \eta kX\)
+\end{itemize}
+
+Resonant response:
+\begin{equation}
+\left| \frac{X}{F_D} \right|_{\omega_n} = \frac{1}{2\zeta k} = \frac{1}{\eta k}
+\end{equation}
+
+with the relation:
+\begin{equation}
+\eta = 2\zeta
+\end{equation}
+
+Damping from half-power bandwidth:
+\begin{equation}
+\eta = \frac{\Delta \omega}{\omega_n}
+\end{equation}
+\end{derivation}
+
+ Transfer function as log-log plot
+ 
+\begin{itemize}
+    \item Multiplication in source-path-receiver model becomes addition on log-log plots
+    \item Useful for visualizing frequency response characteristics
+\end{itemize}
+
+\subsection{SDOF Models of Vehicle Vibration Systems}
+
+Using model: \(F(\omega) \cdot T(\omega) \cdot P(\omega) = X(\omega)\)
+
+Powertrain path: Reciprocating unbalance
+
+\begin{table}[H]
+    \centering
+    \caption{Powertrain Path Vibration System}
+    \label{tab:7-2}
+    \begin{tabularx}{\FigureLargeWidth}{
+    @{}YYZ{3.5cm}Z{3.5cm}Z{3.5cm}@{}}
+        \toprule
+        Source \(F(\omega)\) & Isolator \(T(\omega)\) & Force into Body \(F_T(\omega)\) & Body Structure \(P(\omega)\) & Body Deflection \(X(\omega)\) \\
+        \midrule
+        Powertrain unbalance force & Mounted powertrain & Force through engine mounts & Body structure & Deflection at seat, steering column \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{itemize}
+    \item Reciprocating elements (piston and connecting rod) impose forces on crankshaft
+    \item Single cylinder oscillating force:
+        \begin{equation}
+            f(t) = \left[ mr\Omega^2 \frac{r}{l} \right] \sin(2\Omega t)
+        \end{equation}
+    \item Occurs at twice engine speed due to piston kinematics
+    \item Amplitude increases with square of engine speed
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \caption{Unbalance Forcing Function for Multiple Cylinder Engines}
+    \label{tab:7-17}
+    \begin{tabularx}{\FigureMediumWidth}{@{}Z{2cm}Z{4cm}Y@{}}
+        \toprule
+        Engine Type & Excitation Amplitude (2× engine speed) & Balance Strategy \\
+        \midrule
+        In-line 4 & \(\displaystyle F_{\text{VERTICAL}} = 4mr\frac{r}{l}\Omega^2\) & Dual counter-rotating balance shafts \\
+        V6 & \(\displaystyle M_{\text{ROLL}} = \frac{3}{2}mr\frac{r}{l}\Omega^2 a\) & Crankshaft counter weights \\
+        V8 & None & Crankshaft counter weights \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Transmitted force through engine mounts:
+\begin{equation}
+    \frac{F_T}{F} = \frac{1}{1 - (\omega/\omega_n)^2} = T(\omega)
+\end{equation}
+
+Isolation begins when:
+\begin{equation}
+    \omega > \omega_n \sqrt{2}
+\end{equation}
+
+With damping:
+\begin{equation}
+    \left| \frac{F_T}{F} \right| = \frac{\sqrt{1 + \eta^2}}{\sqrt{[1 - (\omega/\omega_n)^2]^2 + \eta^2}}
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/tf_pt_log.png}
+    \caption{Transfer function model of powertrain using log-log plots\cite{malen_fundamentals_2011}}
+    \label{fig:tf_pt_log}
+\end{figure}
+
+Suspension path: Load at spindle
+
+\begin{table}[H]
+    \centering
+    \caption{Suspension Path Vibration System: Load at Spindle}
+    \label{tab:7-3}
+    \begin{tabularx}{\TableLargeWidth}{@{}YYZ{3.5cm}Z{3.5cm}Z{3.5cm}@{}}
+        \toprule
+        Source \(F(\omega)\) & Isolator \(T(\omega)\) & Force into Body \(F_T(\omega)\) & Body Structure \(P(\omega)\) & Body Deflection \(X(\omega)\) \\
+        \midrule
+        Force at suspension spindle & Suspension & Force through shock absorber and ride spring & Body structure & Deflection at seat, steering column \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{itemize}
+    \item Sources: Wheel unbalance, tire radial force variation
+    \item Wheel unbalance force:
+        \begin{equation}
+            f(t) = mr\omega^2 \sin(\omega t)
+        \end{equation}
+    \item Tire radial force variation:
+        \begin{equation}
+            f(t) = F_n \sin(n\omega t), \quad n = 1, 2, 3, \ldots
+        \end{equation}
+\end{itemize}
+
+Suspension model as SDOF system:
+\begin{equation}
+    \frac{X_1}{F} = \frac{1/(k_1 + k_2)}{\sqrt{[1 - (\omega/\omega_n)^2]^2 + [C\omega/(k_1 + k_2)]^2}}
+\end{equation}
+
+Wheel hop frequency:
+\begin{equation}
+    \omega_n = \sqrt{\frac{k_1 + k_2}{m}}
+\end{equation}
+
+Force transmitted to body:
+\begin{equation}
+    \left| \frac{F_T}{F} \right| = \frac{(k_2/(k_1 + k_2)) \sqrt{1 + (C\omega/k_2)^2}}{\sqrt{[1 - (\omega/\omega_n)^2]^2 + [C\omega/(k_1 + k_2)]^2}}
+\end{equation}
+
+Suspension path: Deflection at tire patch
+
+\renewcommand{\arraystretch}{\TableRowStretch}
+\begin{table}[H]
+    \centering
+    \caption{Suspension Path Vibration System: Road Input}
+    \label{tab:7-4}
+    \begin{tabularx}{\FigureLargeWidth}{@{}YYZ{3.5cm}Z{3.5cm}Z{3.5cm}@{}}
+        \toprule
+        Source \(F(\omega)\) & Isolator \(T(\omega)\) & Force into Body \(F_T(\omega)\) & Body Structure \(P(\omega)\) & Body Deflection \(X(\omega)\) \\
+        \midrule
+        Road deflection at tire patch & Suspension & Force through shock absorber and ride spring & Body structure & Deflection at seat, steering column \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Road Power Spectral Density (PSD):
+\begin{equation}
+    G(\nu) = G_0 \left( \frac{\nu}{\nu_0} \right)^{-2}
+\end{equation}
+where:
+\begin{itemize}
+    \item \(G\) = Power Spectral Density [(m²)/(cycle/m)]
+    \item \(\nu\) = Wave number (cycle/m)
+    \item \(G_0\) = \(1.35 \times 10^{-4}\) (Rough Roads), \(1.35 \times 10^{-5}\) (Smooth Roads) \(m^x\)
+    \item \(\nu_0\) = 0.015 (Bituminous), 0.0061 (Concrete) cycle/m
+\end{itemize}
+
+Temporal frequency:
+\begin{equation}
+    f(\text{Hz}) = \nu (\text{cycle/m}) \cdot V (\text{m/sec})
+\end{equation}
+
+Spindle deflection for unit tire patch displacement:
+\begin{equation}
+    \left| \frac{X_1}{X_2} \right| = \frac{k_1/(k_1 + k_2)}{\sqrt{[1 - (\omega/\omega_n)^2]^2 + [C\omega/(k_1 + k_2)]^2}}
+\end{equation}
+
+Force transmitted to body:
+\begin{equation}
+    \left| \frac{F_T}{X_2} \right| = \frac{(k_1 k_2/(k_1 + k_2)) \sqrt{1 + (C\omega/k_2)^2}}{\sqrt{[1 - (\omega/\omega_n)^2]^2 + [C\omega/(k_1 + k_2)]^2}}
+\end{equation}
+
+\subsection{Strategies for Design for Vibration}
+
+\begin{table}[H]
+    \centering
+    \caption{Design for Vibration Strategies}
+    \label{tab:7-5}
+    \begin{tabularx}{\FigureMediumWidth}{@{}Z{2.5cm}X@{}}
+        \toprule
+        Strategy & Examples \\ \midrule
+
+        Reduce amplitude of vibration source &
+        \parbox{\linewidth}{
+        Minimize reciprocating mass in engine\\
+        Add balance shafts to in-line 4 cylinder engine\\
+        Balance tires\\
+        High quality tires with low radial force variation\\
+        Minimize shock absorber forces using linkage ratio $\sim 1$
+        } \TableRowSpace
+
+        Block flow of vibration energy using isolators in path &
+        \parbox{\linewidth}{
+        Mounted powertrain as isolator\\
+        Suspension as isolator\\
+        Rubber bushings in chassis links at acoustic frequencies
+        } \TableRowSpace
+
+        Detune resonances in system &
+        \parbox{\linewidth}{
+        Position body primary bending and torsion resonances to avoid peaks in vibration sources\\
+        Take advantage of isolation of mounted powertrain and suspension
+        } \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Mode map of vehicle vibratory systems}
+
+Important strategy: detune body resonances from sources and responders
+
+Desirable structural resonance band: 22-25 Hz
+
+Falls in isolation region of suspension and mounted powertrain
+
+Below resonances of downstream paths
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{body_design/Figures_body/nvmm.png}
+    \caption{Noise and vibration mode map showing desirable frequency ranges\cite{malen_fundamentals_2011}}
+    \label{fig:nvmm}
+\end{figure}
+
+\subsection{Body Structure Vibration Testing}
+
+Evaluate vibration behavior by test to determine transfer function \(P(\omega)\) and mode shapes
+
+Body shell suspended on soft springs (inner tubes or elastic cords) to isolate rigid body modes (<3 Hz)
+
+Electromagnetic or hydraulic shaker attached at stiff location (e.g., front bumper attachment)
+
+Force transducer and quill used to apply force without constraining side loads
+
+Accelerometer measures driving point frequency response
+
+Randomly varying force applied, Fourier Transform of input/output signals
+
+Mode shape determination:
+\begin{itemize}
+    \item Hold forcing frequency fixed at resonance
+    \item Move accelerometer about structure and record amplitude at each location
+    \item Plot amplitude vs. location to get mode shape \(\phi\)
+    \item Identify nodal points (no deflection) and anti-nodes (maximum deflection)
+    \item All points move in-phase or 180° out-of-phase with driving point
+\end{itemize}
+
+\subsection{Modeling the Body Structure Resonant Behavior}
+
+ Continuous structure with infinite resonant modes
+ 
+ Modal density increases with frequency
+
+10-150 Hz: Individual modes characterized using modal model
+
+Above 1000 Hz: High modal density, statistical approach more appropriate
+
+Modal model
+
+\begin{itemize}
+    \item Behavior around structural resonance \(\omega_n\) viewed as SDOF system
+    \item Modal force: \(F_{MODAL} = F_{PHYSICAL} \phi_{INPUT}\)
+    \item Physical deflection: \(X_{PHYSICAL} = X_{MODAL} \phi_{OUTPUT}\)
+    \item Transfer function:
+        \begin{equation}
+            \frac{X_{OUTPUT}}{F_{INPUT}} = \frac{\phi_{OUTPUT} \phi_{INPUT} / k_{MODAL}}{\sqrt{[1 - (\omega/\omega_n)^2]^2 + \eta^2}}
+        \end{equation}
+    \item Parameters: \(\omega_n\), \(m_{MODAL}\), \(k_{MODAL}\), \(\eta\), \(\phi_{INPUT}\), \(\phi_{OUTPUT}\)
+\end{itemize}
+
+\begin{example}[Effect of mass placement on structural resonance ]
+
+    Goal: Place primary body resonances in 22-25 Hz range
+    
+    Battery location options: front corner, dash, trunk
+    
+    Effective battery mass: \(m_{EFFECTIVE} = m \phi_i^2\)
+    
+    New natural frequency:
+        \[
+            f_n = \frac{1}{2\pi} \sqrt{\frac{k_{MODAL}}{m_{MODAL} + \phi_i^2 m}}
+        \]
+    
+    Front corner (\(\phi = 0.95\)): 45.63 Hz
+    
+    Dash (\(\phi = -0.20\)): 46.93 Hz  
+    
+    Trunk floor (\(\phi = 0.15\)): 46.96 Hz
+    
+    Demonstrates large influence of component location on primary frequency
+    
+\end{example}
+
+
+\subsection{Vibration at Frequencies Above the Primary Structure Modes}
+
+\begin{itemize}
+    \item 18-50 Hz: Vibration sensed tactilely
+    \item 50-400 Hz: Vibration sensed acoustically, body response more localized
+    \item Structure-borne panel vibration excites air cavity within vehicle
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \caption{Panel Vibration System}
+    \label{tab:7-6}
+    \begin{tabularx}{\TableMediumWidth}{@{}YYY@{}}
+        \toprule
+        Source \(F(\omega)\) & Body Structure \(P(\omega)\) & Acoustic Deflection \(X(\omega)\) \\
+        \midrule
+        Body panel vibrations & Passenger compartment acoustic resonances & Interior sound pressure \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Body panel vibration
+
+Flat plate vibration:
+\begin{equation}
+    \frac{\partial^4 w}{\partial x^4} + 2 \frac{\partial^4 w}{\partial x^2 \partial y^2} + \frac{\partial^4 w}{\partial y^4} + \frac{q}{D} = 0
+\end{equation}
+where:
+\begin{itemize}
+    \item \(w(x,y)\) = Normal deflection of plate
+    \item \(D = \frac{Et^3}{12(1-\mu^2)}\) = Plate stiffness
+    \item \(q(x,y)\) = Normal load per unit area
+\end{itemize}
+
+Assumed deformation for simply supported plate:
+\begin{equation}
+    w = A_{m,n} \left( \sin \frac{n\pi}{a} x \right) \left( \sin \frac{m\pi}{b} y \right) \sin \omega t
+\end{equation}
+
+Resonant frequencies:
+\begin{equation}
+    \omega_{m,n} = \pi^2 \sqrt{\frac{D}{m''}} \left[ \left( \frac{n}{a} \right)^2 + \left( \frac{m}{b} \right)^2 \right]
+\end{equation}
+
+Formed panel frequency increase:
+\begin{equation}
+    \frac{f_{FORMED}}{f_{FLAT}} = C \sqrt{\frac{H_c}{t}}
+\end{equation}
+where C = 1.25 for crown, C = 1 for ribbed panel
+
+ Acoustic cavity resonance 
+
+Passenger compartment acts like organ pipe:
+\begin{equation}
+    f_n \lambda = c
+\end{equation}
+where \(c \approx 330 m/sec\) (speed of sound)
+
+Standing wavelength:
+\begin{equation}
+    \lambda = \frac{2L}{n}, \quad n = 1, 2, 3, \ldots
+\end{equation}
+
+Resonant frequencies:
+\begin{equation}
+    f_n = c \left( \frac{n}{2L} \right)
+\end{equation}
+
+\begin{itemize}
+    \item Pressure mode shape: \(\cos(n\pi x/L)\)
+    \item Velocity mode shape: \(\sin(n\pi x/L)\)
+    \item Pressure anti-nodes at ends for n=1, nodes at midpoint
+    \item Panels near velocity anti-nodes strongly excite cavity resonance
+\end{itemize}
+
+Vibration isolation through elastomeric elements
+
+\renewcommand{\arraystretch}{\TableRowStretch}
+\begin{table}[H]
+    \centering
+    \caption{Suspension Element Noise Path Vibration System}
+    \label{tab:7-7}
+    \begin{tabularx}{\FigureLargeWidth}{@{}YYZ{3.5cm}Z{3.5cm}Z{3.5cm}@{}}
+        \toprule
+        Source \(F(\omega)\) & \(T(\omega)\) & \(F_T(\omega)\) & \(P(\omega)\) & \(X(\omega)\) \\
+        \midrule
+         High-frequency chassis deflections & Chassis links with end bushings & \parbox[t]{\linewidth}{Body panel vibrations} & \parbox[t]{\linewidth}{\centering Passenger compartment acoustic resonances} & \parbox[t]{\linewidth}{\centering Interior sound pressure} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{derivation}
+    
+
+Bushing behavior:
+\begin{equation}
+    F = k^* X = (k + i\eta k)X
+\end{equation}
+
+Transmitted force for suspension link:
+\begin{equation}
+    \frac{F_T}{X} = \frac{k_{B1}^* k_{B2}^* / (k_{B1}^* + k_{B2}^*)}{1 - \omega^2 m / (k_{B1}^* + k_{B2}^*)}
+\end{equation}
+
+Static stiffness:
+\begin{equation}
+    \left. \frac{F_T}{X} \right|_{\omega=0} = \frac{k_{B1} k_{B2}}{k_{B1} + k_{B2}}
+\end{equation}
+
+Natural frequency:
+\begin{equation}
+    \omega_n = \sqrt{\frac{k_{B1} + k_{B2}}{m}}
+\end{equation}
+
+Force transmitted with damping:
+\begin{equation}
+    \left| \frac{F_T}{X} \right| = \frac{k_{B1} k_{B2} / (k_{B1} + k_{B2}) \sqrt{1 + \eta^4}}{\sqrt{[1 - (\omega/\omega_n)^2]^2 + \eta^2}}
+\end{equation}
+
+Local stiffness effect on vibration isolators
+
+Bushing attached to flexible structure with local stiffness \(K_L\):
+\begin{equation}
+    \frac{F}{X} \approx \frac{k_B}{1 + k_B/K_L} + i \frac{\eta k_B}{(1 + k_B/K_L)^2}
+\end{equation}
+
+\begin{itemize}
+    \item Stiffness portion reduced by factor: \(1/(1 + k_B/K_L)\)
+    \item Damping portion reduced by factor: \(1/(1 + k_B/K_L)^2\)
+    \item Damping qualities reduced more than stiffness
+    \item Local stiffness \(K_L\) should be \(\geq 5\times\) bushing stiffness \(k_B\) for 70\% bushing damping effectiveness
+\end{itemize}
+\end{derivation}
+
+\subsection{Use of Rotating Phasors to Solve Damped Vibration Problems}
+
+ Represent sinusoidal functions as rotating phasors: \(x(t) = Xe^{i\omega t}\)
+
+Complex amplitude: \(X^* = X_{Re} + iX_{Im}\)
+
+Phase angle: \(\theta = \tan^{-1}(X_{Im}/X_{Re})\)
+
+Convert differential equations to algebraic:
+        \begin{itemize}
+            \item \(x(t) \rightarrow X\)
+            \item \(\frac{dx(t)}{dt} \rightarrow i\omega X\)
+            \item \(\frac{d^2x(t)}{dt^2} \rightarrow -\omega^2 X\)
+            \item \(f(t) \rightarrow F\)
+        \end{itemize}
+
+SDOF with viscous damping:
+\begin{equation}
+    \frac{X}{F} = \frac{1}{k + Ci\omega - m\omega^2}
+\end{equation}
+
+SDOF with structural damping:
+\begin{equation}
+    \frac{X}{F} = \frac{1}{k + i\eta k - m\omega^2}
+\end{equation}
+
+\subsection{Mechanical Impedance Technique}
+
+Analogy with electrical circuits
+\begin{equation}
+    Z \text{ (Impedance)}= \frac{\text{across variable}}{\text{through variable}}
+\end{equation}
+\begin{equation}
+    Z \text{ (Mechanical Impedance)}= \frac{X}{F}
+\end{equation}
+
+Node equations: forces sum to zero at a point
+
+Loop equations: relative deflections around closed path sum to zero
+\begin{table}[H]
+    \centering
+    \caption{Impedance of Mechanical Elements}
+    \label{tab:7-8}
+    \begin{tabularx}{\FigureMediumWidth}{@{}LY@{}}
+        \toprule
+        Element & Impedance \(Z\) \\
+        \midrule
+        Linear elastic stiffness & \(1/k\) \\
+        Mass & \(1/(-m\omega^2)\) \\
+        Viscous damping & \(1/(i\omega C)\) \\
+        Stiffness with structural damping & \(1/(k + i\eta k)\) \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Impedance rules:
+\begin{equation}
+    Z_{EQ} \text{ (series)}= \frac{Z_1 Z_2}{Z_1 + Z_2}
+\end{equation}
+\begin{equation}
+    Z_{EQ}  \text{ (Parallel)}= Z_1 + Z_2
+\end{equation}
