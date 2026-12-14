@@ -1,0 +1,123 @@
+% ==================================================
+% TikZ style hub  (loaded once from main.tex)
+%
+% RULE for new/updated figures: use shared colors, line widths, arrow tips and
+% dash patterns from these files. Migrate legacy local overrides when editing
+% a figure; preserve intentional domain-specific colors for data and materials.
+% To restyle every figure of a kind, change its style here, once.
+%
+%   tikz_styles.tex     general/neutral styles + line-weight scale  (this file)
+%   tikz_mechanics.tex  statics, dynamics, strength, machine design
+%   Thermo_styles.tex   thermo / heat transfer / fluids components and flows
+%   tikz_circuits.tex   circuits and electronics
+%   tikz_controls.tex   block diagrams, signals, controls
+%   tikz_plots.tex      pgfplots axes and curves (all courses)
+%   tikz_elements.tex   reusable element macros (spring, dashpot, wall, vessel, ...)
+%
+% Color roles (colors.tex):  col1 blue   col2 red     col3 orange   col4 dark orange
+%                            col5 green  col6 purple  col7 magenta  colg gray
+% Figure defaults: 11 pt labels, 0.5 mm strokes, consistent Stealth arrowheads.
+% ==================================================
+
+% --------------------------------------------------
+% Figure-wide defaults: these apply to every TikZ picture and pgfplots axis.
+% Keep dimensions in physical units so line weights and arrowheads stay legible
+% when coordinate geometry is scaled.
+% --------------------------------------------------
+\tikzset{
+    every picture/.style = {
+        lw normal,
+        font = \small,
+        > = {Stealth[length = 2mm, width = 1.5mm]},
+    },
+}
+
+% --------------------------------------------------
+% Line-weight scale.  Every picture starts at "lw normal".
+% --------------------------------------------------
+\tikzset{
+    lw hair/.style   = {line width = 0.1mm},
+    lw thin/.style   = {line width = 0.25mm},
+    lw normal/.style = {line width = 0.5mm},
+    lw thick/.style  = {line width = 1mm},
+    lw heavy/.style  = {line width = 2mm},
+}
+
+% --------------------------------------------------
+% Semantic color roles. Use these for physical quantities; categorical data
+% and material/phase identities retain their distinct palette assignments.
+% --------------------------------------------------
+\tikzset{
+    force color/.style        = {col1},
+    reaction color/.style     = {col2},
+    moment color/.style       = {col3},
+    highlight color/.style    = {col4},
+    velocity color/.style     = {col5},
+    acceleration color/.style = {col6},
+    displacement color/.style = {col7},
+    neutral color/.style      = {colg},
+}
+
+% --------------------------------------------------
+% Neutral geometry
+% --------------------------------------------------
+\tikzset{
+    % filled solids: blocks, beams, plates, cross-sections, regions
+    body/.style        = {draw = colg, fill = colg!50},
+    body dark/.style   = {draw = colg, fill = colg!75},
+    body light/.style  = {draw = colg, fill = colg!20},
+    body col1/.style   = {draw = col1, fill = col1!50},
+    body col2/.style   = {draw = col2, fill = col2!50},
+    body col3/.style   = {draw = col3, fill = col3!50},
+    body col4/.style   = {draw = col4, fill = col4!50},
+    body col5/.style   = {draw = col5, fill = col5!50},
+    body col6/.style   = {draw = col6, fill = col6!50},
+    body col7/.style   = {draw = col7, fill = col7!50},
+    body accent/.style = {draw = col1, fill = col1!50},
+    % outline only (no fill)
+    outline/.style      = {draw = colg},
+    outline dark/.style = {draw = black},
+    % ground / fixed hatching
+    ground line/.style  = {draw = black},
+    ground hatch/.style = {draw = black, lw thin},
+    % pins, hinges, joints, points
+    joint/.style        = {draw = black, fill = white},
+    point/.style        = {draw = black, fill = black},
+    % construction / helper geometry
+    construction/.style = {draw = colg, dashed, lw thin},
+    centerline/.style   = {draw = colg, dash pattern = on 6pt off 2pt on 1pt off 2pt, lw thin},
+    hidden line/.style  = {draw = colg, dotted, lw thin},
+    % dimensions and angles
+    dim line/.style     = {<->, colg, lw thin},
+    dim ext/.style      = {colg, lw thin},
+    dim text/.style     = {text = colg!70!black, font = \small},
+    angle arc/.style    = {->, black, lw thin},
+    % coordinate axes drawn in a diagram (not pgfplots)
+    axis line/.style    = {->, black},
+    axis tick/.style    = {black, lw thin},
+    % highlight / cut planes
+    section cut/.style  = {col4, dashed, lw thin},
+    highlight/.style    = {col4},
+    % text on a figure
+    label/.style        = {text = black},
+    label small/.style  = {text = black, font = \footnotesize},
+    label note/.style   = {text = colg!70!black, font = \footnotesize},
+    label micro/.style  = {text = colg!70!black, font = \scriptsize},
+}
+
+% --------------------------------------------------
+% Flowchart blocks (systems-engineering and procedure diagrams).
+% Books must not define these locally; see main.tex rules in README.md.
+% --------------------------------------------------
+\tikzset{
+    process/.style      = {rectangle, minimum width=5.25cm, minimum height=1cm, text centered, draw=black, fill=gray!30},
+    flowdecision/.style = {diamond, minimum width=2cm, text centered, draw=black, inner sep=1, fill=gray!30, aspect=1.5},
+    circleblock/.style  = {circle, draw=black, minimum size=1cm, text centered},
+}
+
+\input{\NotesStyleDir/tikz_mechanics}
+\input{\NotesStyleDir/tikz_circuits}
+\input{\NotesStyleDir/tikz_controls}
+\input{\NotesStyleDir/tikz_plots}
+\input{\NotesStyleDir/tikz_elements}
+\input{\NotesStyleDir/tikz_elements_systems}

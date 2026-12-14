@@ -1,0 +1,55 @@
+% ==================================================
+% Mechanics styles: statics, dynamics, strength of materials, machine design
+%   applied force .......... blue    (col1)
+%   reaction / contact ..... red     (col2)   reactions, normal, friction
+%   moment / couple ........ orange  (col3)
+%   velocity ............... green   (col5)
+%   acceleration ........... purple  (col6)
+%   displacement / path .... magenta (col7)
+%   section cuts, highlight  dark orange (col4)
+% ==================================================
+\tikzset{
+    % ---- forces ----
+    force/.style           = {->, force color, lw normal},
+    force reaction/.style  = {->, reaction color, lw normal},
+    force internal/.style  = {->, force color, lw normal},
+    force resultant/.style = {->, force color, lw thick},
+    force friction/.style  = {->, reaction color, lw normal},
+    force normal/.style    = {->, reaction color, lw normal},
+    force weight/.style    = {->, force color, lw normal},
+    force tension/.style   = {->, force color, lw normal},
+    force component/.style = {->, force color, dashed, lw thin},
+    % ---- moments ----
+    moment/.style          = {->, moment color, lw normal},
+    moment reaction/.style = {->, moment color, lw normal},
+    moment internal/.style = {->, moment color, lw normal},
+    % ---- loads ----
+    dist load/.style       = {->, force color, lw normal},
+    dist load reaction/.style = {->, reaction color, lw normal},
+    % ---- kinematics ----
+    velocity/.style        = {->, velocity color, lw normal},
+    velocity angular/.style = {->, velocity color, lw normal},
+    accel/.style           = {->, acceleration color, lw normal},
+    accel angular/.style   = {->, acceleration color, lw normal},
+    displacement/.style    = {->, displacement color, lw normal},
+    position vector/.style = {->, black},
+    path line/.style       = {col7},
+    unit vector/.style     = {->, black},
+    % ---- members and supports ----
+    member/.style          = {draw = black},
+    member two force/.style = {draw = black},
+    cable/.style           = {draw = black},
+    spring line/.style     = {draw = black},
+    pin/.style             = {draw = black, fill = white},
+    center of mass/.style  = {draw = black, fill = white},
+}
+
+% \distload{start}{end}{n arrows}{arrow vector}   e.g. \distload{(0,1)}{(4,1)}{9}{(0,-1)}
+% Draws n evenly spaced arrows from start..end, each ending on the line.
+\newcommand{\distload}[4]{%
+    \foreach \i in {0,...,\numexpr#3-1\relax}{%
+        \path let \p1=#1, \p2=#2 in coordinate (dl\i) at ($(\p1)!{\i/(#3-1)}!(\p2)$);
+        \draw[dist load] ($(dl\i)+#4$) -- (dl\i);%
+    }%
+    \draw[col1] #1 -- #2;%
+}

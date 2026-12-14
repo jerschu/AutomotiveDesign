@@ -3,7 +3,13 @@
 % All formatting comes from the shared library in ../notes-style
 % (see ../notes-style/README.md).  Only book-specific content lives here.
 % ==================================================
-\def\NotesStyleDir{../notes-style}
+% The shared library normally sits next to this folder (../notes-style).
+% The copy inside this repo (notes-style/) is for Overleaf, which cannot read
+% a folder above the project: main.tex works from GitHub alone.  The parent
+% copy wins when it exists, so the PC build still uses one shared library.
+\IfFileExists{../notes-style/notesstyle.sty}
+  {\def\NotesStyleDir{../notes-style}}
+  {\def\NotesStyleDir{notes-style}}
 \documentclass[12pt]{article}
 \usepackage[glossary,bib]{\NotesStyleDir/notesstyle}
 \addbibresource{sources.bib}

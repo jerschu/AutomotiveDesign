@@ -1,0 +1,48 @@
+% ==================================================
+% <Book title> -- copy this file into a new folder next to the other books.
+% All formatting comes from ../notes-style (see ../notes-style/README.md).
+%
+% This file holds only what is unique to the book:
+%   the cover keys, the glossary entry files, \title/\author, and the part list.
+% No style definitions (colours, \tikzset, lengths) belong here -- add them to
+% the library so every book gets them.
+% ==================================================
+\def\NotesStyleDir{../notes-style}      % path from this main.tex to notes-style
+\documentclass[12pt]{article}
+\usepackage[glossary]{\NotesStyleDir/notesstyle}   % add ,bib when the book cites sources
+
+% \addbibresource{sources.bib}                   % only with the bib option
+\input{glossary}                         % entries only (\CourseGlossaryEntry)
+% \FinalizeCourseGlossaries              % only when glossary.tex uses \CourseGlossaryEntry
+
+\title{\Huge{Book Title}}
+\author{Jeremy Schumacher}
+\date{}
+
+\begin{document}
+
+% Cover page, then the standard title page (drop it with notitlepage).
+%   \BookCover[art=mech]                                         one photo set per book
+%   \BookCover[art=mech|auto|controls, title={...}, subtitle={...}]
+%   \BookCover[title={...}, subtitle={...}]                     type only, no photographs
+\BookCover[title={BOOK TITLE}]
+
+\tableofcontents
+
+% One \part per course or topic.  A part file contains only \part and \input;
+% each leaf file starts with its own \section, so sections are numbered I.1, I.2, ...
+\part{First Course or Topic}
+\section{First Section}
+Text with a \gls{example-term}.
+
+\begin{note}[Key idea]
+Notes use the shared blue box.
+\end{note}
+
+\begin{example}[Worked problem]
+Examples are numbered within sections.
+\end{example}
+
+\printbookbibliography                   % only with the bib option
+\printbookglossary
+\end{document}

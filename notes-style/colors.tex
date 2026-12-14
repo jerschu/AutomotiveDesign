@@ -1,0 +1,26 @@
+% ==================================================
+% Shared colour palette for every book (loaded by notesstyle.sty).
+% Change a colour here once and all three books follow.
+% ==================================================
+\definecolor{col1}{RGB}{96, 158, 224}   % blue
+\definecolor{col2}{RGB}{224, 96, 96}    % red
+\definecolor{col3}{RGB}{224, 169, 96}   % orange
+\definecolor{col4}{RGB}{227, 132, 43}   % dark orange
+\definecolor{col5}{RGB}{119, 224, 96}   % green
+\definecolor{col6}{RGB}{137, 96, 224}   % purple
+\definecolor{col7}{RGB}{224, 96, 224}   % magenta
+\definecolor{colg}{RGB}{150,150,150}    % gray
+
+% Cover page (drawn by \BookCover in cover.tex): warm paper, ink, one accent.
+% The photographs in covers/art/ are duotoned to these two inks by
+% make-covers.py, so they sit on the paper without a second palette.
+\definecolor{coverPaper}{RGB}{243,238,226}
+\definecolor{coverInk}{RGB}{10,26,41}
+\definecolor{coverOxide}{RGB}{176,72,45}
+\definecolor{coverPaperDim}{RGB}{214,205,189}
+
+% Box / listing roles
+\colorlet{col_base}{colg!10}
+\colorlet{col_note}{col1}
+\colorlet{col_ex}{colg}
+\colorlet{col_dev}{col6}

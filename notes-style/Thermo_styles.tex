@@ -1,0 +1,128 @@
+\tikzset{
+    turbine/.style={
+        trapezium, 
+        trapezium left angle=60, 
+        trapezium right angle=60, 
+        draw, 
+        fill=col5!50, 
+        shape border rotate=90, 
+        transform shape, 
+        text centered,
+        minimum width=1.5cm, 
+        minimum height=1cm,
+        append after command={\pgfextra{\draw[fill=col5!50] ([yshift=-0.125cm]\tikzlastnode.east) rectangle ++(0.3cm,0.25cm);}},
+        anchor=center,
+    },
+    boiler/.style={
+        rectangle, 
+        draw, 
+        fill=col2!50, 
+        minimum width=2cm, 
+        minimum height=1cm,
+        anchor=center,
+    },
+    pump/.style={ 
+        magnetic tape, 
+        draw, 
+        fill=col3!20, 
+        minimum size=1cm, 
+        anchor=center,
+        magnetic tape tail=0.35,
+        magnetic tape tail extend=0.125cm,
+    },
+    condenser/.style={
+        rectangle, 
+        draw, 
+        fill=col1!50, 
+        minimum width=2cm, 
+        minimum height=1cm,
+        anchor=center,
+    },
+    compressor/.style={
+        trapezium, 
+        trapezium left angle=60, 
+        trapezium right angle=60, 
+        draw, 
+        fill=col4!50, 
+        shape border rotate=90, 
+        transform shape, 
+        text centered,
+        minimum width=1.5cm, 
+        minimum height=1cm,
+        append after command={\pgfextra{\draw[fill=col4!50] ([yshift=-0.125cm]\tikzlastnode.east) rectangle ++(0.3cm,0.25cm);}},
+        anchor=center,
+    },
+    throttle/.style={
+        text opacity=0,     % 👈 This makes content invisible
+        text=.,
+        rectangle, draw=none,
+        minimum width=1.25cm,
+        minimum height=1.5cm,
+        inner sep=0,
+        path picture={  % Replaced append after command
+            % Top triangle
+            \fill[gray!50] 
+                (path picture bounding box.north west) -- 
+                (path picture bounding box.center) -- 
+                (path picture bounding box.north east) -- cycle;
+            \draw 
+                (path picture bounding box.north west) -- 
+                (path picture bounding box.center) -- 
+                (path picture bounding box.north east);
+            % Bottom triangle
+            \fill[gray!50] 
+                (path picture bounding box.south east) -- 
+                (path picture bounding box.center) -- 
+                (path picture bounding box.south west) -- cycle;
+            \draw 
+                (path picture bounding box.south east) -- 
+                (path picture bounding box.center) -- 
+                (path picture bounding box.south west);
+        },
+        align=right,
+        anchor=center,
+    },
+    arrow/.style={->, lw normal, draw},
+    rarrow/.style={<-, lw normal, draw},
+    co2absorber/.style={
+        rounded rectangle,
+        draw, 
+        fill=col7!50,
+        minimum width=4cm, 
+        minimum height=1.5cm,
+        rotate = 90,
+        anchor=center,
+    },
+    heatExchange/.style={
+        rectangle, 
+        draw, 
+        fill=colg!50, 
+        minimum width=3cm, 
+        minimum height=3cm,
+        anchor=center,
+    },
+  block/.style = {
+    rectangle, draw, text centered, minimum height=1.5em, minimum width=3em
+  },
+  sum/.style = {
+    circle, draw, inner sep=0pt, minimum size=0.5cm, node distance=2cm,
+    path picture={
+      \draw (path picture bounding box.center)++(45:0.25cm) -- ++(225:0.5cm);
+      \draw (path picture bounding box.center)++(135:0.25cm) -- ++(315:0.5cm);
+    }
+  },
+  input/.style = {
+    rectangle, text centered, minimum height=1.5em, minimum width=3em
+  },
+  output/.style = {
+    rectangle, text centered, minimum height=1.5em, minimum width=3em
+  },
+  feedbackArrow/.style = {->, lw normal, draw},
+  arrowflip/.style = {<-, lw normal, draw},
+  decision/.style = {
+    diamond, draw, text badly centered, inner sep=3pt, color=col1, fill=col1!50, text=black, minimum size=2cm
+  },
+  action/.style = {
+    draw, text badly centered, inner sep=3pt, color=col1, fill=col1!50, text=black, minimum width=3cm, minimum height=2cm
+  }
+}

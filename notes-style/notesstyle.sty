@@ -1,0 +1,594 @@
+% ==================================================
+% notesstyle.sty -- the ONE shared style library for every notes book
+%
+%   Engineer_s_Guide/main.tex
+%   Engineers_Guide_return_of_the_engineer/main.tex
+%   AutomotiveDevelopement/main.tex
+%
+% Every book starts with the same three lines (only the relative path differs):
+%
+%   \def\NotesStyleDir{../notes-style}      % path from main.tex to this folder
+%   \documentclass[12pt]{article}
+%   \usepackage{\NotesStyleDir/notesstyle}  % add [glossary] for glossary books
+%
+% Everything that controls how a book LOOKS lives here or in the files this
+% package inputs.  A book's main.tex only keeps book-specific content: the
+% title/cover, \graphicspath, glossary inputs, and the chapter list.
+%
+% Options
+%   glossary   load glossaries-extra, the shared "mystyle" glossary layout and
+%              \CourseGlossaryEntry (combine glossaries from several courses)
+%   nologo     drop the JS logo from the footer
+%   bib        load biblatex (biber backend); the book adds \addbibresource{...}
+%              and \printbookbibliography (build.ps1 runs biber automatically)
+%
+% Files (all in this folder)
+%   colors.tex                palette col1..col7, colg + box roles + cover colours
+%   cover.tex                 \BookCover: the one cover command for every book
+%   tikz_styles.tex           TikZ hub: line weights, semantic colours; inputs
+%                             tikz_mechanics/circuits/controls/plots/elements(_systems)
+%   Thermo_styles.tex         thermo components and flowchart blocks
+%   ELEMENTS.md               catalog of every reusable figure element
+% ==================================================
+
+\providecommand\NotesStyleDir{.}
+
+% Let \input / \usepackage find the files in this folder by bare name.
+\providecommand\input@path{}
+\edef\input@path{{\NotesStyleDir/}\input@path}
+
+\newif\ifnotes@glossary
+\newif\ifnotes@logo \notes@logotrue
+\newif\ifnotes@bib
+\DeclareOption{glossary}{\notes@glossarytrue}
+\DeclareOption{nologo}{\notes@logofalse}
+\DeclareOption{bib}{\notes@bibtrue}
+\ProcessOptions\relax
+
+% --------------------------------------------------
+% Diagram cache (memoize).  Every picture is drawn once, saved as a PDF in
+% main.memo.dir/ and reused until its code (or a .dat file it plots)
+% changes.  build.ps1 extracts the new pictures after each pass; any it
+% hasn't (e.g. a VS Code build) are extracted at the start of the next
+% pass (extract=python, Perl isn't installed).  Off for
+% build.ps1 -Fast and -NoCache (\NotesFast / \NotesNoCache).  Memoize
+% likes to be loaded early, hence here.
+% --------------------------------------------------
+\newif\ifnotes@cache \notes@cachetrue
+\ifdefined\NotesFast    \notes@cachefalse\fi
+\ifdefined\NotesNoCache \notes@cachefalse\fi
+\ifnotes@cache
+    \RequirePackage[extract=python]{memoize}
+    \mmzset{
+        memo dir=main,   % full and quick (main-quick) builds share one cache
+        mkdir command={memoize-extract.py --mkdir},   % Perl isn't installed
+    }
+\fi
+
+% --------------------------------------------------
+% Fonts and encoding
+% --------------------------------------------------
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+
+% --------------------------------------------------
+% Page layout and paragraph spacing
+% --------------------------------------------------
+\RequirePackage{geometry}
+\geometry{left=1in, right=1in, top=1in, bottom=1in}
+\setlength{\headheight}{14.5pt}
+\addtolength{\topmargin}{-2.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\emergencystretch=2em
+\hfuzz=9pt
+
+% --------------------------------------------------
+% Colour, graphics, TikZ and PGF
+% --------------------------------------------------
+\RequirePackage[table]{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{float}
+\RequirePackage{adjustbox}
+\RequirePackage{tikz}
+\RequirePackage{kinematikz}
+\RequirePackage{tikz-3dplot}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{
+    3d, positioning, calc, shapes.geometric, shapes.symbols, shapes.misc,
+    arrows.meta, decorations.pathreplacing, decorations.pathmorphing,
+    decorations.markings, calligraphy, backgrounds, fit, patterns,
+    patterns.meta, fadings, angles, quotes, babel
+}
+\RequirePackage{circuitikz}
+\ctikzset{bipoles/thickness=1.25}
+\RequirePackage{pgf-pie}
+
+% --------------------------------------------------
+% Figure and table width presets (fractions of \linewidth, so they also
+% work inside minipages).  Every \includegraphics, pgfplots axis width and
+% tabularx table uses one of these; change a value here to resize every book.
+% --------------------------------------------------
+\newcommand{\FigureSmallWidth}{0.50\linewidth}
+\newcommand{\FigureMediumWidth}{0.75\linewidth}
+\newcommand{\FigureLargeWidth}{\linewidth}
+\newcommand{\TableSmallWidth}{0.5\linewidth}
+\newcommand{\TableMediumWidth}{0.8\linewidth}
+\newcommand{\TableLargeWidth}{\linewidth}
+
+% Vertical gap between stacked flowchart blocks (process/flowdecision/...)
+\newlength{\DocBlockSpace}
+\setlength{\DocBlockSpace}{0.75em}
+
+% \begin{ScaledTikz}[width][tikz options] ... \end{ScaledTikz}
+% draws a tikzpicture and scales the result to the given width (default \linewidth)
+\newsavebox{\ScaledTikzBox}
+\NewDocumentEnvironment{ScaledTikz}{ O{\linewidth} O{} }{%
+    \begin{lrbox}{\ScaledTikzBox}\begin{tikzpicture}[#2]%
+}{%
+    \end{tikzpicture}\end{lrbox}\resizebox{#1}{!}{\usebox{\ScaledTikzBox}}%
+}
+
+% --------------------------------------------------
+% Math and symbols
+% --------------------------------------------------
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{pifont}   % \ding symbols (check/cross marks)
+\RequirePackage{mathtools}
+\RequirePackage{mathdots}
+% mathdots makes \vdots math-only; keep the kernel's text-mode \vdots working.
+\DeclareRobustCommand\vdots{\ifmmode\MDovdots\else$\MDovdots$\fi}
+\RequirePackage{gensymb}
+\numberwithin{equation}{section}
+
+% --------------------------------------------------
+% Tables
+% --------------------------------------------------
+\RequirePackage{array}
+\RequirePackage{booktabs}
+\RequirePackage{multirow}
+\RequirePackage{longtable}
+% longtable leaves \vsize/\pagegoal inflated by its foot height after a page break; reset them.
+\AddToHook{env/longtable/after}{\ifdim\vsize>\@colht\global\@colroom\@colht\global\vsize\@colht\ifdim\pagegoal<\maxdimen\pagegoal\vsize\fi\fi}
+\RequirePackage{threeparttable}
+\RequirePackage{arydshln}
+\RequirePackage{tabularx}
+\RequirePackage{makecell}
+% arydshln redefines \multicolumn without \long; re-make the same body as \long so
+% cells may contain blank lines (e.g. a tikzpicture spread over paragraphs).
+\expandafter\renewcommand\expandafter\multicolumn\expandafter[\expandafter3\expandafter]%
+  \expandafter{\multicolumn{#1}{#2}{#3}}
+% tabularx column types: Y centred, T left, U right (all stretch); L fixed
+% centred; Z{w} centred at fixed width w, vertically middled.
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{T}{>{\raggedright\arraybackslash}X}
+\newcolumntype{U}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{L}{>{\centering\arraybackslash}c}
+\newcolumntype{Z}[1]{>{\centering\arraybackslash}m{#1}}
+\newcommand{\TableRowStretch}{1.10}
+\newcommand{\TableRowSpace}{\\ \noalign{\vskip 0.5em}}
+\AtBeginEnvironment{tabularx}{\renewcommand{\arraystretch}{\TableRowStretch}}
+
+% --------------------------------------------------
+% Captions, figure/table numbering
+% --------------------------------------------------
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+\renewcommand{\thefigure}{\thesection.\arabic{figure}}
+\renewcommand{\thetable}{\thesection.\arabic{table}}
+\renewcommand{\thesubfigure}{Figure \thefigure.\arabic{subfigure}}
+\captionsetup[subfigure]{labelformat=simple, labelsep=space}
+\captionsetup[figure]{justification=centering, singlelinecheck=false, labelfont=bf, labelsep=colon}
+\captionsetup[table]{justification=centering, singlelinecheck=false, labelfont=bf, labelsep=colon}
+% Figures and tables stay exactly where they are written.
+\floatplacement{figure}{H}
+\floatplacement{table}{H}
+
+% --------------------------------------------------
+% Misc packages
+% --------------------------------------------------
+\RequirePackage{etoolbox}
+\RequirePackage{enumitem}
+\RequirePackage{chemfig}
+\RequirePackage[version=4]{mhchem}
+\RequirePackage{xparse}
+\RequirePackage{pdflscape}
+\RequirePackage[normalem]{ulem}
+\RequirePackage{fancyhdr}
+\RequirePackage{tocloft}
+% sections are numbered <part>.<n>, so the number columns must fit e.g. XVIII.12.10
+\renewcommand{\cftpartnumwidth}{3.5em}
+\renewcommand{\cftsecnumwidth}{4.5em}
+\renewcommand{\cftsubsecindent}{3.5em}
+\renewcommand{\cftsubsecnumwidth}{5.5em}
+\setcounter{tocdepth}{2}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+
+% --------------------------------------------------
+% Palette and figure styles
+% --------------------------------------------------
+\input{\NotesStyleDir/colors}
+\input{\NotesStyleDir/tikz_styles}
+\input{\NotesStyleDir/Thermo_styles}
+
+% --------------------------------------------------
+% Diagram cache settings (see the top of this file)
+% --------------------------------------------------
+% (taken as one argument so its \ifmemoizing is never seen without memoize)
+\ifnotes@cache\expandafter\@firstofone\else\expandafter\@gobble\fi{%
+    \mmzset{
+        % these open their tikzpicture in the begin code, so cache them whole
+        auto={circuitikz}{memoize},
+        auto={ScaledTikz}{memoize},
+        % tcolorbox frames: cheap, and their content lives in box registers
+        auto={tcb@drawing}{nomemoize},
+        % inline \tikz (e.g. \outputtext): tiny, and often used inside code
+        % listings, whose catcodes stop a cached copy from being read back
+        deactivate=\tikz,
+        % a picture drawn at another font size or width gets its own copy
+        context={fsize={\f@size},width={\the\linewidth}},
+    }
+    % chemfig molecules: \polymerdelim needs their nodes, so always draw them
+    \expandafter\def\csname CF\string_begintikzpicture\endcsname{\begingroup\mmzset{disable}\begin{tikzpicture}}
+    \expandafter\def\csname CF\string_endtikzpicture\endcsname{\end{tikzpicture}\endgroup}
+    % redraw a plot when a data file it reads changes: store the file's
+    % timestamp (expanded again each build) in the picture's context
+    \def\notes@cache@datafile{%
+        \ifmemoizing
+            \begingroup\edef\x{\endgroup\global\mmzContextExtra{\the\mmzContextExtra
+                data={\noexpand\pdffilemoddate{\pgfplotstableread@filename}},}}\x
+        \fi}
+    \apptocmd\pgfplotstable@search@and@open@file{\notes@cache@datafile}{}%
+        {\PackageWarning{notesstyle}{pgfplots data files are not tracked by the diagram cache}}%
+    % tabularx typesets its body in trial runs with \write switched off;
+    % caching a picture there would leave empty memo files behind, so the
+    % trial runs only reuse cached pictures and the final run caches them
+    \patchcmd\TX@trial{\let\TX@vwarn\@empty}{\let\TX@vwarn\@empty\mmzset{readonly}}{}%
+        {\PackageWarning{notesstyle}{pictures in tabularx are redrawn every build}}%
+}
+
+% --------------------------------------------------
+% Code listings
+%   default language Python; styles C, Python, Matlab (style names are
+%   case-insensitive, so style=matlab also works) and matlaboutput for
+%   printed results.  Every listing sits in a thin black frame.
+% --------------------------------------------------
+\RequirePackage{listings}
+% no diagram caching inside listings (see the cache settings above)
+\ifnotes@cache\lst@AddToHook{Init}{\mmzset{disable}}\fi
+\lstset{
+    basicstyle=\ttfamily\small,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=5pt,
+    backgroundcolor=\color{white},
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    frame=none,
+    xleftmargin=1.6em,
+    xrightmargin=0pt,
+    rulecolor=\color{black},
+    tabsize=4,
+    captionpos=b,
+    breaklines=true,
+    breakatwhitespace=true,
+    escapeinside={\%*}{*)},
+    language=Python,
+}
+\lstdefinestyle{C}{
+    language=C,
+    keywordstyle=\color{col1}\bfseries,
+    commentstyle=\color{col2},
+    stringstyle=\color{col3},
+    escapeinside={(*}{*)},
+}
+\lstdefinestyle{Python}{
+    language=Python,
+    keywordstyle=\color{col2}\bfseries,
+    commentstyle=\color{col3},
+    stringstyle=\color{col4},
+    escapeinside={(*}{*)},
+}
+\lstdefinestyle{Matlab}{
+    language=Matlab,
+    keywordstyle=\color{col3}\bfseries,
+    commentstyle=\color{col4},
+    stringstyle=\color{col5},
+    escapeinside={(*}{*)},
+}
+% Results printed by a program: shaded, no line numbers, no syntax colouring
+\lstdefinestyle{matlaboutput}{
+    language={},
+    numbers=none,
+    xleftmargin=0pt,
+    backgroundcolor=\color{col_base},
+    captionpos=t,
+    title={Output},
+}
+% The listing is set once into a box and measured: like the note/example
+% boxes, its frame stays on one page unless it is taller than 90% of the
+% text height, and only then may it break across pages.
+\tcbset{notes listing frame/.style={enhanced,frame engine=path,colback=white,colframe=black,boxrule=0.8pt,sharp corners,left=2pt,right=2pt,top=3pt,bottom=3pt,boxsep=0pt,before skip=0pt,after skip=0pt}}
+\newsavebox{\notes@lstbox}
+\BeforeBeginEnvironment{lstlisting}{\par\medskip
+    \setbox\notes@lstbox\vbox\bgroup\color@begingroup
+    \hsize\dimexpr\linewidth-5.6pt\relax\linewidth\hsize}% inner width of the frame
+\AfterEndEnvironment{lstlisting}{\par\color@endgroup\egroup
+    \ifdim\dimexpr\ht\notes@lstbox+\dp\notes@lstbox+7.6pt\relax<0.9\textheight
+        \noindent\begin{tcolorbox}[notes listing frame]\box\notes@lstbox\end{tcolorbox}%
+    \else
+        \noindent\begin{tcolorbox}[notes listing frame,breakable]\unvbox\notes@lstbox\end{tcolorbox}%
+    \fi
+    \par\medskip}
+
+% --------------------------------------------------
+% Note and Example boxes
+%   \begin{note}[optional title] ... \end{note}
+%   \begin{example}[optional title] ... \end{example}   -> "Example 3.2: title"
+%
+% A box stays on one page when it fits; only boxes taller than 90% of the
+% text height break across pages (the code-listing frame follows the same rule).  The body is typeset exactly once (so
+% verbatim/lstlisting, labels and counters inside a box all work).
+% --------------------------------------------------
+\newcounter{example}[section]
+\renewcommand{\theexample}{\thesection.\arabic{example}}
+\providecommand{\exampleautorefname}{Example}
+
+\newtcolorbox{notebox}[2][]{
+    colback=col_note!25,
+    colframe=col_note!50!black!50,
+    fonttitle=\bfseries,
+    coltitle=black,
+    title={#1},
+    boxrule=2pt,
+    left=6pt, right=6pt, top=6pt, bottom=6pt,
+    #2
+}
+\newtcolorbox{examplebox}[2][]{
+    colback=col_ex!15,
+    colframe=col_ex!50!black!50,
+    fonttitle=\bfseries,
+    title={Example~\notes@exnum\ifstrempty{#1}{}{:~#1}},
+    boxrule=2pt,
+    left=6pt, right=6pt, top=6pt, bottom=6pt,
+    coltitle=black,
+    #2
+}
+
+\newtcolorbox{derivationbox}[2][]{
+    colback=col_dev!12,
+    colframe=col_dev!50!black!50,
+    fonttitle=\bfseries,
+    coltitle=black,
+    title={#1},
+    boxrule=2pt,
+    left=6pt, right=6pt, top=6pt, bottom=6pt,
+    #2
+}
+
+\newsavebox{\smartboxmeas}
+\newsavebox{\smartboxcontent}
+\newsavebox{\smartboxfoot}
+\def\notes@exnum{}
+% \smartbox@begin{tcolorbox name}{title}  ...body...  \smartbox@end
+\newcommand{\smartbox@begin}[2]{%
+    \par\medskip
+    \def\smartbox@open{\csname #1\endcsname[#2]{breakable}}%
+    \def\smartbox@close{\csname end#1\endcsname}%
+    \setbox\smartboxmeas\hbox\bgroup\color@begingroup
+        \csname #1\endcsname[#2]{}%
+        \global\setbox\smartboxcontent\vbox\bgroup
+}
+\newcommand{\smartbox@end}{%
+        \par\egroup
+        \unvcopy\smartboxcontent
+        % box footnotes are set at the box bottom; keep a copy for the tall path
+        \global\setbox\smartboxfoot\copy\@mpfootins
+        \smartbox@close
+    \color@endgroup\egroup
+    % Keep only one copy alive (heavy pgfplots make these boxes large)
+    \ifdim\dimexpr\ht\smartboxmeas+\dp\smartboxmeas\relax<0.9\textheight
+        \global\setbox\smartboxcontent\box\voidb@x
+        \global\setbox\smartboxfoot\box\voidb@x
+        \noindent\box\smartboxmeas\par
+    \else
+        \setbox\smartboxmeas\box\voidb@x
+        \smartbox@open
+            \unvbox\smartboxcontent
+            \global\setbox\@mpfootins\box\smartboxfoot
+        \smartbox@close\par
+    \fi
+    \medskip
+}
+\newenvironment{note}[1][]{\smartbox@begin{notebox}{#1}}{\smartbox@end}
+% The number is frozen at entry so nested examples cannot change the title.
+\newenvironment{example}[1][]{\par\refstepcounter{example}\protected@edef\notes@exnum{\theexample}\smartbox@begin{examplebox}{#1}}{\smartbox@end}
+% Continues the previous example: "Example 3.2 (cont.): title"
+\newenvironment{examplecont}[1][]{\par\protected@edef\notes@exnum{\theexample\ (cont.)}\smartbox@begin{examplebox}{#1}}{\smartbox@end}
+% Purple box for symbolic derivations: \begin{derivation}[optional title]
+\newenvironment{derivation}[1][]{\smartbox@begin{derivationbox}{#1}}{\smartbox@end}
+
+% --------------------------------------------------
+% Small shared helpers
+% --------------------------------------------------
+\newcommand{\autorefequation}[1]{Eq.~\ref{#1}}
+\newcommand{\eqcell}[1]{\parbox[c]{\linewidth}{\centering\(\displaystyle #1\)}}
+\newcommand{\outputtext}[1]{%
+    \tikz[baseline=(text.base)]\node[text=colg!70!black,fill=colg!25,inner xsep=4pt,inner ysep=2pt,rounded corners=2pt] (text) {\(\rightarrow\) #1};%
+}
+% Numbered run-in topic heading: \statstopic{Title}{label}
+\newcounter{statstopic}[subsection]
+\renewcommand{\thestatstopic}{\thesubsection.\arabic{statstopic}}
+\providecommand{\statstopicautorefname}{Topic}
+\newcommand{\statstopic}[2]{\refstepcounter{statstopic}\paragraph*{\normalfont #1.}\label{#2}}
+\newlength{\tablewidth}
+\AtBeginDocument{\pgfmathsetseed{1234}}   % reproducible \blob shapes
+
+% --------------------------------------------------
+% Header / footer
+% --------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\nouppercase{\leftmark}}
+\ifnotes@logo
+    \fancyfoot[L]{\includegraphics[width=0.5cm]{\NotesStyleDir/JS.png}}
+\fi
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+
+% --------------------------------------------------
+% Bibliography (option "bib")
+% --------------------------------------------------
+\ifnotes@bib
+    \RequirePackage[backend=biber]{biblatex}
+    % \printbookbibliography[Title]: unnumbered back-matter part listed in the TOC
+    \defbibheading{notesbackmatter}[\refname]{\phantomsection\part*{#1}\addcontentsline{toc}{part}{#1}\markboth{#1}{#1}}
+    \newcommand{\printbookbibliography}[1][References]{\clearpage\printbibliography[heading=notesbackmatter,title={#1}]}
+\fi
+
+% --------------------------------------------------
+% Hyperlinks (load late)
+%   hidelinks: no coloured boxes around cross-references, TOC entries or URLs.
+% --------------------------------------------------
+\RequirePackage{hyperref}
+\hypersetup{hidelinks}
+
+% --------------------------------------------------
+% Parts
+%   Every book is split into parts (one per course or topic):
+%   \part{Title} ... \section ... \subsection.  Sections restart in each
+%   part and are numbered within it: Part II, Section 3 -> II.3.
+% --------------------------------------------------
+\counterwithin*{section}{part}
+\renewcommand{\thesection}{\thepart.\arabic{section}}
+\renewcommand{\theHsection}{\thepart.\arabic{section}}
+
+% --------------------------------------------------
+% Glossary (option "glossary")
+%   Single-course book:  \newglossaryentry{key}{...} in glossary.tex
+%   Combined book:       \CourseGlossaryEntry{Course}{key}{fields} in each
+%                        course glossary, then \FinalizeCourseGlossaries
+%   Print with:          \printbookglossary   (shared layout "mystyle")
+% --------------------------------------------------
+\ifnotes@glossary
+    \RequirePackage[autoseeindex=false]{glossaries-extra}
+    \renewcommand*{\seename}{See also:}
+    % Glossary terms are bold the first time they are linked, plain afterwards.
+    \renewcommand{\glstextformat}[1]{\ifglsused{\glslabel}{#1}{\textbf{#1}}}
+    \makenoidxglossaries
+    \newcommand{\courseglossarykeys}{}
+    \newcommand{\CourseGlossaryEntry}[3]{%
+        \ifcsdef{courseglossaryfields@#2}{%
+            \csxdef{courseglossarycourses@#2}{\csuse{courseglossarycourses@#2}; #1}%
+        }{%
+            \csdef{courseglossaryfields@#2}{#3}%
+            \csdef{courseglossarycourses@#2}{#1}%
+            \listgadd{\courseglossarykeys}{#2}%
+        }%
+    }
+    \newcommand{\FinalizeCourseGlossaryEntry}[1]{%
+        \expandafter\let\expandafter\CourseGlossaryFields\csname courseglossaryfields@#1\endcsname
+        \edef\CourseGlossaryTmp{%
+            \noexpand\newglossaryentry{#1}{%
+                \unexpanded\expandafter{\CourseGlossaryFields},%
+                user2={\csname courseglossarycourses@#1\endcsname}%
+            }%
+        }%
+        \CourseGlossaryTmp
+    }
+    \newcommand{\FinalizeCourseGlossaries}{\forlistloop{\FinalizeCourseGlossaryEntry}{\courseglossarykeys}}
+    \newcommand{\myseeitem}[1]{\myseesep\glsentryname{#1}\gdef\myseesep{, }}
+    \newglossarystyle{mystyle}{%
+        \setglossarystyle{list}%
+        \renewcommand*{\glossentry}[2]{%
+            \item\raggedright
+            \glstarget{##1}{\textbf{\glossentryname{##1}}}%
+            \ifglshasfield{symbol}{##1}{\space(\glossentrysymbol{##1})}{}%
+            \space--\space\glossentrydesc{##1}%
+            \ifglshasfield{user1}{##1}{\leavevmode\linebreak\glsentryuseri{##1}}{}%
+            \ifglshasfield{user2}{##1}{\leavevmode\linebreak\emph{Course(s):}~\glsentryuserii{##1}}{}%
+            \glsxtrifhasfield{seealso}{##1}{%
+                \leavevmode\linebreak\emph{\seename}~%
+                \gdef\myseesep{}%
+                \expandafter\forcsvlist\expandafter{\expandafter\myseeitem\expandafter}\expandafter{\glscurrentfieldvalue}%
+            }{}%
+            \leavevmode\linebreak\emph{Referenced on:}~##2%
+        }%
+    }
+    % \printbookglossary[Title]: unnumbered glossary section listed in the TOC
+    \newcommand{\printbookglossary}[1][Glossary]{%
+        \clearpage
+        \glsaddallunused
+        \setglossarysection{part}%
+        \printnoidxglossary[style=mystyle,sort=def,title={#1},toctitle={#1}]%
+    }
+\fi
+
+% --------------------------------------------------
+% Cover page (\BookCover) -- see cover.tex
+% --------------------------------------------------
+\input{\NotesStyleDir/cover}
+
+% --------------------------------------------------
+% Quick check builds (build.ps1 -Fast / -Only)
+% The build script defines these on the pdflatex command line; nothing in
+% the books needs to change.
+%   \NotesOnly{A/A,B/B}  build only those \include files (\includeonly)
+%   \NotesFast           skip diagrams: every tikzpicture, circuitikz and
+%                        ScaledTikz in the text becomes a small placeholder and
+%                        images are drawn as draft frames.  Text, numbering,
+%                        references and glossaries are unchanged, so errors and
+%                        broken references still show up; page breaks and
+%                        overfull boxes differ from the full build.
+% --------------------------------------------------
+% declared outside \ifdefined so the skipped block still balances its \if/\fi
+\newif\ifnotes@realtikz
+\newif\ifnotes@skipdiagram
+\ifdefined\NotesOnly
+    \expandafter\includeonly\expandafter{\NotesOnly}
+\fi
+\ifdefined\NotesFast
+    \RequirePackage{environ}
+    \setkeys{Gin}{draft}
+    \newcommand\notes@diagramplaceholder{%
+        \fbox{\parbox[c][1.2cm][c]{\ifdim\linewidth<5cm \dimexpr\linewidth-2\fboxsep-2\fboxrule\relax\else 4.5cm\fi}%
+            {\centering\footnotesize\ttfamily diagram skipped\\(fast build)}}}
+    \let\notes@tikzpicture@real\tikzpicture
+    \let\notes@endtikzpicture@real\endtikzpicture
+    \def\notes@env@tikzpicture{tikzpicture}
+    \def\notes@env@circuitikz{circuitikz}
+    % Only pictures opened with \begin{tikzpicture}/\begin{circuitikz} are
+    % skipped; inline \tikz and packages that call \tikzpicture directly
+    % (chemfig, pgfplots internals) still draw.
+    \def\tikzpicture{%
+        \notes@skipdiagramfalse
+        \ifnotes@realtikz\else
+            \ifx\@currenvir\notes@env@tikzpicture\notes@skipdiagramtrue\fi
+            \ifx\@currenvir\notes@env@circuitikz\notes@skipdiagramtrue\fi
+        \fi
+        \ifnotes@skipdiagram
+            \expandafter\Collect@Body\expandafter\notes@skipdiagram
+        \else
+            \expandafter\notes@tikzpicture@real
+        \fi}
+    \long\def\notes@skipdiagram#1{\notes@diagramplaceholder}
+    \def\endtikzpicture{\ifnotes@skipdiagram\else\expandafter\notes@endtikzpicture@real\fi}
+    \let\circuitikz\tikzpicture
+    \let\endcircuitikz\endtikzpicture
+    % chemfig opens its pictures with \begin{tikzpicture}; molecules are cheap
+    % and \polymerdelim needs their nodes, so keep them real
+    \expandafter\let\csname CF\string_begintikzpicture\endcsname\notes@tikzpicture@real
+    \expandafter\let\csname CF\string_endtikzpicture\endcsname\notes@endtikzpicture@real
+    % tcolorbox draws its frames with a tikzpicture: keep those real
+    \AddToHook{env/tcb@drawing/begin}{\notes@realtikztrue}
+    \RenewDocumentEnvironment{ScaledTikz}{ O{\linewidth} O{} +b }{\notes@diagramplaceholder}{}
+\fi
+
+\endinput

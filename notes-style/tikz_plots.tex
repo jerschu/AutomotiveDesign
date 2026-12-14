@@ -1,0 +1,16 @@
+% ==================================================
+% pgfplots styles (all courses).  Curves are colored in a fixed order:
+% curve 1 = col1 (blue), 2 = col2 (red), 3 = col5 (green), 4 = col3 (orange),
+% 5 = col6 (purple), 6 = col7 (magenta).
+% Extend as figures are standardized.
+% ==================================================
+\pgfplotsset{
+    plot axis/.style = {axis lines = middle, lw normal},
+    curve 1/.style   = {col1, lw normal},
+    curve 2/.style   = {col2, lw normal},
+    curve 3/.style   = {col5, lw normal},
+    curve 4/.style   = {col3, lw normal},
+    curve 5/.style   = {col6, lw normal},
+    curve 6/.style   = {col7, lw normal},
+    curve ref/.style = {colg, dashed, lw thin},
+}

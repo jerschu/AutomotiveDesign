@@ -1,0 +1,242 @@
+% ==================================================
+% Reusable THERMODYNAMIC components and BLOCK-DIAGRAM / TRANSFER-FUNCTION sets
+% Loaded from tikz_styles.tex.  See ELEMENTS.md for the catalog.
+%
+% Thermo component nodes (use with the existing `arrow` / `rarrow` styles):
+%   boiler  condenser  pump  turbine  compressor  throttle  heatExchange  co2absorber
+%   (existing, in Thermo_styles.tex)  plus, defined here:
+%   combustor          rounded chamber with a flame
+%   hx                 shell-and-tube heat exchanger (serpentine tube)
+%   nozzle / diffuser  converging / diverging duct
+%   mixing chamber     mixing chamber / open feedwater heater
+%   separator          flash chamber / separator drum
+%
+% Block diagram macros (all take TikZ coordinates like {(2,0)}):
+%   \tfblock{name}{pos}{label}        transfer-function block
+%   \sumnode{name}{pos}{sign W}{sign S}   summing junction, signs may be empty
+%   \tap{name}{pos}                   take-off point
+%   \feedbackTF{G}{H}                 complete negative-feedback loop
+%   \singleTF{G} / \unityTF{G}        single block / unity-feedback loop
+%   \loopTF{C}{P}{H}                  controller-plant-sensor loop
+%   \classicalLoopTF                  prefilter, disturbance and noise loop
+%   \seriesFeedbackTF{C}{P}           standard controller/plant feedback loop
+%   \seriesFeedbackTFthree{C1}{C2}{P} two controllers and plant in feedback
+%   \cascadeTF{G1}{G2}                series (cascade) blocks
+%   \parallelTF{G1}{G2}               parallel blocks summed
+% ==================================================
+
+\tikzset{
+    combustor/.style = {
+        rounded rectangle, draw, fill = col2!35, minimum width = 2.4cm, minimum height = 1.4cm,
+        inner xsep = 0.8cm, anchor = center,
+        path picture = {
+            \begin{scope}[shift = {($(path picture bounding box.west)+(0.45,0)$)}]
+                \draw[fill = yellow!80, draw = col2]
+                    (0,-0.35) .. controls (-0.3,-0.2) and (-0.25,0.1) .. (-0.05,0.3)
+                              .. controls (0,0.1) and (0.1,0.05) .. (0.15,0.1)
+                              .. controls (0.3,-0.1) and (0.3,-0.25) .. (0,-0.35);
+            \end{scope}
+        },
+    },
+    hx/.style = {
+        rectangle, draw, fill = colg!30, minimum width = 2.5cm, minimum height = 1.5cm,
+        inner xsep = 0.5cm, anchor = center,
+        path picture = {
+            \path let \p1 = ($(path picture bounding box.east)-(path picture bounding box.west)$),
+                      \p2 = ($(path picture bounding box.north)-(path picture bounding box.south)$),
+                      \n1 = {\x1/2}, \n2 = {0.8*\y2/2}
+            in [draw = col1!60, lw thin, rounded corners = 3pt]
+                ($(path picture bounding box.center)+(-\n1,\n2)$)
+                -- ($(path picture bounding box.center)+(\n1-0.3cm,\n2)$)
+                -- ($(path picture bounding box.center)+(\n1-0.3cm,-\n2)$)
+                -- ($(path picture bounding box.center)+(-\n1,-\n2)$);
+        },
+    },
+    nozzle/.style = {
+        trapezium, trapezium left angle = 70, trapezium right angle = 70, draw, fill = col1!30,
+        shape border rotate = 270, minimum width = 1.5cm, minimum height = 1cm,
+        anchor = center,
+    },
+    diffuser/.style = {
+        trapezium, trapezium left angle = 70, trapezium right angle = 70, draw, fill = col3!30,
+        shape border rotate = 90, minimum width = 1.5cm, minimum height = 1cm,
+        anchor = center,
+    },
+    mixing chamber/.style = {
+        rounded rectangle, draw, fill = col3!30, minimum width = 2cm, minimum height = 1.2cm,
+        anchor = center,
+    },
+    separator/.style = {
+        rounded rectangle, draw, fill = col1!20, minimum width = 2.4cm, minimum height = 1.2cm,
+        rotate = 90, anchor = center,
+    },
+    % ---- block-diagram styles ----
+    tf block/.style  = {draw = black, fill = colg!20, rectangle, minimum height = 1cm, minimum width = 1.5cm},
+    sum circle/.style = {draw = black, fill = colg!20, circle, minimum size = 0.6cm, inner sep = 0},
+}
+
+\newcommand{\tfblock}[3]{\node[tf block] (#1) at #2 {#3};}
+\newcommand{\tap}[2]{\node[pt node] (#1) at #2 {};}
+\newcommand{\sumnode}[4]{%
+    \node[sum circle] (#1) at #2 {};
+    \draw (#1.45) -- (#1.225);
+    \draw (#1.135) -- (#1.315);
+    \node[font = \scriptsize, anchor = south east, inner sep = 1pt] at (#1.135) {#3};
+    \node[font = \scriptsize, anchor = north west, inner sep = 1pt] at (#1.315) {#4};%
+}
+
+\newcommand{\feedbackTF}[2]{%
+    \begin{tikzpicture}
+        \node (in) at (0,0) {\(R(s)\)};
+        \sumnode{s}{(1.6,0)}{\(+\)}{\(-\)}
+        \tfblock{g}{(3.6,0)}{#1}
+        \tap{t}{(5.6,0)}
+        \node (out) at (7,0) {\(Y(s)\)};
+        \tfblock{h}{(3.6,-1.6)}{#2}
+        \draw[signal] (in) -- (s);
+        \draw[signal] (s) -- node[above] {\(E(s)\)} (g);
+        \draw (g) -- (t);
+        \draw[signal] (t) -- (out);
+        \draw[signal] (t) |- (h);
+        \draw[signal] (h) -| (s);
+    \end{tikzpicture}%
+}
+
+\newcommand{\cascadeTF}[2]{%
+    \begin{tikzpicture}
+        \node (in) at (0,0) {\(R(s)\)};
+        \tfblock{a}{(2.2,0)}{#1}
+        \tfblock{b}{(4.6,0)}{#2}
+        \node (out) at (6.8,0) {\(Y(s)\)};
+        \draw[signal] (in) -- (a);
+        \draw[signal] (a) -- (b);
+        \draw[signal] (b) -- (out);
+    \end{tikzpicture}%
+}
+
+\newcommand{\parallelTF}[2]{%
+    \begin{tikzpicture}
+        \node (in) at (0,0) {\(R(s)\)};
+        \tap{t}{(1.2,0)}
+        \tfblock{a}{(3,0.9)}{#1}
+        \tfblock{b}{(3,-0.9)}{#2}
+        \sumnode{s}{(4.8,0)}{\(+\)}{\(+\)}
+        \node (out) at (6.2,0) {\(Y(s)\)};
+        \draw[signal] (in) -- (t);
+        \draw[signal] (t) |- (a);
+        \draw[signal] (t) |- (b);
+        \draw[signal] (a) -| (s);
+        \draw[signal] (b) -| (s);
+        \draw[signal] (s) -- (out);
+    \end{tikzpicture}%
+}
+
+\newcommand{\singleTF}[1]{%
+    \begin{tikzpicture}
+        \node (in) at (0,0) {\(R(s)\)};
+        \tfblock{g}{(2.2,0)}{#1}
+        \node (out) at (4.4,0) {\(Y(s)\)};
+        \draw[signal] (in) -- (g);
+        \draw[signal] (g) -- (out);
+    \end{tikzpicture}%
+}
+
+% unity-feedback loop with an arbitrary forward block
+\newcommand{\unityTF}[1]{%
+    \begin{tikzpicture}
+        \node (in) at (0,0) {\(R(s)\)};
+        \sumnode{s}{(1.6,0)}{\(+\)}{\(-\)}
+        \tfblock{g}{(3.6,0)}{#1}
+        \tap{t}{(6,0)}
+        \node (out) at (7.4,0) {\(Y(s)\)};
+        \draw[signal] (in) -- (s);
+        \draw[signal] (s) -- (g);
+        \draw (g) -- (t);
+        \draw[signal] (t) -- (out);
+        \draw[signal] (t) |- ++(-4.4,-1.4) -| (s);
+    \end{tikzpicture}%
+}
+
+% controller C, plant P, sensor H in one loop
+\newcommand{\loopTF}[3]{%
+    \begin{tikzpicture}
+        \node (in) at (0,0) {\(R(s)\)};
+        \sumnode{s}{(1.6,0)}{\(+\)}{\(-\)}
+        \tfblock{c}{(3.4,0)}{#1}
+        \tfblock{p}{(5.6,0)}{#2}
+        \tap{t}{(7.4,0)}
+        \node (out) at (8.8,0) {\(Y(s)\)};
+        \tfblock{h}{(5.6,-1.6)}{#3}
+        \draw[signal] (in) -- (s);
+        \draw[signal] (s) -- (c);
+        \draw[signal] (c) -- (p);
+        \draw (p) -- (t);
+        \draw[signal] (t) -- (out);
+        \draw[signal] (t) |- (h);
+        \draw[signal] (h) -| (s);
+    \end{tikzpicture}%
+}
+
+% two-degree-of-freedom loop: prefilter, controller, plant, sensor, disturbance, noise
+\newcommand{\classicalLoopTF}{%
+    \begin{tikzpicture}[auto, node distance=1.5cm]
+        \node [input] (input) {\shortstack{Reference\\$R(s)$}};
+        \node [block, right of=input, node distance=2cm] (F) {\shortstack{Prefilter\\$N(s)$}};
+        \node [sum, right of=F] (sum1) {};
+        \node [block, right=of sum1,] (C) {\shortstack{Controller\\$C(s)$}};
+        \node [sum, right of=C] (sum2) {};
+        \node [block, right=of sum2, node distance=1cm] (P) {\shortstack{Plant\\$P(s)$}};
+        \node [output, right=of P, node distance=1.5cm] (output) {\shortstack{Output\\$Y(s)$}};
+        \draw [arrow] (P) -- node [name=y] {} (output);
+        \node [input, above of = sum2] (D) {\shortstack{Disturbance\\$D(s)$}};
+        \node [sum, below of=y, node distance=2cm] (sum3) {};
+        \node [input,right of = sum3, node distance=1.5cm] (noise) {\shortstack{Noise\\$N(s)$}};
+        \node [block, left of=sum3, node distance=5cm] (H) {\shortstack{Sensor\\$H(s)$}};
+        \draw [arrow] (input) -- node {} (F);
+        \draw [feedbackArrow] (F) --  node[pos=0.97] {$+$} (sum1);
+        \draw [arrow] (sum1) -- node[above] {\shortstack{Actuation\\signal\\$E_A(s)$}} (C);
+        \draw [arrow] (C) -- node[pos=0.97,below]{+} (sum2);
+        \draw [arrow] (D) -- node[pos=0.97,right]{+} (sum2);
+        \draw [arrow] (sum2) -- node {} (P);
+        \draw [feedbackArrow] (y) --  node[pos=0.97] {$+$} (sum3);
+        \draw [feedbackArrow] (noise) --  node[pos=0.97] {$+$} (sum3);
+        \draw [arrow] (H) -| node [pos=0.97,left]{$-$} (sum1);
+        \draw [arrow] (sum3) -- node {} (H);
+    \end{tikzpicture}%
+}
+
+\newcommand{\seriesFeedbackTF}[2]{%
+    \begin{tikzpicture}
+        \node (in) at (0,0) {\(R(s)\)};
+        \sumnode{s}{(1.5,0)}{\(+\)}{\(-\)}
+        \tfblock{c}{(3.5,0)}{#1}
+        \tfblock{p}{(5.8,0)}{#2}
+        \tap{t}{(7.8,0)}
+        \node (out) at (9.2,0) {\(Y(s)\)};
+        \draw[signal] (in) -- (s);
+        \draw[signal] (s) -- node[above] {\(E(s)\)} (c);
+        \draw[signal] (c) -- node[above] {\(U(s)\)} (p);
+        \draw (p) -- (t);
+        \draw[signal] (t) -- (out);
+        \draw[signal] (t) |- ++(-6.3,-1.5) -| (s);
+    \end{tikzpicture}%
+}
+
+\newcommand{\seriesFeedbackTFthree}[3]{%
+    \begin{tikzpicture}
+        \node (in) at (0,0) {\(R(s)\)};
+        \sumnode{s}{(1.5,0)}{\(+\)}{\(-\)}
+        \tfblock{c1}{(3.5,0)}{#1}
+        \tfblock{c2}{(5.8,0)}{#2}
+        \tfblock{p}{(8.1,0)}{#3}
+        \tap{t}{(10.1,0)}
+        \node (out) at (11.5,0) {\(Y(s)\)};
+        \draw[signal] (in) -- (s);
+        \draw[signal] (s) -- (c1);
+        \draw[signal] (c1) -- (c2);
+        \draw[signal] (c2) -- (p);
+        \draw (p) -- (t);
+        \draw[signal] (t) -- (out);
+        \draw[signal] (t) |- ++(-8.6,-1.5) -| (s);
+    \end{tikzpicture}%
+}

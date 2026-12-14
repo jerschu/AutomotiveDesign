@@ -1,0 +1,180 @@
+% ==================================================
+% Reusable figure ELEMENTS (macros, pics and named node styles)
+% Loaded from tikz_styles.tex.  See ELEMENTS.md for the full catalog.
+%
+% RULE: draw a recurring element with the macro/style below, never by hand.
+% To restyle or fix an element everywhere, edit it here, once.
+%
+%   \wall{(x0,y0)}{(x1,y1)}      solid black wall/ceiling block (corner to corner)
+%   \floor{(x0,y0)}{(x1,y1)}     solid black floor/ground strip (corner to corner)
+%   \spring[opts]{A}{B}{n}       zig-zag spring from A to B with n coils
+%   \dashpot[opts]{A}{B}         dashpot (damper) from A to B
+%   \vessel{w}{h}                open-top wall-only cylinder/vessel at the origin
+%   \pistonplate{w}{y}           piston/plate across a \vessel of width w at height y
+%   \moment{pos}{az}{pol}{lbl}   3D moment vector with curved arrow
+%   \blob / \blobc               random smooth blob (filled / outline)
+%   \pic{frame roller triangle}  pin on a roller frame
+%   \currarrow{pt}{ }{angle}{lbl} short current/flow arrow through a point
+%   pt node                      2 mm black dot node (points, joints, states)
+%   ray                          wavy radiation ray (use with ->, <-)
+%   field arrow                  small arrow used in vector-field figures
+%   spring / damper              path styles: \draw[spring] (A) -- (B);
+% ==================================================
+
+\usetikzlibrary{decorations.pathmorphing, decorations.markings}
+
+\tikzset{
+    % ---- named node / line styles ----
+    pt node/.style     = {shape = circle, draw, fill = black, minimum size = 2mm, inner sep = 0},
+    ray/.style         = {decorate, decoration = {snake, amplitude = 1mm, segment length = 6mm}},
+    field arrow/.style = {-{Stealth[length = 1.5mm, width = 1.1mm]}, force color, lw thin},
+    % floor works as a path style (\floor) and as a node style
+    % (\node[floor, minimum width = 4cm] {};); the minimum sizes only affect nodes.
+    wall/.style        = {draw = black, fill = black},
+    floor/.style       = {draw = black, fill = black, minimum width = 0.75cm, minimum height = 0.2cm, inner sep = 0},
+    plate/.style       = {draw = black, fill = colg},
+    vessel wall/.style = {draw = black, fill = colg!50},
+    spring amp/.store in = \springamp,
+    spring amp = 0.25cm,
+    spring lead/.store in = \springlead,
+    spring lead = 0.15,
+    dashpot width/.store in = \dashpotwidth,
+    dashpot width = 0.5cm,
+}
+
+% Path-style spring and damper: \draw[spring] (A) -- (B);  \draw[damper] (A) -- (B);
+% Same gray stroke as \spring / \dashpot so both forms look identical.
+\tikzset{
+    spring/.style = {colg, decorate, decoration = {zigzag, pre length = 0.3cm, post length = 0.3cm, segment length = 6}},
+    damper/.style = {colg, decorate, decoration = {markings,
+        mark connection node = dmp,
+        mark = at position 0.5 with {
+            \node (dmp) [inner sep = 0pt, transform shape, rotate = -90, minimum width = 15pt, minimum height = 3pt, draw = none] {};
+            \draw [colg] ($(dmp.north east) + (2pt,0)$) -- (dmp.south east) -- (dmp.south west) -- ($(dmp.north west) + (2pt,0)$);
+            \draw [colg] ($(dmp.north) + (0,-5pt)$) -- ($(dmp.north) + (0,5pt)$);
+        }}},
+}
+
+% \currarrow{point}{unused}{angle}{label}: short arrow through a point (currents, flows).
+\newcommand{\currarrow}[4]{%
+    \draw[-latex, color = col1]
+        ($(#1) + ({#3 + 180}:0.5)$)
+        -- ($(#1) + ({#3}:0.5)$) node[below, midway]{#4};
+}
+
+% Pin on a roller frame: \pic {frame roller triangle};  (uses kinematikz \pivotRadius, ground2)
+\tikzset{
+    pics/frame roller triangle/.default = 0.7cm,
+    pics/frame roller triangle/.style = {
+        code = {
+            \pgfmathsetmacro\myH{1.3}
+            \coordinate (-left)   at (-#1/2, -#1/\myH);
+            \coordinate (-right)  at ( #1/2, -#1/\myH);
+            \coordinate (-center) at (0,0);
+            \coordinate (-north)  at (-center);
+            \coordinate (-in)     at (-center);
+            \coordinate (-end)    at (-in);
+            \coordinate (-start)  at (-in);
+            \coordinate (-out)    at (-center);
+            \coordinate (-left_r)  at (-#1/3, -#1/\myH - \pivotRadius);
+            \coordinate (-right_r) at ( #1/3, -#1/\myH - \pivotRadius);
+            \coordinate (-floorl)  at (-#1/2, -#1/\myH - 2*\pivotRadius);
+            \coordinate (-south) at ($0.5*(-left) + 0.5*(-right)$);
+            \draw [knJointStyle, line join = round] (-center) -- (-left) -- (-right) -- cycle;
+            \node at (-floorl) [ground2, minimum width = #1] {};
+            \draw [knJointStyle] (-floorl) -- ++(#1,0);
+            \draw [fill = white] (-center) circle (\pivotRadius);
+            \draw [fill = white, line width = 0.25mm] (-left_r)  circle (\pivotRadius);
+            \draw [fill = white, line width = 0.25mm] (-right_r) circle (\pivotRadius);
+        }
+    }
+}
+
+\newcommand{\wall}[2]{\path[wall] #1 rectangle #2;}
+\newcommand{\floor}[2]{\path[floor] #1 rectangle #2;}
+
+% \spring[opts]{A}{B}{n}: straight lead-ins, n full zig-zag coils in between.
+\newcommand{\spring}[4][]{%
+    \begin{scope}[#1]
+        \coordinate (sprA) at #2;
+        \coordinate (sprB) at #3;
+        \draw[colg] (sprA) -- ($(sprA)!\springlead!(sprB)$)
+            \foreach \i in {0,...,\numexpr 2*#4-1\relax}{%
+                -- ($($(sprA)!{\springlead+(1-2*\springlead)*(\i+0.5)/(2*#4)}!(sprB)$)!\springamp!{90*(1-2*mod(\i,2))}:(sprB)$)%
+            }
+            -- ($(sprA)!{1-\springlead}!(sprB)$) -- (sprB);
+    \end{scope}%
+}
+
+% \dashpot[opts]{A}{B}: cylinder on the A side, piston rod to B.
+\newcommand{\dashpot}[3][]{%
+    \begin{scope}[#1]
+        \coordinate (dpA) at #2;
+        \coordinate (dpB) at #3;
+        \coordinate (dpC) at ($(dpA)!0.35!(dpB)$);
+        \coordinate (dpD) at ($(dpA)!0.55!(dpB)$);
+        \coordinate (dpP) at ($(dpA)!0.45!(dpB)$);
+        \draw[colg] (dpA) -- (dpC);
+        \draw[colg] ($(dpD)!\dashpotwidth!90:(dpB)$) -- ($(dpC)!\dashpotwidth!90:(dpB)$)
+            -- ($(dpC)!\dashpotwidth!-90:(dpB)$) -- ($(dpD)!\dashpotwidth!-90:(dpB)$);
+        \draw[colg] ($(dpP)!0.75*\dashpotwidth!90:(dpB)$) -- ($(dpP)!0.75*\dashpotwidth!-90:(dpB)$);
+        \draw[colg] (dpP) -- (dpB);
+    \end{scope}%
+}
+
+% \vessel{w}{h}: U-shaped wall (thickness 0.25) from (0,0) to (w,h), open at the bottom.
+\newcommand{\vessel}[2]{%
+    \path[vessel wall] (0,0) -- (0,#2) -- (#1,#2) -- (#1,0) -- (#1-0.25,0) -- (#1-0.25,#2-0.25) -- (0.25,#2-0.25) -- (0.25,0) -- cycle;%
+}
+
+% \pistonplate{w}{y}: plate spanning the inside of a \vessel of width w, bottom edge at y.
+\newcommand{\pistonplate}[2]{%
+    \path[plate] (0.25,#2) rectangle (#1-0.25,#2+0.25);%
+}
+
+% \blob{x}{y}{points}{radius}{color}: filled random smooth blob; \blobc is the outline only.
+\newcommand{\blob}[5]{%
+    \def\coordlist{}
+    \foreach \i in {1,...,#3} {
+        \def\angle{360/#3*\i+20/#3*rnd}
+        \pgfmathsetmacro{\r}{(rnd/2+0.5)*#4}
+        \pgfmathsetmacro{\x}{#1+\r*cos(\angle)}
+        \pgfmathsetmacro{\y}{#2+\r*sin(\angle)}
+        \ifx\coordlist\empty
+            \xdef\coordlist{(\x,\y)}
+        \else
+            \xdef\coordlist{\coordlist (\x,\y)}
+        \fi
+    }
+    \draw[#5, fill = #5!50] plot[smooth cycle] coordinates {\coordlist};
+}
+
+\newcommand{\blobc}[5]{%
+    \def\coordlist{}
+    \foreach \i in {1,...,#3} {
+        \def\angle{360/#3*\i+20/#3*rnd}
+        \pgfmathsetmacro{\r}{(rnd/2+0.5)*#4}
+        \pgfmathsetmacro{\x}{#1+\r*cos(\angle)}
+        \pgfmathsetmacro{\y}{#2+\r*sin(\angle)}
+        \ifx\coordlist\empty
+            \xdef\coordlist{(\x,\y)}
+        \else
+            \xdef\coordlist{\coordlist (\x,\y)}
+        \fi
+    }
+    \draw[#5] plot[smooth cycle] coordinates {\coordlist};
+}
+
+% \moment{shift}{azimuth}{polar}{label}: moment vector with curved arrow (3D)
+\newcommand{\moment}[4]{%
+    \begin{scope}[shift={#1}]
+        \def\r{0.5}
+        \begin{scope}[rotate around y={#3}, rotate around z={#2}]
+            \draw[->, col3] (0,0,0) -- (0,2,0);
+            \node at(0,2.3,0) {#4};
+            \begin{scope}[canvas is xz plane at y=1.25, transform shape]
+                \draw[->, col2] ({\r*cos(20)},{\r*sin(20)}) arc (20:340:\r);
+            \end{scope}
+        \end{scope}
+    \end{scope}%
+}

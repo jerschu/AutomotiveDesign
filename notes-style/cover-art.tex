@@ -1,0 +1,75 @@
+% ==================================================
+% cover-art.tex -- the photographs printed on each cover
+%
+% A cover is one full-width photograph (the hero, drawn by cover.tex) and a
+% pile of prints pinned over the lower page.  The prints are crops of a few
+% shots of one subject -- gears, a car, a robot arm -- and make-covers.py
+% cuts them to a two-ink duotone, so all three books share one palette
+% whatever the raw photographs looked like.
+%
+% Regenerate the JPEGs and the card table with
+%     python covers/art/make-covers.py
+% then delete each book's main.memo.dir: the cover picture is cached and
+% would otherwise keep the old files.  The \CoverArt* scenes live in
+% covers/art/scenes.tex, which the script writes; edit the table there, not
+% here.
+%
+% Card coordinates are centimetres from the page's bottom-left corner, in the
+% 1 cm scope opened by cover.tex.  Prints are listed back to front: a later
+% line covers an earlier one where they overlap, which is why the pile reads
+% as a pile.  cover.tex slides the whole group by \notes@collageshift so its
+% top edge always tucks just under the title band.
+% ==================================================
+
+\def\CoverArtDir{\NotesStyleDir/covers/art}
+
+% ---- one print -----------------------------------------------------------
+% \coverprint{x}{y}{w}{h}{angle}{file}
+% w and h are the print's outer size, white border included; the photograph
+% fills w-2\coverborder by h-2\coverborder, so the JPEG must be cut to that
+% shape or it stretches.  The width is owned by make-covers.py (BORDER_CM),
+% which writes it into scenes.tex; the fallback below only matters when that
+% file is absent.  The mount, the photograph and the hairline all read the
+% same macro, so the three cannot drift apart.
+\def\coverbordercm{0.30}
+\newdimen\coverborder
+\coverborder=\coverbordercm cm
+\newcommand{\coverprint}[6]{%
+    \begin{scope}[shift={(#1,{#2+\notes@collageshift})},rotate=#5]
+        % shadow: three low-opacity passes stand in for a blur
+        \fill[black,opacity=0.05] (0.18,-0.20) rectangle ++(#3,#4);
+        \fill[black,opacity=0.07] (0.11,-0.12) rectangle ++(#3,#4);
+        \fill[black,opacity=0.09] (0.05,-0.06) rectangle ++(#3,#4);
+        \fill[white] (0,0) rectangle ++(#3,#4);
+        % transform shape is required: a node's contents are not rotated by the
+        % scope's rotate, only its placement.  Without it the photograph stays
+        % upright inside a tilted mount and the print reads as crooked.  The
+        % node is centred on the mount so the rotation turns the photograph
+        % about the same point as the mount.
+        \node[inner sep=0pt, anchor=center, transform shape]
+            at ({#3/2},{#4/2}) {%
+            \includegraphics[width=\dimexpr#3cm-2\coverborder\relax,
+                             height=\dimexpr#4cm-2\coverborder\relax]
+                {\CoverArtDir/#6.jpg}};
+        \draw[black!18, line width=0.3pt]
+            (\coverbordercm,\coverbordercm)
+            rectangle ({#3-\coverbordercm},{#4-\coverbordercm});
+    \end{scope}%
+}
+
+% scenes.tex carries the border width the generator actually cut to
+\input{\CoverArtDir/scenes}
+\coverborder=\coverbordercm cm
+
+% ---- the hero ------------------------------------------------------------
+% Page wide, and tall enough to reach the top edge whatever the paper size;
+% anything that spills sideways is clipped.  The JPEG is cut to the band's
+% shape for US Letter, so there is normally nothing to clip.
+\newcommand{\CoverHero}[1]{%
+    \begin{scope}
+        \clip (0,{\notes@herobottom}) rectangle (\notes@coverw,\notes@coverh);
+        \node[inner sep=0pt, anchor=south] at ({\notes@coverw/2},{\notes@herobottom}) {%
+            \includegraphics[height=\dimexpr\paperheight-\notes@herobottom cm\relax]
+                {\CoverArtDir/#1.jpg}};
+    \end{scope}%
+}

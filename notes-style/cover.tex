@@ -1,0 +1,283 @@
+% ==================================================
+% cover.tex -- the cover page for every book (loaded by notesstyle.sty)
+%
+%   \BookCover[art=mech, title={...}, subtitle={...}]   photographic cover
+%   \BookCover[title={...}, subtitle={...}]             type-only cover
+%   \BookCover[image={...}]                             full-bleed artwork cover
+%   \BookCover[..., notitlepage]                        cover only, no title page
+%
+% The drawn cover is three bands, top to bottom:
+%
+%   1. a full-width photograph (the hero) bled off the top of the page,
+%   2. a solid ink band holding the title, subtitle and author, and
+%   3. a pile of overlapping photographic prints over the lower page.
+%
+% art=mech | auto | controls picks the photograph set in cover-art.tex; the
+% photographs themselves come from covers/art/make-covers.py, which crops
+% and duotones them so the three books match as a set.  Adding a book means
+% adding a set there and one line to \notes@cover@artwork below.
+%
+% The cover is always a full page: the command clears the page and restores
+% the normal margins itself.  Unless "notitlepage" is given it also sets the
+% standard title page (the book's \title, \author and \date): one cover per
+% book is the intended use, and the standard \maketitle sets one title page
+% per document, so a second cover in the same document gets no second one.
+%
+% Colours live in colors.tex (coverPaper, coverInk, coverOxide), so every
+% book's cover follows one palette.  Nothing about a cover belongs in a
+% book's main.tex beyond this one call.
+% ==================================================
+
+\newif\ifnotes@cover@titlepage
+\def\notes@cover@image{}
+\def\notes@cover@title{}
+\def\notes@cover@subtitle{}
+\def\notes@cover@author{}
+\def\notes@cover@art{}
+% \maketitle empties \@title and \@author, so remember the first ones seen:
+% a book that draws two covers (or a cover after its title page) still gets
+% its name on both.
+\def\notes@cover@titlecache{}
+\def\notes@cover@authorcache{}
+% A class's stand-in for "no \title given" is not an empty macro (it is a
+% macro that raises the error), so keep a copy of both defaults: a cover can
+% then tell "this book has no title" from "this book has one".
+\let\notes@cover@notitle\@title
+\let\notes@cover@noauthor\@author
+
+% Layers used by the cover, bottom to top: paper, prints, band, title, hero.
+% Declared once here, switched on inside the picture.
+\pgfdeclarelayer{coverart}
+\pgfdeclarelayer{coverband}
+\pgfdeclarelayer{covertitle}
+
+\def\notes@art@mech{mech}
+\def\notes@art@auto{auto}
+\def\notes@art@controls{controls}
+
+\pgfkeys{
+    /notes/cover/.cd,
+    image/.store in    = \notes@cover@image,
+    title/.store in    = \notes@cover@title,
+    subtitle/.store in = \notes@cover@subtitle,
+    author/.store in   = \notes@cover@author,
+    art/.store in      = \notes@cover@art,
+    notitlepage/.code  = {\notes@cover@titlepagefalse},
+}
+
+\input{\NotesStyleDir/cover-art}
+
+% the scene named by art=: its prints (under the band) and its hero (above)
+\def\notes@cover@scene{}
+\def\notes@cover@herofile{}
+\def\notes@cover@artwork{%
+    \ifx\notes@cover@art\notes@art@mech
+        \def\notes@cover@scene{\CoverArtMech}\def\notes@cover@herofile{mech-hero}%
+    \else\ifx\notes@cover@art\notes@art@auto
+        \def\notes@cover@scene{\CoverArtAuto}\def\notes@cover@herofile{auto-hero}%
+    \else\ifx\notes@cover@art\notes@art@controls
+        \def\notes@cover@scene{\CoverArtControls}\def\notes@cover@herofile{controls-hero}%
+    \else
+        \PackageWarning{notesstyle}{BookCover: no cover art named
+            \notes@cover@art; use art=mech, art=auto or art=controls}%
+        \def\notes@cover@scene{}%
+    \fi\fi\fi
+    \ifx\notes@cover@scene\@empty\else
+        \begin{pgfonlayer}{coverart}
+            \notes@cover@scene
+        \end{pgfonlayer}%
+        \CoverHero{\notes@cover@herofile}%
+    \fi
+}
+
+% ---- geometry ------------------------------------------------------------
+% The band hangs from \notes@bandtop; the hero fills everything above it, and
+% the prints live below, running under the band and off the page edges.  The
+% band's height is never written down: it is measured from the block drawn
+% inside it (see \notes@cover@band), so it cannot disagree with its contents.
+\def\notes@bandtop{18.94}
+\def\notes@herobottom{18.89}
+
+% ---- the title block -----------------------------------------------------
+% "\\" and "\\[..]" in a title become plain paragraph breaks.
+\def\notes@cover@brk{\@ifnextchar[{\notes@cover@brkopt}{\par}}
+\def\notes@cover@brkopt[#1]{\par}
+
+\newlength{\notes@titlewidth}
+\newsavebox{\notes@coverstack}
+\newbox\notes@coverimagebox
+\def\notes@coverstackpic{}
+\def\notes@collageshift{0}
+\def\notes@maxstack{6.0cm}
+
+\def\notes@cover@measure{%
+    \setlength{\notes@titlewidth}{\dimexpr\paperwidth-3.2cm\relax}%
+    \sbox{\notes@coverstack}{%
+        % [b]: a minipage's baseline otherwise sits at its top, which turns
+        % almost the whole block into depth -- \resizebox{!}{H} then scales
+        % the block well past H, because it only sizes what is above the
+        % baseline
+        \begin{minipage}[b]{\notes@titlewidth}\raggedright
+            % "\\" becomes \par below; the book's \parskip must not open a gap
+            % between title lines, or a four-line title measures twice its ink
+            \parskip=0pt
+            {\color{white}\bfseries\fontsize{28}{32}\selectfont
+                % a book's \title often starts with \Huge for its title page;
+                % on the cover the band sets the size, so drop those
+                \let\Huge\relax \let\huge\relax \let\LARGE\relax
+                \let\Large\relax \let\large\relax
+                \let\\\notes@cover@brk
+                \notes@cover@title\par}%
+            \vspace{0.45em}%
+            {\color{coverOxide}\rule{4.2cm}{2.6pt}\par}%
+            \vspace{0.55em}%
+            \ifx\notes@cover@subtitle\@empty\else
+                {\color{coverPaperDim}\itshape\fontsize{14}{17}\selectfont
+                    \notes@cover@subtitle\par}%
+                \vspace{0.20em}%
+            \fi
+            % a cover with no author shows no "By:" line at all
+            \ifx\notes@cover@author\@empty\else
+                {\color{coverPaper}\scshape\fontsize{11}{13.5}\selectfont
+                    By: \notes@cover@author}%
+            \fi
+        \end{minipage}}%
+    \setlength{\@tempdima}{\dimexpr\ht\notes@coverstack+\dp\notes@coverstack\relax}%
+    \ifdim\@tempdima>\notes@maxstack
+        \def\notes@coverstackpic{\resizebox{!}{\notes@maxstack}%
+            {\usebox{\notes@coverstack}}}%
+    \else
+        \def\notes@coverstackpic{\usebox{\notes@coverstack}}%
+    \fi
+}
+
+% ---- the band ------------------------------------------------------------
+% The block is placed first, TikZ reports where its foot landed, and the band
+% is painted behind it from that point -- a band whose height is whatever the
+% title needed.
+%   #1 = the band's top edge, in cm
+\newdimen\notes@bandfoot
+\def\notes@bandfootcm{0}
+
+\newcommand{\notes@cover@band}[1]{%
+    \begin{pgfonlayer}{covertitle}
+        \node[anchor=north west, inner sep=0pt] (covertitleblock)
+            at (1.6,{#1-1.3}) {\notes@coverstackpic};
+    \end{pgfonlayer}
+    \pgfextracty{\notes@bandfoot}{\pgfpointanchor{covertitleblock}{south}}%
+    \edef\notes@bandfootpt{\strip@pt\notes@bandfoot}%
+    \pgfmathsetmacro{\notes@bandfootcm}{\notes@bandfootpt/28.45274-1.3}%
+    \begin{pgfonlayer}{coverband}
+        \fill[coverInk] (0,{#1}) rectangle (\notes@coverw,\notes@bandfootcm);
+    \end{pgfonlayer}%
+    % the pile hangs off the band's real foot -- up under a shorter band, down
+    % under a taller one -- so its top edge always tucks just beneath it.  The
+    % travel is bounded: past these limits the pile would slide so far that its
+    % bleed edges come up inside the page.  The upper bound is the tallest band
+    % any of the three books has (the Automotive one), so its pile still
+    % reaches its band foot instead of leaving a paper strip.
+    \pgfmathsetmacro{\notes@collageshift}{\notes@bandfootcm-12.9}%
+    \ifdim\notes@collageshift pt<-2.2cm \pgfmathsetmacro{\notes@collageshift}{-2.2}\fi
+    \ifdim\notes@collageshift pt>1.4cm  \pgfmathsetmacro{\notes@collageshift}{1.4}\fi
+}
+
+% ---- the page ------------------------------------------------------------
+% Paper ground, the band hung from #1, and -- when a scene is set -- its
+% prints under the band and its hero photograph above.
+\newcommand{\notes@cover@body}[1]{%
+    \begin{pgfonlayer}{background}
+        \fill[coverPaper] (current page.south west) rectangle (current page.north east);
+    \end{pgfonlayer}
+    \pgfmathsetmacro{\notes@coverw}{\paperwidth/1cm}
+    \pgfmathsetmacro{\notes@coverh}{\paperheight/1cm}
+    \begin{scope}[shift={(current page.south west)},x=1cm,y=1cm]
+        \notes@cover@band{#1}%
+        \ifx\notes@cover@art\@empty\else
+            \notes@cover@artwork
+            % hairline of paper between the photograph and the band
+            \draw[coverPaper,line width=1.6pt]
+                (0,{\notes@herobottom}) -- (\notes@coverw,{\notes@herobottom});
+        \fi
+    \end{scope}%
+}
+
+% \BookCover[key=value,...]
+\newcommand{\BookCover}[1][]{%
+    \notes@cover@titlepagetrue
+    \pgfkeys{/notes/cover/.cd, image=, title=, subtitle=, author=, art=, #1}%
+    \ifx\notes@cover@author\@empty
+        \ifx\@author\notes@cover@noauthor
+            \ifx\notes@cover@authorcache\@empty\else
+                \let\notes@cover@author\notes@cover@authorcache
+            \fi
+        \else
+            \let\notes@cover@author\@author
+        \fi
+    \fi
+    \ifx\notes@cover@title\@empty
+        \ifx\@title\notes@cover@notitle
+            \ifx\notes@cover@titlecache\@empty\else
+                \let\notes@cover@title\notes@cover@titlecache
+            \fi
+        \else
+            \let\notes@cover@title\@title
+        \fi
+    \fi
+    \ifx\notes@cover@author\@empty\else
+        \let\notes@cover@authorcache\notes@cover@author
+    \fi
+    \ifx\notes@cover@title\@empty\else
+        \let\notes@cover@titlecache\notes@cover@title
+    \fi
+    \ifx\notes@cover@image\@empty \notes@cover@measure\fi
+    \newgeometry{margin=0pt}%
+    \thispagestyle{empty}%
+    % Always draw the cover, even in a -Fast build: the cover IS the page, and
+    % the placeholder used for skipped diagrams cannot swallow a picture that
+    % sets out its own layers and conditionals (it aborts the whole run).
+    \notes@realtikztrue
+    \begin{tikzpicture}[remember picture,overlay,line width=0.4pt,font=\normalsize]
+        \pgfsetlayers{background,coverart,coverband,covertitle,main}%
+        \ifx\notes@cover@image\@empty
+            \ifx\notes@cover@art\@empty
+                \notes@cover@body{\notes@coverh}%   type only: band at the page top
+            \else
+                \notes@cover@body{\notes@bandtop}%  photographic: band under the hero
+            \fi
+        \else
+            % A full-page picture must be the shape of the page.  One that is
+            % shorter is letterboxed inside the clip and shows bands of paper
+            % top and bottom, which is never what a cover wants, so say so.
+            \sbox{\notes@coverimagebox}{%
+                \includegraphics[width=\paperwidth]{\notes@cover@image}}%
+            \@tempdima=\dimexpr\ht\notes@coverimagebox+\dp\notes@coverimagebox\relax
+            \ifdim\@tempdima<\dimexpr\paperheight-1mm\relax
+                \PackageWarning{notesstyle}{Cover picture \notes@cover@image\space
+                    is \the\@tempdima\space tall, not \the\paperheight, and will
+                    be letterboxed}%
+            \fi
+            \begin{scope}
+                \clip (current page.south west) rectangle (current page.north east);
+                \node[inner sep=0pt] at (current page.center) {%
+                    \usebox{\notes@coverimagebox}};
+            \end{scope}
+        \fi
+    \end{tikzpicture}%
+    \notes@realtikzfalse
+    \clearpage
+    \restoregeometry
+    % The title page takes the cover's words: with no \title of its own a
+    % document would otherwise stop with "No \title given", and with a
+    % title= key but no \title the title page would come out blank.
+    \ifnotes@cover@titlepage
+        \ifx\notes@cover@title\@empty\else
+            \begingroup
+                \let\@title\notes@cover@title
+                \ifx\notes@cover@author\@empty\def\@author{}\else
+                    \let\@author\notes@cover@author
+                \fi
+                \maketitle
+            \endgroup
+        \fi
+    \fi
+}
