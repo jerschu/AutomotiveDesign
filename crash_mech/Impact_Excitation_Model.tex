@@ -7,7 +7,7 @@ During ridedown, the vehicle undergoes a first collision (deformation), followed
 
 A key finding is that for satisfactory ridedown, the relative contact speed between occupant and interior is always less than the initial vehicle‑to‑rigid‑barrier impact speed.
 
-Using a simple occupant‑vehicle model, the ridedown mechanism is described mathematically, and ridedown efficiency is computed with closed‑form solutions. This allows examination of how occupant response sensitivity depends on vehicle structure and restraint parameters.
+Using a simple occupant‑vehicle model, the ridedown mechanism is described mathematically, and \gls{ridedown-efficiency} is computed with closed‑form solutions. This allows examination of how occupant response sensitivity depends on vehicle structure and restraint parameters.
 
 Regression analysis of test data confirms the analytical trend predictions.
 
@@ -23,7 +23,7 @@ Occupant response is analyzed for vehicles subjected to simple crash pulses. For
 
 In a rigid barrier test, the vehicle undergoes direct impact, and the occupant is excited by the crash pulse of the passenger compartment.
 
-Hyge sled testing is often more cost‑effective for evaluating components like air bags, belts, steering columns, and instrument panels. In a Hyge sled test, an accelerator impacts the sled to produce a pulse similar to a barrier crash pulse. Because forward deceleration in a barrier test equals backward acceleration in a sled test, design changes can be evaluated quickly.
+Hyge sled testing is often more cost‑effective for evaluating components like air bags, belts, steering columns, and instrument panels. In a \gls{hyge-sled-test}, an accelerator impacts the sled to produce a pulse similar to a barrier crash pulse. Because forward deceleration in a barrier test equals backward acceleration in a sled test, design changes can be evaluated quickly.
 
 Kinematic relationships between the fixed barrier test (deceleration \(a\), velocity \(v\), and displacement \(d\)) and the sled test (\(\hat{a}, \hat{v}, \hat{d}\)) are given in \autoref{fig:truck_barr_sled} and \autoref{fig:disp_truck_barr_sled}:
 
@@ -155,7 +155,7 @@ Normalized Time}
 
 \subsection{Ridedown Existence Criterial and Efficiency}
 
-Once the occupant uses up any slack (free travel space), they make contact with the vehicle interior or restraint system. To keep the occupant’s contact velocity lower than the initial crash (barrier impact) speed, the free travel distance must be smaller than the vehicle’s dynamic crush distance.
+Once the occupant uses up any \glslink{restraint-slack}{slack} (free travel space), they make contact with the vehicle interior or restraint system. To keep the occupant’s contact velocity lower than the initial crash (barrier impact) speed, the free travel distance must be smaller than the vehicle’s dynamic crush distance.
 
 \begin{itemize}
     \item contact velocity vs. impact speed
@@ -437,7 +437,7 @@ Short \(t^*\) results in high ridedown energy density, restraint energy density,
 
 Various models ranging from one to three parameters are used in crash analysis. These models consist of energy‑absorbing (EA) elements with masses connected at both ends.
 
-Since most engineering materials exhibit both viscous and elastic behavior, EA elements can be represented by Kelvin elements (spring and damper in parallel), Maxwell elements (spring and damper in series), or combinations of them.
+Since most engineering materials exhibit both viscous and elastic behavior, EA elements can be represented by \glslink{kelvin-model}{Kelvin elements} (spring and damper in parallel), \glslink{maxwell-model}{Maxwell elements} (spring and damper in series), or combinations of them.
 
 Equations of motion for most of these models have been solved explicitly using closed‑form solutions. These solutions are applied to single‑vehicle and vehicle‑vehicle impact analyses.
 
@@ -589,7 +589,7 @@ Where:
     \item \(\omega_e = \sqrt{k/m_e}\)
     \item \(\gamma_1 = m_2/(m_1+m_2)\)
     \item \(\gamma_2 = m_1/(m_1+m_2)\)
-    \item effective mass \(m_e = m_1m_2/(m_1+m_2)\)
+    \item \gls{effective-mass} \(m_e = m_1m_2/(m_1+m_2)\)
 \end{itemize}
 
 Also, the period \(T\) of the dynamic
@@ -774,9 +774,9 @@ The computed stiffness values are nearly identical (\(\approx4.5klb/in\)), confi
 
 \begin{table}[H]
     \centering
-    \begin{tabularx}{\TableLargeWidth}{@{}Z{1cm}Z{2cm}|YY|Z{1.5cm}Z{2cm}Z{1.5cm}@{}}
+    \begin{tabularx}{\TableLargeWidth}{@{}Z{1.3cm}Z{2cm}|YY|Z{1.5cm}Z{2cm}Z{1.5cm}@{}}
     \toprule
-    & &\multicolumn{2}{c|}{Dynamic Crush C, in @ \(T_m\), ms}& \multicolumn{3}{c}{Model}\\
+    & &\multicolumn{2}{c|}{\makecell{Dynamic Crush C,\\in @ \(T_m\), ms}}& \multicolumn{3}{c}{Model}\\
     Speed, mph& Car Weight, w, klbs&Test&Model& k, klb/in&\(\omega_e\), rad/s (f,Hz)&A,g\\ \midrule
     8 & 4.2 & 6.9  @ 77 & 6.9 @84 & 4.47 & 20.3 (3.23) & 7.4  \\
     14 & 4.2 & 12.2 @ 79 & 12.2 @ 78 & 4.54 & 20.44 (3.25) & 13.2 \\
@@ -1355,12 +1355,22 @@ Using half-sine excitation and the assumed restraint parameters of the tests, th
 The final sets of restraint parameters used to validate the occupant model for the truck and car are 
 
 \begin{table}[H]\centering
-    \begin{tabular}{cccccccc}\toprule
-    Vehicle & \parbox{1.5cm}{\centering structure\\ \(A_p\) [g] \\@ \(T_p\) [ms]}& \parbox{1.5cm}{\centering structure\\ \(f\) [Hz]}& \parbox{1.5cm}{\centering restraint\\ \(A_p\) [g] \\@ \(T_p\) [ms] }& \parbox{1.5cm}{\centering restraint\\ \(f\) [Hz]} & \parbox{1.5cm}{\centering Frequency ratio\\ \(r=f/f_c\)} & DAF & \parbox{1.5cm}{\centering Chest g\\ @ \(T_g\) [ms]}\\\midrule
-    \#1, Truck & 13.4 @ 69 & 3.6 & 40 & 8 & 0.45 & 2.22 & 30 @ 89\\
-    \#2 Car & 22.2 @ 69 & 3.6 & 33 & 6 & 0.51 & 1.93 & 43 @ 105\\ \bottomrule
-    
-\end{tabular}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\TableLargeWidth}{@{}lYYYYYcY@{}}
+\toprule
+Vehicle &
+\makecell{Structure\\$A_p$ [g]\\@ $T_p$ [ms]} &
+\makecell{Structure\\$f$ [Hz]} &
+\makecell{Restraint\\$A_p$ [g]\\@ $T_p$ [ms]} &
+\makecell{Restraint\\$f$ [Hz]} &
+\makecell{Frequency\\ratio\\$r=f/f_c$} &
+DAF &
+\makecell{Chest g\\@ $T_g$ [ms]} \\
+\midrule
+\#1 Truck & 13.4 @ 69 & 3.6 & 40 & 8 & 0.45 & 2.22 & 30 @ 89\\
+\#2 Car   & 22.2 @ 69 & 3.6 & 33 & 6 & 0.51 & 1.93 & 43 @ 105\\
+\bottomrule
+\end{tabularx}
 \caption{Model Parameters and Responses for damping \(\zeta =0\), slack \(>0\)}
 \label{tab:mod_param_resp}
 \end{table}
@@ -1374,14 +1384,23 @@ The chest decelerations for the car and truck in the central impact did not star
     \label{fig:Chest_g_kc}
 \end{figure}
 
-The occupant model subjected to truck  halfsine pulse approximates the test occupant better than tha of the car.
+The occupant model subjected to truck  halfsine pulse approximates the test occupant better than that of the car.
 
 In an example where the restraint slack is set to zero, assuming both vehicles  are equipped with pretension the occupant responses with the same restraint system (same restraint natrual frequency )
 
 
 \begin{table}[H]\centering
-    \begin{tabularx}{\TableLargeWidth}{cccccccY}\toprule
-    Vehicle & \makecell{structure\\ \(A_p\) [g] \\@ \(T_p\) [ms]}& \makecell{structure\\ \(f\) [Hz]}& \makecell{restraint\\ \(A_p\) [g] \\@ \(T_p\) [ms] }& \makecell{restraint\\ \(f\) [Hz]} & \makecell{ Frequency ratio\\ \(r=f/f_c\)} & DAF & \makecell{Chest g\\ @ \(T_g\) [ms]}\\\midrule
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\TableLargeWidth}{@{}lYYYYYcY@{}}\toprule
+    Vehicle &
+\makecell{Structure\\$A_p$ [g]\\@ $T_p$ [ms]} &
+\makecell{Structure\\$f$ [Hz]} &
+\makecell{Restraint\\$A_p$ [g]\\@ $T_p$ [ms]} &
+\makecell{Restraint\\$f$ [Hz]} &
+\makecell{Frequency\\ratio\\$r=f/f_c$} &
+DAF &
+\makecell{Chest g\\@ $T_g$ [ms]} \\
+\midrule
     \#1, Truck & 13.4 @ 69 & 3.6 & 0 & 8 & 0.45 & 1.69 & 23 @ 86\\
     \#2 Car & 22.2 @ 69 & 3.6 & 0 & 6 & 0.51 & 1.74 & 39 @ 94\\ \bottomrule
     
@@ -1454,7 +1473,10 @@ in the elastic case the max force and deflection occur at 45ms.  However in the 
 The maximum deflection thus occurs at the end of plastic deformation at 50 ms.
 
 \begin{equation*}
-    \text{Initial Kinetic Energy} = \text{Energy Density} \times \text{weight}=0.4V^2\times w = 0.4*(10mph)^2\times 26800 lb-in
+\begin{split}
+    \text{Initial Kinetic Energy} &= \text{Energy Density} \times \text{weight}\\
+    &=0.4V^2\times w = 0.4*(10mph)^2\times 26800 lb-in
+\end{split}
 \end{equation*}
 \begin{equation*}
     E_e = \frac{kx^2}{2}= \frac{2000*4^2}{2}=16000lb-in
@@ -1484,18 +1506,18 @@ Case 2:
 \centering
 \caption{Transient Responses for Elastic and Elasto-Plastic Cases}
     \label{tab:Impact_Excitation_Model_1}
-\begin{tabularx}{\TableLargeWidth}{@{}Z{2cm}Z{2cm}Z{2.5cm}YYY@{}}
+\begin{tabularx}{\TableLargeWidth}{@{}YYYYYY@{}}
 \toprule
 
-\multirow{ 2}{*}{\makecell{Case No}} & 
-\multirow{ 2}{*}{\makecell{Maximum\\Deformation\\in @ ms}} & 
-\multirow{ 2}{*}{\makecell{Maximum Force\\klbs @ ms}} & 
+ &  &  & 
 \multicolumn{3}{c}{Maximum Deceleration, g @ ms} \\
 
 \cmidrule(lr){4-6}
 
- &  &  & 
-\makecell{effective mass,\\$m_e$ (.667 klbs)} & 
+\makecell{Case No} & 
+\makecell{Maximum\\Deformation\\in @ ms} & 
+\makecell{Maximum\\Force\\klbs @ ms} & 
+\makecell{effective\\mass, $m_e$\\(.667 klbs)} & 
 \makecell{$m_1$ (1 klbs)} & 
 \makecell{$m_2$ (2 klbs)} \\ 
 
@@ -2056,7 +2078,7 @@ v_0 \omega_e
 
 \begin{tabularx}{\TableMediumWidth}{@{}llYYl@{}}
 \toprule
-\textbf{System} & \textbf{Trigonometry Function} & \textbf{Sine} & \textbf{Cosine} & \textbf{ArcTangent} \\ \midrule
+\textbf{System} & \textbf{\makecell{Trigonometry\\Function}} & \textbf{Sine} & \textbf{Cosine} & \textbf{ArcTangent} \\ \midrule
 
 Underdamped & Normal & $\sin$ & $\cos$ & $\tan^{-1}$ \\ 
 
@@ -2078,7 +2100,7 @@ constants are determined based on the initial conditions of the displacement and
 
 \subsubsection{Hysteresis Loop}
 
-the normalized acceleration vs. the normalized displacement plot, shown in \autoref{fig:hysteresis_curve} is referred to as the hysteresis loop
+the normalized acceleration vs. the normalized displacement plot, shown in \autoref{fig:hysteresis_curve} is referred to as the \gls{hysteresis-loop}
 
 \begin{figure}[H]
     \centering
@@ -2146,7 +2168,7 @@ Kelvin with elastic + plastic unloading approximates test well
 
 \subsubsection{Coefficient of Restitution and Damping Factor}
 
-the coefficient of restitution (COR) is defined as the ratio of
+the \gls{coefficient-of-restitution} (COR) is defined as the ratio of
 relative separation velocity to the relative approach velocity. 
 
 

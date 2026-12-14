@@ -57,7 +57,7 @@ Software Model -- mathematical representation of the system.
     \label{fig:sys_dia}
 \end{figure}
 
-Transfer function (\(H(s)\) -- describes how a system converts an input signal into an output signal)
+\Gls{transfer-function} (\(H(s)\) -- describes how a system converts an input signal into an output signal)
 
 \begin{equation}
     Y(s) = T(s)*R(s)
@@ -143,7 +143,7 @@ Loads are transferred to the vehicle body/occupant compartment
 
 To determine a specific transfer function (for example a body mount transfer function), the correct input (frame acceleration) and output (body acceleration) signals associated with that load path must be isolated first.
 
-Transfer function in crash analysis is often represented by a set of Finite Impulse Response (FIR) coefficients.
+Transfer function in crash analysis is often represented by a set of \glslink{finite-impulse-response}{Finite Impulse Response} (FIR) coefficients.
 
 hese coefficients describe how an input signal influences the output over time.
 
@@ -536,7 +536,7 @@ Type T body mounts (\autoref{fig:type_t}) \begin{itemize}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.4\linewidth]{crash_mech/figures/type_t_body_mounts.png}
+    \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/type_t_body_mounts.png}
     \caption{Type T Body Mount}
     \label{fig:type_t}
 \end{figure}
@@ -886,7 +886,7 @@ When attempting reverse prediction (body → frame) using FIR directly:
 \end{itemize}
 
 
-To overcome this limitation, Response Inverse Filtering (RIF) is introduced:
+To overcome this limitation, \glslink{response-inverse-filtering}{Response Inverse Filtering} (RIF) is introduced:
 
 \begin{itemize}
     \item RIF provides a stable and accurate method for backward prediction.

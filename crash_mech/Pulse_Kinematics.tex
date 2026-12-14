@@ -1,6 +1,6 @@
 \section{Crash Pulse and Kinematics}
 
-Crash Signature also called crash Pulse is the deceleration time history measured at a specific point in a vehicle during crash.
+Crash Signature also called \glslink{crash-pulse}{crash Pulse} is the deceleration time history measured at a specific point in a vehicle during crash.
 
 Crash Pulse represents how the vehicle structure responds dynamically during crash.
 
@@ -23,8 +23,8 @@ Crash Pulse is impacted by:
 There are two common body types:
 
 \begin{itemize}
-    \item Unitized Body \autoref{fig:unitized}
-    \item Body-on-Frame \autoref{fig:b_on_f}
+    \item \glslink{unitized-body}{Unitized Body} \autoref{fig:unitized}
+    \item \glslink{body-on-frame}{Body-on-Frame} \autoref{fig:b_on_f}
 \end{itemize}
 
 
@@ -75,7 +75,7 @@ X-shaped braces are dded across the passenger compartment to increase rigidity
 
 Rust is  not a major safety concern as the load bearing structure (frame) is robust and separate from the body panels. 
 
-The body is fastened to the framed by body mounts as shown in \autoref{fig:mount_b-on-f}.  
+The body is fastened to the framed by \glspl{body-mount} as shown in \autoref{fig:mount_b-on-f}.  
 
 \begin{figure}[H]
     \centering
@@ -200,7 +200,7 @@ Crash test data from an accelerometer is first pre-filtered at 4,000 Hz, creatin
 
 This data is then sampled at 12,500 Hz to produce the input acceleration, \(A_{in}\). 
 
-To extract the signal within the useful frequency range, a digital filter meeting the SAE J211 frequency response specifications is applied, producing the output acceleration, \(A_{out}\), which follows a defined amplitude gain relationship. 
+To extract the signal within the useful frequency range, a digital filter meeting the \gls{sae-j211} frequency response specifications is applied, producing the output acceleration, \(A_{out}\), which follows a defined amplitude gain relationship. 
 
 For an instrumentation system with input power Pin and voltage \(V_{in}\), and output power Pout and voltage \(V_{out}\), the system gain \(G\) in decibels is calculated accordingly.
 
@@ -217,7 +217,7 @@ if \(z_{out}\) and \(z_{in}\) the output and input impedance, are relatively equ
 
 AE J211 provides guidelines for selecting filter specifications and frequency response classes to ensure consistency in instrumentation and test reporting. 
 
-It defines channel classes (CFC) with specific tolerances for the passband, transition band, and stopband. 
+It defines \glslink{channel-frequency-class}{channel classes} (CFC) with specific tolerances for the passband, transition band, and stopband. 
 
 For example, Channel Class 60 is used for vehicle structural acceleration measurements, with precise decibel tolerances at key frequencies and defined slopes in the transition band. 
 
@@ -226,7 +226,7 @@ The ISO 6487 standard (2000) aligns closely with SAE J211, and both specify freq
 
 \begin{table}[H]
     \centering
-    \begin{tabularx}{\FigureMediumWidth}{@{}lY@{}}\toprule
+    \begin{tabularx}{\TableMediumWidth}{@{}lY@{}}\toprule
          Typical Test Measurement&  Channel Class \(f_H\)\\\midrule
          \textbf{Vehicle Structure Acceleration for use in:}& 
     \\
@@ -267,7 +267,8 @@ To prevent aliasing sampling rate should be at least \(5\times\) the \(-3dB\) fr
 
 \begin{table}[H]
     \centering
-    \begin{tabularx}{\TableLargeWidth}{@{}YYYYYYYYYY@{}}\toprule
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabularx}{\TableLargeWidth}{@{}cYYYYYYYYY@{}}\toprule
  Channel& \(f_L\) & \(a\) & \(f_H\) & \(b\) & \(f_N\) & \(c\)& \(d\) & \(e\) & \(g\) \\
  Class& (Hz)& (dB)& (Hz)& (dB)& (Hz)& (dB)& \multicolumn{2}{c}{(dB/octave)}&(dB)\\\midrule
  1000& 0.1& 0.5,-0.5& 1000& 0.5,-1& 1650& 0.5,-4& -9& -24&-30\\
@@ -319,7 +320,7 @@ The appropriate channel class depends on the type of measurement being analyzed.
 
 \subsubsection{Butterworth Filters}
 
-A Butterworth filter is designed to provide a maximally flat frequency response in the passband. This means it introduces no ripple in the passband and produces a smooth response.
+A \gls{butterworth-filter} is designed to provide a maximally flat frequency response in the passband. This means it introduces no ripple in the passband and produces a smooth response.
 
 The magnitude response of an $n$th order Butterworth filter is:
 
@@ -344,7 +345,7 @@ In SAE J211 applications, a 2nd order Butterworth filter is commonly used becaus
 
 \subsubsection{Chebyshev Filter}
 
-A Chebyshev filter is designed to achieve a faster roll-off (sharper cutoff) than a Butterworth filter by allowing ripples in the passband or stopband.
+A \gls{chebyshev-filter} is designed to achieve a faster roll-off (sharper cutoff) than a Butterworth filter by allowing ripples in the passband or stopband.
 
 The magnitude response for an $n$th order Chebyshev filter is:
 
@@ -940,7 +941,7 @@ Crash Pulse -- deceleration of the vehicle over time during the crash.
 \end{itemize}
 
 
-Dynamic Crush -- maximum compression of the vehicle during the crash (when the velocity slows to zero)
+\glslink{dynamic-crush}{Dynamic Crush} -- maximum compression of the vehicle during the crash (when the velocity slows to zero)
 
 \begin{itemize}
     \item C1 and C2 this occurs at \(\approx 80\) ms
@@ -992,7 +993,7 @@ After engine contact \(\rightarrow\) \(\approx14\) g deceleration
 \begin{figure}[H]
     \centering
 
-        \begin{tabularx}{\TableLargeWidth}{@{}YY@{}}
+        \begin{tabularx}{\FigureLargeWidth}{@{}YY@{}}
             \includegraphics[width=\linewidth]{crash_mech/figures/occ_disp_t_unbelt.png} & \includegraphics[width=\linewidth]{crash_mech/figures/occ_vel_disp_unbelt.png} \\
              & 
         \end{tabularx}
@@ -1040,7 +1041,7 @@ Engineers study these kinematics to design
     \item restraint systems
 \end{itemize}
 
-The goal is to slow the occupant down gradually.  This is called \textbf{ridedown}
+The goal is to slow the occupant down gradually.  This is called \gls{ridedown}
 
 \subsection{ Kinematic Variables}
 
@@ -1218,7 +1219,7 @@ If dashboard intrusion pushes the steering column upward or backward, it may not
 
 \subsection{Occupant Restraint Interaction and Ridedown}
 
-Restraint Coupling -- Restraint coupling describes how well the occupant stays connected to the vehicle's deceleration during a crash.
+Restraint Coupling -- \Gls{restraint-coupling} describes how well the occupant stays connected to the vehicle's deceleration during a crash.
 
 \begin{itemize}
     \item The vehicle slows down first

@@ -9,7 +9,7 @@ An electric battery stories and converts electrochemical energy to electrical en
     \label{fig:battery_sym}
 \end{figure}
 
-Automotive powertrains use \textit{secondary batteries}, which can be repeatedly charged and discharged. 
+Automotive powertrains use \glspl{secondary-battery}, which can be repeatedly charged and discharged. 
 
 (\ce{PbA}), nickel-metal hydride (\ce{NiMH}), and lithium-ion (Li-ion)
 
@@ -98,11 +98,11 @@ Alessandro Volta demonstrated that an electrical potential is generated when two
 A battery cell consists of:
 
 \begin{itemize}
-\item a \textbf{cathode} (typically a lithium metal oxide),
-\item an \textbf{anode} (typically graphite or a conductive metal),
-\item an \textbf{electrolyte},
+\item a \gls{cathode} (typically a lithium metal oxide),
+\item an \gls{anode} (typically graphite or a conductive metal),
+\item an \gls{electrolyte},
 \item \textbf{current collectors}, and
-\item a \textbf{separator}.
+\item a \gls{separator}.
 \end{itemize}
 
 The separator prevents internal short circuits while allowing ionic transport through the electrolyte.
@@ -118,7 +118,7 @@ During discharge, oxidation occurs at the anode (negative electrode) and reducti
 
 \subsection{Electrochemistry}
 
-Electrochemistry is the study of the relationship between chemical reactions and electricity. Battery operation is based on oxidation-reduction (\textit{redox}) reactions, in which electrons are transferred between chemical species.
+Electrochemistry is the study of the relationship between chemical reactions and electricity. Battery operation is based on oxidation-reduction (\gls{redox}) reactions, in which electrons are transferred between chemical species.
 
 \begin{itemize}
 \item \textbf{Oxidation}: loss of electrons.
@@ -135,10 +135,10 @@ An electrolyte contains mobile ions that enable charge transport within the batt
 A battery therefore converts chemical energy into electrical energy through controlled electrochemical reactions occurring within one or more interconnected cells.
 
 \begin{table}[H]
-
+    \centering
     \footnotesize
 
-\begin{tabularx}{\textwidth}{@{}p{2cm}XXp{6.5cm}c@{}}
+\begin{tabularx}{\TableLargeWidth}{@{}p{2cm}TTp{6.5cm}c@{}}
 \toprule
 \textbf{Chemistry} &
 \textbf{Electrode} &
@@ -331,7 +331,7 @@ The capacity in ampere-hours can be related to the energy in watt-hours by multi
 
 \subsection{Capacity Rate}
 
-the C rate is commonly used to describe batteries where C states for capacity rate.
+the \gls{c-rate} is commonly used to describe batteries where C states for capacity rate.
 
 C rate is a measure of how quickly the battery is charged or discharged relative to its maximum capacity
 
@@ -343,11 +343,11 @@ C rate is a measure of how quickly the battery is charged or discharged relative
     C/3 rate discharged the battery pack at one-third of the 1C current
 \end{example}
 
-State of charge (SOC) -- the portion of the total battery capacity that is available
+\Gls{state-of-charge} (SOC) -- the portion of the total battery capacity that is available
 for discharge. It is often expressed as a percentage, and can be seen as a measure of how
 much energy remains in the battery.
 
- depth of discharge (DOD) -- the portion of electrical energy stored in a battery
+ \gls{depth-of-discharge} (DOD) -- the portion of electrical energy stored in a battery
 that has been discharged. It is often expressed as a percentage.
 
 \begin{example}[SOC and DOD]
@@ -368,7 +368,8 @@ function of the chemical reaction within the battery that can vary with SOC rang
 
 
 \begin{table}[H]
-\begin{tabularx}{\TableLargeWidth}{@{}XlZ{1.5cm}Z{1.8cm}Z{1.5cm}Z{2cm}Z{2.5cm}@{}}
+\centering
+\begin{tabularx}{\TableLargeWidth}{@{}TlZ{1.5cm}Z{1.8cm}Z{1.5cm}Z{2cm}Z{2.5cm}@{}}
 
     \toprule
     Chemistry & Symbol & Cell Voltage (V) & Specific Energy (Wh/kg) & Cycle Life & Specific Power (W/kg) & Self-discharge (\% per month) \\
@@ -389,7 +390,875 @@ The rated voltage of a battery cell is the average voltage over a full discharge
 
 
 \begin{figure}[H]
+    \centering
     \includegraphics[width = \FigureMediumWidth]{elec_powertrain/figures/li_ion_discharge.png}
     \caption{Representative discharges curves for a 33.3 Ah Li-ion cell.}
     \label{fig:li_ion_discharge}
 \end{figure}
+
+Operating at high voltages can results in significant reduction in battery lifetime and operation at lower voltages can result in cell failure
+
+discharge curves are plots of a cell voltage and a function of capacity.
+
+One of the important characteristics is that as the rate of discharge is increased the cell terminal voltage (the voltage at the output terminals of the cell) drops because the internal resistance results in voltage drops within the cell due to the flow of current from the cell. These losses result in increased internal heating within  the cell and reduced available energy
+
+Specific Energy -- measure of the stored energy of a battery per unit weight
+
+\begin{itemize}
+    \item Li-Ion has the highest energy density of the batteries (approximately 3 to 5 times that of a lead acid battery)
+    
+\end{itemize}
+
+Cycle Life -- measure of the number of times a battery can be charged or discharged before reaching its end of life.
+
+\begin{itemize}
+    \item electrochemical batteries degrade with time and usage
+    \item temperature and cell voltage play a critical role in cycle life
+    \item Li-ion has the highest cycle life and \ce{NiMH} is similar
+\end{itemize}
+
+Specific Power -- measure of the discharge power available from a battery pack per unit weight.
+
+\begin{itemize}
+    \item Lead acid has a high specific power and used as starter battery for conventional cars.
+
+    \item Li-ion and NiMH have comparable specific powers
+\end{itemize}
+
+Self-Discharge -- electrochemical cells consumer energy even when not being charged or discharged this is a parasitic use of storage energy.  Self discharge rates are relatively high for nickel based batteries compared to their competitors
+
+\subsection{Lifetime and Sizing Considerations}
+
+electrochemical batteries can have a relatively short lifetime depending on chemistry.
+
+automotive products have to be designed for 1-012 year lifetimes.
+
+semiconductor devices (such as microprocessors or switches) exhibit minor degradation over time
+
+Electrochemical devices like batteries, fuel cells, and electrolytic capacitors can degrade relatively fast with age especially with increased usage.
+
+The market has shifted from relatively short-life lead-acid batteries to longer-life NiMH and Li-ion batteries.
+
+Time and charge/discharge cycles -- one of the characteristics of electrochemical cells is that the ability to store and chage degrates with time.  Repeated deep charge/discharge cycles can even more significantly result in a reduced lifetime
+
+Lifetime -- described using time (years) or repeated cycles.  Automotive batteries may have an additional requirement expressed ass range in miles or kilometers
+
+Beginning of Life (BOL) --  The beginning-of-life parameters are typically the values for
+the capacity and the internal resistance of the battery when it is initially manufactured.
+
+End of life (EOL) The end-of-life parameters are the values of critical components once
+they degrade with time or usage. A typical end-of-life criterion is for the battery energy storage capacity to drop to 80\% of the BOL value or for the internal resistance to
+increase by 50\%.
+
+The operating voltage of a lithium-ion battery directly affects its energy storage, performance, and lifespan. Charging the battery to a higher voltage increases the amount of stored energy but also accelerates battery degradation. Excessive voltage can cause electrolyte breakdown, increase the effects of impurities, and accelerate the loss of lithium from the electrodes. These effects increase internal resistance, reduce battery capacity, and shorten the battery's cycle life.
+
+Lowering the maximum cell voltage slows these degradation processes and extends battery life, although it also reduces the amount of energy the battery can store. This creates a trade-off between maximizing energy capacity and maximizing battery longevity.
+
+The float voltage is the voltage maintained after a battery is fully charged to offset self-discharge. As shown in Figure 3.6, increasing the float voltage increases battery capacity but significantly decreases the number of charge/discharge cycles. To balance these competing factors, many lithium-ion cells operate between 3.6–3.8 V, while BEV and HEV batteries typically charge to about 4.2 V under normal conditions and may briefly reach 4.3 V during pulsed operation.
+
+High temperatures significantly reduce the lifetime and reliability of lithium-ion batteries by accelerating the chemical reactions that cause degradation. According to the Arrhenius relationship, battery life is approximately halved for every 10°C increase in temperature. In hot climates, such as Phoenix, Arizona, battery temperatures can become much higher than the surrounding air because vehicles absorb heat from direct sunlight and hot pavement. The increased use of air conditioning also causes deeper battery discharges, further accelerating capacity loss and increasing internal resistance.
+
+Low temperatures also negatively affect battery performance. At temperatures below approximately \(-10^\circ C\) (\(14^\circ F\)), the electrolyte becomes more viscous and less conductive, reducing both the battery's available power and energy capacity. To maintain performance in cold climates, many manufacturers equip EVs with battery heaters, which ideally warm the battery while it is plugged in and charging to conserve driving energy.
+
+Time is another major factor influencing battery life. Electric vehicle batteries are typically designed to last 8–12 years, matching or exceeding the expected lifetime of the vehicle. As batteries age, the amount of active lithium gradually decreases, reducing their capacity. Maintaining the battery at a lower state of charge (SOC) helps reduce cell voltage, slowing electrolyte degradation and the loss of active lithium.
+
+Battery life testing is a lengthy process that involves repeated partial and full charge/discharge cycles on identical battery packs. As shown in Figure 3.7, battery performance is evaluated by measuring the number of cycles from the beginning of life (BOL) until the end of life (EOL), which is typically defined as the point when the battery's capacity has decreased to 80\% of its original value.
+
+\begin{equation}
+    \text{DOD} = \frac{N_{100\%}}{N}\times 100\%
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(N_{100\%}\) -- is the number of cycles for a \(100\%\)DOD and \(N\) is the number of cucles for a given DOD
+\end{itemize}
+
+When sizing a battery for a battery electric vehicle (BEV), it is often reasonable to assume a constant energy throughput over the battery's lifetime. However, the actual cycle life depends strongly on the battery's depth of discharge (DOD).
+
+Hybrid electric vehicle (HEV) batteries typically achieve much longer lifetimes because they operate over a shallower state-of-charge (SOC) range rather than using the full battery capacity. Limiting the depth of discharge reduces battery degradation and greatly increases the number of charge/discharge cycles.
+
+For example, a typical HEV battery may provide approximately 3,000 cycles when operating at a 75\% DOD (from 95\% SOC to 20\% SOC). Reducing the depth of discharge to 50\% DOD (from 95\% SOC to 45\% SOC) can increase the cycle life to around 9,000 cycles. Even smaller charge and discharge swings can allow HEV batteries to achieve hundreds of thousands of cycles, making shallow cycling one of the most effective methods for extending battery life.
+
+Cyccle Lifetime Index (L) --  used as a parameter to quantify battery life
+
+\begin{equation}
+    N = N_{100\%} \left(\frac{100\%}{DOD}\right)^L
+\end{equation}
+
+
+\begin{example}[BEV Battery Sizing]
+    Determine the BOL kilowatt-hour storage required in a BEV battery pack based on the following requirement:
+    \begin{itemize}
+        \item eight years of operation
+        \item an average of 48km of driving per say (\(s_{day}\) over the 365 days of the year
+        \item daily charging
+        \item average battery output energy per kilometer \(E_{km}=180 Wh/km\)
+    \end{itemize}
+
+    Assume \(L=1\) and \(N_{100\%}=1000\), two parallel battery strings with 96 Li-ion cells per string with a total number of cells \(N_{cell}=192\) and a nominal voltage of 2.75 V per cell
+
+    Determine the ampere-hours per cell and the vehicle ranges at BOL and EOL.
+
+    Total number of cycles:
+    \begin{equation*}
+        N = 8 \text{ years}\times 365\frac{\text{charges}}{\text{year}}=2920 \text{ cycles}
+    \end{equation*}
+
+    The average daily battery output energy \(E_{day}\) is
+    \begin{equation*}
+        E_{day}=s_{day}E_{km}=48km \times 0.18 \frac{kWh}{km}=8.64 kWh
+    \end{equation*}
+
+    The required DOD can be determine from:
+    \begin{equation*}
+        DOD=\left(\frac{N_{100\%}}{N}\right)^{1/L}\times 100\%=34.25\%
+    \end{equation*}
+    The BOL storage is
+    \begin{equation*}
+        E_{BOL} = \frac{E_{day}}{DOD}= \frac{8.64 kWh}{0.3425}=25.23 kWh
+    \end{equation*}
+    The EOL storage is
+    \begin{equation*}
+        E_{EOL}=0.8 \times E_{BOL}=20.18 kWh
+    \end{equation*}
+
+    The pack as a total of 192 battery cells with two strings of 96 cells in series .  The pack voltage is thus:
+    \begin{equation*}
+        V_{bp} = \frac{N_{cell}}{2}V_b=\frac{192}{2}\times 3.75V = 360 V
+    \end{equation*}
+    The pack ampere-hours \(Ah_{bp}\) is 
+    \begin{equation*}
+        Ah_{bp} = \frac{E_{BOL}}{V_{bp}}=\frac{25230}{360}Ah=70.08Ah
+    \end{equation*}
+
+    The cell ampere-hours \(Ah_b\) is then
+
+    \begin{equation*}
+        Ah_b=\frac{Ah_{bp}}{2}=\frac{70.08}{2}Ah=35.04Ah
+    \end{equation*}
+
+    The vehicle range at BOL is:
+
+    \begin{equation*}
+        \text{Range(BOL)}=
+        \frac{E_{BOL}}{E_{km}}=\frac{25230}{180}km=140.2km
+    \end{equation*}
+
+    The vehicle range at EOL is
+
+    \begin{equation*}
+        \text{Range(EOL)}=
+        \frac{E_{EOL}}{E_{km}}=\frac{20180}{180}km=112.1km
+    \end{equation*}
+\end{example}
+
+\begin{example}[PHEV Battery Sizing]
+    Repeat the above exercise for an enhanced lifetime battery for use in a PHEV with a cycle lifetime index \(L=3\). A single string of batteries is assumed
+
+    The total  number of cycles is \(2920\) cycles and the average daily energy consumption \(E_{day}\) is 8.64 kWh.
+
+    The required DOD is:
+
+    \begin{equation*}
+        DOD = \left(\frac{N_{100\%}}{N}\right)^{1/L}\times 100\% = \left(\frac{1000}{2920}\right)^{1/3}\times 70\% =
+    \end{equation*}
+
+    Thus to have an 80\% SOC after 2920 cycles the BOL storage is 
+    \begin{equation*}
+        E_{BOL} = \frac{E_{day}}{DOD}= \frac{8.64 kWh}{0.70}=12.34 kWh
+    \end{equation*}
+    The EOL storage is
+
+    \begin{equation*}
+        E_{EOL}=0.8\times E_{BOL}=9.87 kWh
+    \end{equation*}
+    The vehicle range at BOL is:
+
+    \begin{equation*}
+        \text{Range(BOL)}=
+        \frac{E_{BOL}}{E_{km}}=\frac{12340}{180}km=68.6km
+    \end{equation*}
+
+    The vehicle range at EOL is
+
+    \begin{equation*}
+        \text{Range(EOL)}=
+        \frac{E_{EOL}}{E_{km}}=\frac{9880}{180}km=54.9km
+    \end{equation*}
+    The cell and battery pack ampere hours are equal for a single string and are:
+    \begin{equation*}
+        Ah_b = Ah_{bp}=\frac{E_{BOL}}{V_b} = \frac{12340}{360} Ah = 34.3Ah
+    \end{equation*}
+\end{example}
+
+The U.S. Department of Energy, through Idaho National Laboratory and the Center for Evaluation of Clean Energy Technology, tested electric vehicles in the hot desert climate of Phoenix, Arizona to evaluate battery degradation under real-world conditions. During testing, battery packs were periodically removed from the vehicles and discharged at a constant power to measure changes in capacity as mileage increased.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/2013_focus_BEV.png}
+    \caption{2013 Ford Focus BEV voltage versus capacity discharged during the static discharge test at a C/3 rate. (Data courtesy of Idaho National Laboratory and the Center for Evaluation of Clean Energy Technology, an Intertek Company).}
+    \label{fig:2013_focus_BEV}
+\end{figure}
+
+For the 2013 Ford Focus BEV (LG Chem battery), the battery was discharged at a constant 8 kW. As the battery discharged, its voltage dropped from approximately 360 V to 260 V. The battery's initial capacity was 74.44 Ah at 589 km and decreased to 71.42 Ah after 6,729 km, 67.53 Ah after 19,429 km, and 57.89 Ah after 38,621 km. After 36 months, the battery retained only 77.8\% of its original capacity, representing a 22.2\% degradation \autoref{fig:2013_focus_BEV}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/2013_CHEVY_BOLT.png}
+    \caption{2013 Chevy Volt PHEV voltage versus capacity discharged during the static discharge test at a 10 kW rate. (Data courtesy of Idaho National Laboratory and the Center for Evaluation of Clean Energy Technology, an Intertek Company)}
+    \label{fig:2013_chevy_bolt}
+\end{figure}
+
+The 2013 Chevy Volt PHEV, which uses a similar LG Chem battery chemistry, was tested at a 10 kW discharge rate. Its battery capacity decreased from 46.46 Ah at 7,227 km to 38.00 Ah after 257,541 km. After 44 months, the battery retained 81.8\% of its original capacity, corresponding to an 18.2\% degradation (\autoref{fig:2013_chevy_bolt}).
+
+The test results show that the PHEV battery degraded more slowly than the BEV battery because the gasoline engine limits the battery's depth of discharge (DOD) by keeping it within a narrower state-of-charge range. Although the Chevy Volt was driven in electric-only mode for only about 20\% of the total distance, the battery continued to support energy management during hybrid operation. Additionally, the vehicle operated with the air conditioning running for over 90\% of the test, making these relatively harsh operating conditions. These results demonstrate that shallower battery cycling significantly improves battery longevity.
+
+\subsection{Battery Charging. Protection and Management Systems}
+
+All batteries have similar charging profiles
+
+Generally when discharging the battery can accept a significant charge current.  
+
+At specific voltages the current is reduced to ensure correct charging voltage to the battery.
+
+The maximum cell voltage for the Li-ion battery is an important factor in the lifetime of the battery.
+
+Initially a battery is charged at a constant current when at \(\approx 80\%\) SOC the charge current is reduced in order to control the voltage applied to the battery.
+
+The current is tapered in order to maintain the appropriate battery voltage and thus the SOC slowly increases and can take longer from 80\% to 100\% to charge.
+
+Batteries can be the source of failure during in dangerous situations.  
+
+An automotive battery pack must undergo rigorous testing to ensure benign failure modes.
+
+The battery should not emit parts, fire or toxic/hazardous gases
+
+Care must be taken in manufacturing, transporting, using and recycling batteries and safety standards have been developed to define the level of danger from an automotive battery
+
+Examples of Safety Tests:
+\begin{itemize}
+    \item Penetration: Penetration of the pack can expose the lithium-based materials to air, resulting in fire.
+    \item Crush: A battery pack must not become hazardous if it is crushed in a collision.
+    \item Thermal stability: A battery pack can be susceptible to thermal runaway if the pack temperature is too high. This was a significant problem for sodium-sulfur batteries but is generally not a problem for Li-ion. Li-ion batteries are thermally safe up to 80 C.
+    \item Potentially dangerous reactions can occur at higher temperatures, and additional safety features must be implemented in order to reduce the likelihood of emissions of flames or hazardous gases. Reference the Further Reading section.
+    \item Overcharge/overdischarge: These conditions can cause internal heating with the possibility of thermal runaway.
+    \item External short: An external short can result in a very significant internal power dissipation within the battery with associated heating, elevated temperatures, and thermal runaway
+\end{itemize}
+
+A battery pack is a complex energy storage system.
+
+To carry out the basic task for storing energy a \gls{battery-management-system} (BMS) is required to take all the battery and vehicle information and ensure safe operation of the battery.
+
+A BMS has the following tasks:
+
+\begin{itemize}
+    \item Monitor voltage, current, power, and temperature
+    \item Estimate the SOC
+    \item maintain a healthy battery and conduct diagnostics
+    \item protect against fault conditions such as overcurrent, overcharge, undercharge, short circuit, and excessively high or low temperatures
+    \item Control power-up, power-down, and pre-charge
+    \item Communicate with the vehicle
+    \item Balance the cells
+\end{itemize}
+
+\subsection{Battery Models}
+
+Electrochemistry -- study of the relationship between electricity and chemical reations.
+
+A spontaneous process is a process which can proceed on its own without any outside assistance. A battery is an example of a sontaneous electrochemical redox rations converting chemical energy and generating and electromotive force (emf) and performing electrical work.
+
+Gibbs Free Energy -- measure of the reaction's ability to do work.  
+
+The open circuit reversible voltage of an electro-chemical cell \(V_r^0\) is the no-load open-circuit voltage of the cell and is related to the change in the Gibb's free energy \(\Delta G^0\) by the equation
+
+\begin{equation}
+    V_r^0= - \frac{\Delta G^0}{nF}
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item \(n\) -- represents the number of moles of electrons transferred according to the balanced equation for the redox reaction
+    \item \(F\) -- Faraday's constant (96,485 J/V-mol)
+\end{itemize}
+
+Josiah Gibbs was the first person to be awarded a PhD in enegineering from an American University (Yale) and he greatly contributed to the developement of chemical thermodynamics.
+
+As a electrochemical cell is discharged and the DOD increases (or the SOC reduces) the reactants within the cell are consumed and the concentrations of these reactions are reduced.
+
+Walther Nernst also contributed significantly and developed and equation relating the battery cell voltage \(V_b\) to the concentration of the reactants:
+
+\begin{equation}
+    V_b = V_r^0-\frac{RT}{nF}\log_e(Q_R)
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(R\) -- is the ideal gas constant 
+    \item \(T\) -- is the temperature
+    \item \(Q_R\) -- is the reaction quotient which is a function of the reactant concentrations.
+\end{itemize}
+
+This equation ( the Nerst Equation)  relates the cell voltage to the SOC or DOD  of the battery. 
+
+The nerst Equation strictly only applies when there is no current in the cell as we see that the cell voltage is dependent on the cell current. This relationship is governed by a number of voltage drops within the cell.
+
+There are three main voltage drops:
+
+\begin{itemize}
+    \item Ohmic -- internal battery resistance due to the termination and current collectors
+    \item Activation Polarization -- internal resistance due to charge transfer reactions faced by the electrons at the electrode-electrolyte junctions
+    \item Concentration Polarization -- the internal resistance faced by the ions due the electrolyte concentration
+\end{itemize}
+
+The battery cell voltage can thus be modified to be:
+
+\begin{equation}
+    V_b = V_r^0 -\frac{RT}{nF}\log_e Q_R-R_bI_b
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(R_b\) -- is the internal resistance of the battery due to the combined ohmic and polarization drops
+    \item \(I-b\) -- is the cell current
+\end{itemize}
+
+Finally the battery equation is modified to account for two significant voltage drops:
+
+\begin{equation}
+    V_b(I_b,y)=V_r^0-A\log_e(B\cdot y)-K\cdot y-Fe^{G\cdot(y-y_3)}-R_bI_b
+\end{equation}
+\begin{equation}
+    V_b(I_b,DOD)=V_r^0-A\log_e(B\cdot DOD)-K\cdot DOD-Fe^{G\cdot(DOD-DOD_3)}-R_bI_b
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item \(y\) -- variable that can be related to the capacity the DOD, SOC or the cell energy
+    \item \(y_3\) -- the value at which the exponential drop-off begins
+    \item \(A\), \(B\), \(K\), \(F\), and \(G\)  are values determined by curve fitting
+\end{itemize}
+
+The no-load voltage is thus: 
+\begin{equation}
+    V_{b(nl)}(DOD)=V_r^0-A\log_e(B\cdot DOD)-K\cdot DOD-Fe^{G\cdot(DOD-DOD_3)}
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/discharge_curve.png}
+    \caption{ Discharge curves for (a) 33.3 Ah cell and (b) simulation.}
+    \label{fig:discharge_curve}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+        \begin{tabularx}{\TableMediumWidth}{@{}Z{1.8cm}c*{7}{>{\centering\arraybackslash}X}@{}}
+        \toprule
+        & & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} \\
+        \midrule
+        \textbf{Ah}    & Ah & 0.3  & 2   & 28 & 32 & 33.3 & 8.3 & 25 \\
+        \textbf{Vcell} & V  & 4.15 & 4.1 & 3.7 & 3.2 & 2.5 & 4 & 3.75 \\
+        \textbf{DOD}   & \% & 1    & 6   & 84 & 96 & 100 & 25 & 75 \\
+        $\mathbf{y}$   & \% & 1    & 6   & 84 & 96 & 100 & 25 & 75 \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Curve-fitting coordinates for 33.3 Ah cell}
+    \label{tab:33Ah_cell_curvefit}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\TableMediumWidth}{@{}YYYYYcY@{}}
+        \toprule
+        $V_r^0$ (V) & $A$ (V) & $B$ (\%) & $F$ (V) & $G$ (\%) & $K$ (mV/\%) & $R_b$ ($\Omega$) \\
+        \midrule
+        4.18 & 0.0279 & 1 & 0.0281 & 0.231 & 0.0039 & 0.0028 \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Curve-fitting parameters for the 33.3 Ah cell.}
+    \label{tab:33Ah_cell_parameters}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/cell_volt_DOD.png}
+    \caption{(a) 33.3 Ah cell voltage versus DOD and (b) pack power versus DOD for 192 33.3 Ah cells.}
+    \label{fig:cell_volt_pack_pow_DOD}
+\end{figure}
+
+Once the cell voltage and current are known the battery pack terminal voltage and current can be determined.
+
+\begin{equation}
+    V_{bp}=N_{ser}V_b
+\end{equation}
+\begin{equation}
+    I_{bp}=N_{par}I_b
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item \(N_{par}\) -- number of strings in parallel 
+    \item \(N_{ser}\) -- number of cells in series for each string 
+    \item \(V_{bp}\) -- battery pack voltage
+    \item \(I_{bp}\) -- battery pack current
+    \item \(V_{bp}\) -- cell voltage
+    \item \(I_b\) -- cell current
+\end{itemize}
+
+The pack resistance is then found to be:
+
+\begin{equation}
+    R_{bp} = \frac{N_{ser}}{N_{par}}R_b
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(R_{bp}\) -- the battery pack resistance
+    \item \(R_b\) -- cell resistance
+\end{itemize}
+
+\begin{equation}
+    \eta_{dis} = \frac{V_{bp}I_{bp}}{V_{bp}I_{bp}+R_{bp}I^2_{bp}}\times 100\%=\frac{V_{bp}}{V_{bp(nl)}}\times 100\%
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(V_{bp(nl)}\) -- is the no-load battery pack terminal voltage
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureLargeWidth]{elec_powertrain/figures/ser_par_equiv_circuit.png}
+    \caption{Series-parallel battery pack equivalent circuits.}
+    \label{fig:ser_par_equiv_circuit}
+\end{figure}
+
+The efficiency of the battery during charging is the ratio of the input power minute the internal resistive loss to the input power:
+
+\begin{equation}
+    \eta_{ch} = \frac{V_{bp}I_{bp}-R_{bp}I_{bp^2}}{V_{bp}I_{bp}} \times 100\% = \frac{V_{bp(nl)}}{V_{bp}}\times 100\%
+\end{equation}
+
+\begin{example}[ Determining the Pack Voltage Range for a BEV]
+    What is the voltage range for the 33.3 Li-ion Ah cell when used in a BEV application with a DOD of 0\% to 100\%?
+    
+    What is the battery pack voltage range if 192 cells are arranged in series-parallel?
+
+    The cell voltage is \(4.18V\) at 0\% DOD and is \(2.5V\) when fully discharged
+
+    The 192 cells arranged in series-parallel results in the equivalent of 96 cells in series.
+
+    Thus the battery pack voltage is:
+    \begin{equation*}
+        V_{bp \text{ (0\% DOD)}}=4.18V\times 96 = 401 V
+    \end{equation*}
+    \begin{equation*}
+        V_{bp \text{ (100\% DOD)}}=2.5V\times 96 = 240 V
+    \end{equation*}
+\end{example}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/cell_discharge_HEV.png}
+    \caption{ Cell discharge curves for HEV operation.}
+    \label{fig:cell_discharge_HEV}
+\end{figure}
+
+The DOD for a HEV is lower than a HEV
+
+If we are planning on using
+only 50\% of the SOC of the battery between 25\% and 75\% with the typical SOC being 50\%, then the life of the battery will increase significantly. 
+
+The modeling can also become
+easier as we are largely dealing with the quasi-linear portion of the discharge curve, as
+shown in \autoref{fig:cell_discharge_HEV}. 
+
+\begin{equation}
+    V_b = V_{b(nl.y6)}-K(y-y_6)-R_bI_b
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(V_{b(nl,y6)}\) -- no-load voltage at \(y_6\) the equation can be expressed in terms of DOD as 
+\end{itemize}
+
+\begin{equation}
+    V_b = V_{b(nl.DOD6)}-K(DOD-DOD_6)-R_bI_b
+\end{equation}
+
+The cell internal resistance \(R_b\) can be determined by measuring the cell voltage drop with increased current.  Thus the voltage drop \(\Delta V\)
+ is estimated at 0.22V at 50\% of the rated Ah as the dischrage current increases from 11.1 A at \(C/3\) to 90A at \(2.7C\)
+
+ \begin{equation}
+     R_b = \frac{\Delta V}{I_{2.7C}-I_{c/3}}=\frac{0.22}{90-11.1}\Omega = 2.8 m\Omega
+ \end{equation}
+
+ The no load voltage at a 25\% DOD is:
+
+ \begin{equation}
+     V_{b(nl,DOD6)}=V_6 + R_bI_b=4.0V+0.0028\times 11.1 V = 4.03V
+ \end{equation}
+
+ The voltage drop is modeled by a straight line of slope \(K\) through the quasi-linear
+region between \((Ah_6 V_6)\) and \((Ah_7, V_7)\):
+
+\begin{equation}
+    K =\frac{V_6-V_7}{DOD_7-DOD_6} = \frac{4-3.75}{75-25} \frac{}{}
+\end{equation}
+
+\begin{example}[Determining the Pack Voltage Range for a HEV]
+
+What is the voltage range for the cell when used in a HEV application with a DOD of 25\% to 75\% and a load ranging from no-load to a full load of 6C?  What is the battery pack voltage if there are 192 cells arranged with 96 cells in series
+and two strings in parallel?
+
+At ano load the cell voltae is simply \(V_{b(nl,DOD6)}=4.03V\) At full load the 6C rate is 199.8 A and cell voltage is 
+\begin{equation*}
+    V_b = V_{b(nl,DOD6)}-K(DOD-DOD_6)-R_bI_b
+\end{equation*}
+\begin{equation}
+    V_b = 4.03 V = 0.005\times (75-25)V-0.0028\times 199.8V = 3..22 V
+\end{equation}
+Thus the cell output voltage ranges from \(3.22V\) to \(4.03V\)
+
+The 192 cells arranged in series-parallel results in 96 cells in series. Thus, we simply multiply the cell voltage by 96, obtaining a pack voltage ranging from 387 V at no-load to 309 V at full load.
+
+\end{example}
+
+Charging power can vary widely, from 2–20 kW for typical home chargers to tens of kilowatts for fast charging. The same battery equations used for discharge can be applied to charging by reversing the battery current sign. This ensures the terminal voltage is higher than the no-load cell voltage, allowing the battery to recharge.
+
+\begin{equation}
+    \text{BEV: }V_{b} = V_r^0 -A\log_e (By)-Ky- Fe^{G(y-y^3)}+R_bI_b
+\end{equation}
+\begin{equation}
+    \text{HEV: }V_{b} = V_{b(nl,y6)}-K(y-y_6)+R_bI_b
+\end{equation}
+
+Charging must be controlled to avoid exceeding the maximum cell voltage. Using a 4.3 V limit, high charging rates such as 3C may need to be reduced at low DOD (high SOC), reaching the limit around 20\% DOD (80\% SOC). Charging at 1C or below keeps the cell voltage within the safe limit.
+
+\begin{example}[ Example: Fast Charging a Battery Pack]
+    A 24 kWh battery pack can be fast charged from 0\% to 80\% SOC in 30 min. Determine the approximate charge current and power in order to achieve this charge time.
+
+    A 24kWh battery pack charged from 0\% to 80\% SOC requries
+    \begin{equation*}
+        0.8(24)=19.2 kWh
+    \end{equation*}
+    To recharge this energy in 30m (0.5h) the required average charging power is:
+
+    \begin{equation*}
+        P = \frac{19.2}{0.5}=28.4 kW
+    \end{equation*}
+
+    For a 360V battery pack the average charging current is:
+    \begin{equation*}
+        I = \frac{38.4 kW}{V}\approx 107A
+    \end{equation*}
+
+    The battery requires approximately 38.4 kW of charging power and an average 107 A charge current to reach 80\% SOC in 30 minutes
+    \begin{center}
+        \includegraphics[width = \FigureSmallWidth]{elec_powertrain/figures/equiv_charge.png}
+    \end{center}
+    
+\end{example}
+
+
+If the DOD is known the the cell voltage is as the no-load voltage is a function of the DOD
+\begin{equation}
+    V_b = V_{b(nl)}-R_bI_b
+\end{equation}
+
+Current is positive during discharge and negative for charging
+
+if the battery input or output power \(P_b\) is known  then the current and terminal voltage are determined
+
+\begin{equation}
+    P_b = V_b I_b = V_{b(nl)} I_b - R_bI_b^2
+\end{equation}
+\begin{equation}
+    R_bI_b^2-V_{b(nl)}I_b + P_b=0
+\end{equation}
+
+For charging the solution is:
+\begin{equation}
+    I_b = \frac{V_{b(nl)}-\sqrt{V_{b(nl)}-4R_bP_b}}{2R_b}
+\end{equation}
+
+For discharge the solution is:
+\begin{equation}
+    I_b = \frac{V_{b(nl)}-\sqrt{V_{b(nl)}-4R_b(-P_b)}}{2R_b}
+\end{equation}
+
+\begin{example}[Battery Discharge]
+A battery has 96 cells in series per string with two parallel strings. Each cell has a no-load voltage of 4.18 V and an internal resistance of 2.8 m\(\Omega\).
+Determine the pack current and voltage under a 80 kW discharge if the battery is fully charged. Determine the discharge efficiency of the battery.
+
+The no-load voltage when fully charged is 96 times 4.18 V or \(V_{bp(nl)} = 401.3 V\)., the pack resistance is:
+
+\begin{equation*}
+    R_{bp}= \frac{N_{ser}}{N_{par}}R_b = \frac{96}{2} \times 2.8 m\Omega = 134.4 m\Omega
+\end{equation*}
+\begin{equation*}
+    I_{bp}=\frac{401.3-\sqrt{401.3^2-4\times 0.1344\times 80000}}{2\times 0.1344}A =+214.8A
+\end{equation*}
+\begin{equation*}
+    V_{bp}=401.3V -0.1344\times 214.8V  =372.4V
+\end{equation*}
+\begin{equation*}
+    \eta_{dis}= \frac{V_{bp}}{V_{bp(nl)}} \times 100\% = \frac{372.4}{401.3} \times 100\% = 92.8\%
+\end{equation*}
+\end{example}
+\begin{example}[Battery Charge]
+    Determine the pack current and voltage under a 50 kW charge if the battery is fully discharged. The cell voltage drops to 2.5 V when fully discharged. How efficient is the charging of the battery at this power level?
+
+    The no-load voltage when fully discharged is 96 times 2.5 V or \(V_{bp(nl)}\) = 240 V. The pack resistance is as before.
+
+    \begin{equation*}
+    I_{bp}=\frac{240-\sqrt{240^2-4\times 0.1344\times (-50000)}}{2\times 0.1344}A =-188.4A
+\end{equation*}
+\begin{equation*}
+    V_{bp}=240V -0.1344\times (-188.4V)  =265.3V
+\end{equation*}
+\begin{equation*}
+    \eta_{dis}= \frac{V_{bp}}{V_{bp(nl)}} \times 100\% = \frac{240}{265.3} \times 100\% = 9-.5\%
+\end{equation*}
+\end{example}
+
+The usable battery capacity decreases as the C-rate increases due to higher resistive losses during high current discharge. This method for estimating cell energy applies specifically to the Li-ion cells discussed and may not apply to other battery chemistries.
+
+BEV battery capacity is typically rated at a low discharge rate, such as C/3. The total stored cell energy is approximated by:
+
+\begin{equation}
+    E_{cell} = Ah_{rated}V_{rated}+R_b
+I^2_{rated}\frac{h}{C_{rated}}\end{equation}
+
+Where:
+\begin{itemize}
+    \item \(h\) -- is one hour
+\end{itemize}
+
+At another discharge rate \(xC\), the effective cell voltage is estimated by accounting for the internal resistance drop:
+\begin{equation}
+    V_{xC}\approx V_{rated}-R_b(I_{xC}-I_{rated})
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item \(V_{xC}\) -- the the voltage at the other \(C\) rates
+    \item \(x\) -- the coefficient of the \(C\) rate
+\end{itemize}
+
+The available output energy at \(xC\) is 
+
+\begin{equation}
+    E_{xC}\approx E_{cell}-R_bI_{xC}^2 \frac{h}{x}
+\end{equation}
+
+The efficiency of the discharge (and also charge is also a function of the \(C\) rate
+
+\begin{equation}
+    \eta_{discharge} = \frac{E_{xC}}{E_{cell}}(\%) 
+\end{equation}
+\begin{equation}
+    \eta_{charge} = \frac{E_{cell}}{E_{xC}}(\%) 
+\end{equation}
+
+\begin{example}[Cell Capacity]
+
+The capacity of the cell is approximately \(33.3 Ah\) at \(C/3\) with a rated voltage of \(3.75 V\).
+Determine the capacity at \(3C\). Assume \(R_b = 2.8 m\Omega\).
+
+
+The total energy stored within the cell prior to discharge is equal to the product of the
+capacity and the rated voltage plus the resistive losses at \(C/3\).
+
+\begin{equation*}
+    E_{cell} = Ah_{C/3}V_{rated,C/3}+R_b I_{C/3}^2 \times 3h
+\end{equation*}
+\begin{equation*}
+    E_{cell} = 33.3 \times 3.75 Wh+0.0028 \times 11.1^2 \times 3 Wh
+\end{equation*}
+\begin{equation}
+    E_{cell}=125.91 Wh
+\end{equation}
+
+At 3C, the current increases to 99.9 A, and there is an increased internal resistive power loss that reduces the energy available from the cell.
+
+\begin{equation*}
+    E_{4C}=E_{cell}-R_bI_{3C}
+    ^2\times \frac{h}{3}=125.91Wh - 0.0028\times 99.9^2 \times \frac{h}{3}W=116.6Wh
+\end{equation*}
+Higher C-rates reduce available energy because internal resistive losses increase with the square of current. The amp-hour capacity may not decrease significantly because both available energy and nominal voltage decrease. The rated voltage of \(3.75 V\) is the average discharge voltage at \(C/3\), while higher rates like \(3C\) result in a lower average voltage due to increased losses.
+
+\begin{equation*}
+    V_{3C}\approx V_{rated}-R_b(I_{3C}-I_{rated})=3.75V-0.0028\times(99.9-11.1)V=3.5V
+\end{equation*}
+
+
+
+At the \(3C\) rule:
+
+\begin{equation*}
+    \eta_{discharge} = \frac{E_{xc}}{E_{cell]}}\times 100\% =\frac{116.6}{125.91}\times 100\% = 92.6\%
+ \end{equation*}
+
+ The capacity can be determined by dividing the output energy by the nominal voltage:
+ \begin{equation*}
+     Ah_{3C} = \frac{E_{3C}}{V_{3C}}=\frac{116.6}{2.50}Ah =33.3 Ah
+ \end{equation*}
+\begin{center}
+ \begin{tabularx}{\TableMediumWidth}{@{}ccYYY@{}}
+\toprule
+    Parameter & Unit & \(C/3\) (11.1A) & \(1C\) (33.3A) & \(3C\) (99.9 A) \\ \midrule
+    x & & 1/3 & 1 & 3\\
+    V & V & 3.75 & 3.69 & 3.50\\
+    Ah & Ah & 33.3 & 33.3 & 33.3 \\
+    Wh & Wh & 124.88 & 122.8 & 116.6\\
+    \(\eta\) & \% & 99.2 & 97.5 & 92.6\\ \bottomrule
+\end{tabularx}
+   
+\end{center}
+ 
+\end{example}
+
+\begin{example}[Fuel Economy of a BEV Vehicle with a Fixed Gear Ratio]
+
+The BEV has a 60 kWh battery. It is assumed that the combined battery and electric drive efficiency \(\eta_{ed}=85\%\), the charging efficiency from the plug \(\eta_{chg}=85\%\), and the gearing/transmission efficiency \(\eta_g=95\%\), as shown in
+Figure 3.19. The battery power drain during idle time is 200 W.
+
+Consider two different countries in determining the CO2 emissions per kilometer for the electrical energy from the plug: the United States with about 500 gCO2/kWh (electrical), and Norway with about 10 gCO2/kWh (electrical).
+
+The traction powers are \(P_{t13.478 kW}\) and \(P_{t2}=12.050 kW\)
+
+The overall traction energy for the drive cycle is \(E_{tc}=20.72\:MJ\:(5.76 kWh)\)
+
+the power required from the battery is:
+
+\begin{equation*}
+    P_b = \frac{P_t}{\eta_{ed}}
+\end{equation*}
+\begin{equation*}
+    P_{b1} = \frac{P_{t1}}{\eta_{ed}} = \frac{3.478}{0.85}kW=4.092kW
+\end{equation*}
+\begin{equation*}
+    P_{b2} = \frac{P_{t2}}{\eta_{ed}} = \frac{12.0505}{0.85} kW=14.176 kW
+\end{equation*}
+
+The battery power during ideal time is
+\begin{equation*}
+    P_{b3}=0.2kW
+\end{equation*}
+The energy consumed from the battery is simply the product of power and time:
+\begin{equation*}
+    E_b = P_b \times t
+\end{equation*}
+
+The battery output energies \(E_{b1}\), \(E_{b2}\) and \(E_{b3}\) are:
+\begin{equation*}
+    E_{b1}=P_{b1}\times t_1 = 4.092\times 1800\text{kJ}=7.37\text{MJ}
+\end{equation*}
+\begin{equation*}
+    E_{b2}=P_{b2}\times t_2 = 14.176\times 1200\text{kJ}=17.01\text{MJ}
+\end{equation*}
+\begin{equation*}
+    E_{b3}=P_{b3}\times t_3 = 0.2\times 600\text{kJ}=0.120\text{MJ}
+\end{equation*}
+
+The battery output energy over the drive cycle \(E_{bC}\) is
+
+\begin{equation*}
+    E_{bC} = E_{b1}+E_{b2}+E_{b3} = 24.5 \text{MJ} = 6.81 \text{kWh}
+\end{equation*}
+
+The BEV is fueled using electricity from the plug. Assuming a charging efficiency \(\eta_{chg}\)
+from the plug to the battery of 85\%, the supplied energy from the grid \(E_{in}\) is:
+\begin{equation*}
+    E_{in} = \frac{E_b}{\eta_{chg}}
+\end{equation*}
+
+The input energies are:
+
+\begin{equation*}
+    E_{in1}=\frac{E_{b1}}{\eta_{chg}}=\frac{7.37}{0.85}\text{MJ}=8.67 \text{MJ}
+\end{equation*}
+\begin{equation*}
+    E_{in2}=\frac{E_{b2}}{\eta_{chg}}=\frac{17.01}{0.85}\text{MJ}=20.01 \text{MJ}
+\end{equation*}
+\begin{equation*}
+    E_{in3}=\frac{E_{b3}}{\eta_{chg}}=\frac{0.12}{0.85}\text{MJ}=0.14 \text{MJ}
+\end{equation*}
+The required input energy \(E_{inC}\) for the cycle is
+
+\begin{equation*}
+    E_{inC}=E_{in1}+E_{in2}+E_{in3}=28.82\text{MJ}= 8.01 \text{KWh}
+\end{equation*}
+
+The powertrain efficiency of the vehicle from the battery to the output of the tractio motor is
+
+\begin{equation*}
+    \eta_{pt}= \frac{E_t}{E_b}
+\end{equation*}
+\begin{equation*}
+    \eta_{ptC}=\frac{E_{tC}}{E_{BC}}=\frac{20.72}{24.5}\times 100\%=84.6\%
+\end{equation*}
+
+The fuel consumption (FC) of the vehicle and related fuel economy are typically based on the input energy from the plug:
+\begin{equation*}
+    FC = \frac{E_{in}}{s} \left(\text{in}\frac{\text{Wh}}{\text{km}}\right)
+\end{equation*}
+\begin{equation*}
+    FC = \frac{E_{inC}}{s} =\frac{8.01 kWh}{55km} = 146 \frac{Wh}{km}
+\end{equation*}
+
+An equivalent mpg is estimated for BEVs on the basis of a simple calculation, and is
+termed mpge. An energy density of 33.705 kWh/gal (US) is used as the basis
+
+\begin{equation*}
+    \text{mpge} = \frac{\displaystyle\frac{s}{1.609}}{E_{in}\times\displaystyle\frac{\text{gal}}{33.705\text{ kWh}}}
+\end{equation*}
+\begin{equation*}
+    \text{mpge} = \frac{\displaystyle\frac{55 \text{miles}}{1.609}}{\displaystyle 8.01\times\frac{\text{gal}}{33.705\text{ kWh}}}=144\text{ mpge}
+\end{equation*}
+
+BEV carbon emissions depend on the electricity source. Emissions are estimated using the grid’s carbon intensity \((g\ce{CO2}/\text{kWh}\). The U.S. averages about 500 \(g\ce{CO2}/kWh\), while cleaner grids like Norway and France are much lower due to hydroelectric and nuclear power. Coal-based grids have higher emissions.
+
+\begin{tabularx}{\TableLargeWidth}{@{}
+Z{1.4cm}
+Z{1cm}
+Z{1cm}
+Z{1cm}
+Y
+Z{1.8cm}
+Z{1.4cm}
+Z{1.25cm}
+Z{2.75cm}
+@{}}
+\toprule
+Speed \((\text{km}/\text{h})\) & 
+Time \((\text{s})\) & 
+\(E_b\) \((\text{MJ})\) & 
+\(E_{in}\) \((\text{MJ})\) & 
+\(\eta_{pt}\) \((\%)\) & 
+\(FC\) \((\text{Wh}/\text{km})\) & 
+mpg (US) \((\text{mpge})\) & 
+Range \((\text{km})\) & 
+\(\ce{CO2}/\text{km}\) United States/Norway \((\text{g}\ce{CO2}/\text{km})\) \\
+\midrule
+50 & 1800 & 7.37 & 8.67 & 85 & 96 & 217 & 732 & 41/1\\
+90 & 1200 & 17.01 & 20.01 & 85 & 185 & 113 & 380 & 93/1.8\\
+Idle & 600 & 0.12 & 0.14 & & -- & -- & -- & --\\
+Total & 3600 & 24.5 & 28.82 & 84.6 & 146 & 144 & 485 & 73/1.5\\
+\bottomrule
+\end{tabularx}
+\begin{equation*}
+    \frac{\text{g}\ce{CO2}}{\text{km}}=\frac{E_{inC}\times\displaystyle\frac{\text{g}\ce{CO2}}{\text{kWh}}}{\text{s}}=\frac{8.01 \times 500\displaystyle\frac{\text{g}\ce{CO2}}{\text{kWh}}}{55}=73 \frac{\text{g}\ce{CO2}}{\text{km}}
+\end{equation*}
+\begin{equation*}
+    \text{Range}= \frac{\text{kWh}_b}{E_b/s}= \frac{60}{6.81/55}\text{km}=485\text{km}
+\end{equation*}
+\end{example}

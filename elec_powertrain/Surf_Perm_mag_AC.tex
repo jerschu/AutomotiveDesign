@@ -1,0 +1,1385 @@
+\section{Surface-Permanent-Magnet AC Machines}
+
+Consider a single turn coil set \(a\) composed of two conductors \(a_{1+}\) and \(a_{1-}\) and located on the stator.
+
+The coil set is linked by a spinning magnetic field created by north and south permanent magnets which  are located on  the exterior of the rotor with radius \(r\).  The rotor position \(\theta\) is aligned along with the magnetic axis.  
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureLargeWidth]{elec_powertrain/figures/single_cell_coil.png}
+    \caption{Simple single-coil machine}
+    \label{fig:single_coil}
+\end{figure}
+
+As the rotor spins in the direction of the solid arrow the magnets spin and the rotor position changes.
+
+\begin{itemize}
+    \item When oriented at \(\theta=0^\circ\)  the coil links the total pole magnetic flux
+    \item As the magnets rotate past \(\theta = 0\), conductors \(a_{1+}\) and \(a_{1-}\) experience positive and negative magnetic fields from the north and south poles, respectively. By Faraday’s law, this rotation induces a voltage in coil \(a_1\). The resulting back EMF, \(e_{a1}(t)\), alternates between positive and negative values as the poles pass the conductors, producing a square-wave voltage profile.
+\end{itemize}
+
+The phase coils are typically distributed in multiple slots in the stator. We now add a
+second coil \(a_2\), composed of two conductors, \(a_{2+}\) and \(a_{2-}\), to the phase a winding and
+offset this coil by \(30^\circ\) with respect to \(a_1\),
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{elec_powertrain/figures/two_coil.png}
+    \caption{Two-coil machine.}
+    \label{fig:two_coil}
+\end{figure}
+
+A square-wave voltage waveform is also induced on the second coil due to the spinning
+magnet. he waveforms for the two coil voltages, \(e_{a1}\) and \(e_{a2}\), and the resulting per-phase voltage \(e_{aa}\) are shown in  \autoref{fig:coil_phase_volt}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/coil_phase_volt.png}
+    \caption{Coil and phase voltages for phase \(a\).}
+    \label{fig:coil_phase_volt}
+\end{figure}
+
+\begin{equation}
+    e_{aa}(\theta)=e_{a1}(\theta)+e_{a2}(\theta)
+\end{equation}
+
+add the two other phases, b and c, with each having two coils, to create the
+basic three-phase machine as shown in 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{elec_powertrain/figures/two_coil_3phase.png}
+    \caption{Simple three-phase, two-pole
+machine with two series coils per winding.}
+    \label{fig:two_coil_3phase}
+\end{figure}
+
+\begin{equation}
+    E_{an}(\theta)=e_{aa}(\theta)+e_{bb}(\theta)\cos(120^\circ)+e_{cc}(\theta)\cos(240^\circ)=e_{aa}(\theta)-\frac{1}{2}\left[e_{bb}(\theta)+e_{cc}(\theta)\right]
+\end{equation}
+
+The 2004 Toyota Prius traction motor has 48 stator slots and 8 rotor poles, giving 6 slots per pole and 2 slots per phase per pole in its three-phase design. Its experimental per-phase back EMF waveform closely matches the theoretical waveforms shown in Figure 9.6(e)–(f).
+
+AC machines produce sinusoidal waveforms with minimal harmonic distortion. The Toyota Prius waveform has significant distortion, which can be reduced through methods such as sinusoidally distributed windings, magnet shaping, winding skewing, and partial-pitch windings. A sinusoidally distributed winding varies the number of turns per slot according to the sine of its position, with phases b and c offset by 120° and 240° from phase a. Although this design produces less distortion, concentrated windings are cheaper and provide higher torque per ampere, making them well suited for automotive applications.
+
+The rms per-phase base EMF is proportional to flux lingage and rotor speed:
+
+\begin{equation}
+    E_{ph} = \frac{p}{\sqrt{2}}\lambda \omega_r
+\end{equation}
+
+
+Dephining the machine constant \(k=\frac{p}{\sqrt{2}}\lambda\) this becomes:
+
+\begin{equation}
+    E_{ph} = k \omega_r
+\end{equation}
+
+
+If the phase current is in phase with the back EMF, the electromagnetic power and torque are:
+
+\begin{equation}
+    P_{em}= 3 E_{ph} I_{ph} = T_{em} \omega_r
+\end{equation}
+
+\begin{equation}
+    T_{em}=\frac{3p}{\sqrt{3}}\lambda I_{ph}=3kI_{ph}
+\end{equation}
+
+Thus, back EMF is proportional to speed, while torque is proportional to phase current.
+
+\begin{note}
+    \centering 
+    using peak rather than RMS flux linkage requries a \(\sqrt 2\) adjustment
+\end{note}
+
+\begin{example}[Phase Voltage of SPM Machine]
+The eight-pole 2004 Toyota Prius traction machine is experimentally measured to
+have a back emf \(E_{ph} = 315 V_{rms}\) at \(N_r = 6000 rpm\). Determine the machine constant and flux linkage.
+
+The rotor frequency for this condition is
+
+\begin{equation}
+    f_r = \frac{N_r}{60}=\frac{6000}{60}Hz =100Hz
+\end{equation}
+
+The angular frequency is then:
+
+\begin{equation}
+    \omega_r = 2\pi f_r = 2 \pi \times 100 \text{rad s}^{-1}=628.3\text{rad s}^{-1}
+\end{equation}
+
+The machine constant is:
+
+\begin{equation}
+    k = \frac{E_{ph}}{\omega_r}=\frac{315}{628.3}\frac{V}{\text{rad s}^{-1}}=0.50\frac{V}{\text{rad s}^{-1}}
+\end{equation}
+
+The flux linkage is
+
+\begin{equation*}
+    \lambda = \frac{2}{p}k = \frac{2}{p}\times 0.5 Wb -\text{turns}=0.125\text{Wb}-\text{-9turns}
+\end{equation*}
+    
+\end{example}
+
+
+\subsection{ Per-Phase Analysis of SPM Machine}
+
+3 phase machines are simplified by created an equivalent per phase model.
+
+The self inductance of a single phasse of the three-phase machine \(L_{self}\) is:
+
+\begin{equation}
+    L_{self}=\mu_0\frac{N^2 A_{pole}}{2l_g}=\mu_0\frac{N^2 \pi r l}{2l_g}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(A_{pole}\) is the area of the magnetic pole
+    \item \(l_g\) is the length of the air gap
+    \item \(N\) is the number of stator turns per phase
+    \item \(l\) is the rotor length
+    \item \(r\) is the rotor radius
+\end{itemize}
+
+In a 3 phase machine the windings overlap causing mutual coupling.
+
+The windings are displaced by \(120^\circ\) with  respect to each other
+
+\begin{equation}
+    L_mi_a(t) = L_{self}i_a(t)+L_{self} \cos(120^\circ)i_b(t)+L_{self} \cos(240^\circ)i_c(t)
+\end{equation}
+\begin{equation}
+    L_m I_a(t) = L_{self}I_a(t) - \frac{1}{2}L_{self}\left[i_b(t)+i_c(t)\right]
+\end{equation}
+
+In a balanced three-phase machine, such as the SPM:
+
+\begin{equation}
+    i_a(t) +i_b(t)+i_c(t)=0
+\end{equation}
+
+This gives us the relationship between the per-phase magnetizing inductance and the single-phase self inductance
+
+\begin{equation}
+    L_m = \frac{3}{2}L_{self}
+\end{equation}
+
+\subsubsection{Per-Phase Equivalent Circuit Model for SPM Machine}
+
+There are two inductances in the per-phase model:
+
+\begin{itemize}
+    \item Leakage Inductance \(L_l\)
+    \item Magnetizing Inductance \(L_m\)
+\end{itemize}
+
+The combination of these inductance is the synchronous inductance \(L_s\)
+
+\begin{equation}
+    L_s = L_l+L_m
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureLargeWidth]{elec_powertrain/figures/per_phase_equiv_circ.png}
+    \caption{Per-phase equivalent circuit models of SPM machine.}
+    \label{fig:per_phase_equiv_circ}
+\end{figure}
+
+Under Normal operation the phase current \(I_{ph}\) in an SPM machine is controlled to be in phase with the per-phase back emf \(E_{ph}\)
+
+\subsubsection{ Phasor Analysis of SPM Machine}
+
+Using Kirchhoff's voltage law the voltages of the per-phase circuit can be summed as follows in phase form:
+
+\begin{equation}
+    \bar V_{ph}=\bar E_{ph}+R_s \bar I_{ph}+j\omega_e L_s \bar I_{ph}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(\bar V_{ph}\) is the per-phase supply voltage
+    \item \(\bar E_{ph}\) is the per-phase back emf
+    \item \(\bar I_{ph}\) and per-phase supply current phases
+    \item \(j\) is the complex operator \((=\sqrt{-1})\)
+    \item \(\omega_e\) is the electrical frequency in \(\text{rad}/\text{s}\)
+    
+\end{itemize}
+
+The per-phase current \(\bar I_{ph}\) is resolved into two components the quadrant current and the direct component:
+
+\begin{equation}
+    \bar I_{ph} = I_{ph,d}+jI_{ph,q}
+\end{equation}
+
+
+\begin{derivation}
+
+
+
+When the SPM machine is motoring, the quadrature current is in phase with the back emf and is the torque-generating component of current.
+
+The direct or field component
+is aligned with the permanent magnet and lags the quadrature component by \(90^\circ\).
+
+It is useful to express the voltages in rectangular or Cartesian format as follows:
+
+\begin{equation*}
+    \bar V_{ph} = V_{ph,d} + j V_{ph,q}
+\end{equation*}
+
+\begin{equation*}
+    \bar  E_{ph} = E_{ph,d} +j E_{ph,q}\end{equation*}
+
+It is assumed in this analysis that the back emf \(E_{ph}\)
+can be represented by the quadrature component
+only, thus simplifying the analysis. Therefore:
+
+\begin{equation*}
+    \bar E_{ph}= j E_{ph,q}=jk\omega_r
+\end{equation*}
+
+In these low-speed modes below the rated speed, the phase current \(I_{ph,q}\) and back emf \(E_{ph,q}\) are in phase for motoring and \(180^\circ\) out of phase for generating.
+
+The quadrature component of the supply voltage \(V_{ph,q}\) equals the back emf \(E_{ph,q}\) plus the ohmic voltage drop \(R_s I_{ph,q}\) across the stator resistance \(R_s\). The direct component of the supply voltage \(V_{ph,d} = -\omega_e L_s I_{ph,q}\) is dropped across the synchronous inductance \(L_s\).
+
+For the case of the SPM machine, the direct or magnetizing component \(I_{ph,d}\) is zero
+
+\begin{equation*}
+    \bar I_{ph} =j I_{ph,q}=j\frac{T_{em}}{3k}
+\end{equation*}
+
+\begin{equation*}
+    \bar V_{ph} = -\omega_e L_s I_{ph,q}+j(E_{ph,q}+R_s I_{ph,q})
+\end{equation*}
+
+since \(j^2 =-1\)
+
+\begin{equation*}
+    V_{ph,d}=-\omega_e L_s I_{ph,q}
+\end{equation*}
+\begin{equation*}
+    V_{ph,q}=E_{ph,q}+R_{s}I_{ph,q}
+\end{equation*}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/phase_diagram_SPM.png}
+    \caption{Phasor diagrams and equivalent circuit for SPM machine.}
+    \label{fig:phase_diagram_SPM}
+\end{figure}
+
+The apparent power supplied to the machine is given by
+
+\begin{equation*}
+    \bar S = 3 \bar V_{ph}\bar I_{ph}^*=P+jQ
+\end{equation*}
+
+Where:
+
+\begin{itemize}
+    \item \(P\) is the real power
+    \item \(Q\) is the reactive power
+    \item \(\bar I_{ph}^*\) is the complex conjugate of \(\bar I_{ph}\)
+\end{itemize}
+
+\begin{equation*}
+    \bar I_{ph} = I_{ph,d}+j I_{ph,q}
+\end{equation*}
+\begin{equation*}
+    \bar I_{ph}^* = I_{ph,d}-j I_{ph,q}
+\end{equation*}
+
+ the generic equation for apparent power is
+
+ \begin{equation*}
+     \bar S = 3\left(V_{ph,d}U_{ph,d}+V_{ph,q}I_{ph,q}\right)+3j\left(V_{ph,q}I_{ph,q}-V_{ph,d}I_{ph,q}\right)
+ \end{equation*}
+
+ In the case of a SPM machine with no d-axis current the apparent power is given by:
+
+ \begin{equation*}
+     \bar S = 3 V_{ph,q}I_{ph,q}-j3 V_{ph,d}I_{ph,q}
+ \end{equation*}
+
+ The real and reactive powers supplied to the machine are given by:
+
+ \begin{equation*}
+     P = 3 V_{ph,q}I_{ph,q}=3E_{ph,q}I_{ph,q}+3R_s I_{ph,q}^2
+ \end{equation*}
+  \begin{equation*}
+     Q = -3 V_{ph,d}I_{ph,q} = 3\omega_e L_s I_{ph,q}^2
+ \end{equation*}
+
+ The stator copper power loss is given by:
+
+ \begin{equation*}
+     P_{Rs}=3R_s I_{ph,q}^2
+ \end{equation*}
+
+ The electromagnetic power supplied to the machine is given by:
+
+ \begin{equation*}
+     P_{em}=3E_{ph,q}I_{ph,q}
+ \end{equation*}
+
+ If the no-load torque is Tnl, the output rotor power is given by
+
+ \begin{equation*}
+     P_r = 3E_{ph,q}I_{ph,q}T_{nl}\omega_r
+ \end{equation*}
+
+ The electromagnetic and rotor torques equations are given by
+
+ \begin{equation*}
+     T_{em}=3k I_{ph,q}
+ \end{equation*}
+ \begin{equation*}
+     T_r = 3kI_{ph,q}-T_{nl}
+ \end{equation*}
+
+ The machine power loss and efficiency are given by
+
+ \begin{equation*}
+     T_{m(loss)}=3 R_s I_{ph,q}^2+T_{nl}\omega_r
+ \end{equation*}
+ \begin{equation*}
+     \eta = \frac{P_r}{P}\times 100\%
+ \end{equation*}
+
+ The machine power factor is given by
+ \begin{equation*}
+     PF = \frac{P}{\bar S}
+ \end{equation*}
+
+ \end{derivation}
+
+ \begin{example}[Motoring and Generating Using an SPM Machine]
+
+An electric drive features an eight-pole surface permanent magnet (SPM) machine with the following parameters:
+
+\begin{align*}
+R_s &= 20~\text{m}\Omega, &
+k &= 0.3~\frac{\text{V}}{\text{rad/s}}, \\
+L_s &= 0.2~\text{mH}, &
+T_{\text{nl}} &= 2~\text{N}\cdot\text{m}.
+\end{align*}
+
+The rated operating conditions are
+
+\[
+P_{\text{rated}} = 80~\text{kW},
+\qquad
+T_{\text{rated}} = 280~\text{N}\cdot\text{m}.
+\]
+
+Determine the applied per-phase voltage and current, machine efficiency, and power factor for the following operating points:
+
+\begin{enumerate}[label=\roman*)]
+    \item Motoring at the rated condition.
+    \item Generating at the rated condition.
+    \item Motoring at $70~\text{N}\cdot\text{m}$ and half the rated speed.
+\end{enumerate}
+
+Assume magnetic saturation can be ignored.
+
+\textbf{Solution}
+
+i) Motoring at the Rated Condition
+
+The rotor speed is
+
+\[
+\omega_r
+=
+\frac{P_{\text{rated}}}{T_{\text{rated}}}
+=
+\frac{80\,000}{280}
+=
+285.71~\text{rad/s}.
+\]
+
+The corresponding rotor frequency is
+
+\[
+f_r
+=
+\frac{\omega_r}{2\pi}
+=
+\frac{285.71}{2\pi}
+=
+45.47~\text{Hz}.
+\]
+
+Since the machine has eight poles,
+
+\[
+f_e
+=
+\frac{p}{2}f_r
+=
+\frac{8}{2}(45.47)
+=
+181.88~\text{Hz},
+\]
+
+and the electrical angular frequency is
+
+\[
+\omega_e
+=
+\frac{p}{2}\omega_r
+=
+\frac{8}{2}(285.71)
+=
+1142.84~\text{rad/s}.
+\]
+
+During motoring operation, the electromagnetic torque must supply both the output torque and the no-load torque:
+
+\[
+T_{\text{em}}
+=
+T_r+T_{\text{nl}}
+=
+280+2
+=
+282~\text{N}\cdot\text{m}.
+\]
+
+The quadrature-axis phase current is therefore
+
+\[
+I_{\text{ph},q}
+=
+\frac{T_{\text{em}}}{3k}
+=
+\frac{282}{3(0.3)}
+=
+313.33~\text{A}.
+\]
+
+The back EMF is
+
+\[
+E_{\text{ph},q}
+=
+k\omega_r
+=
+0.3(285.71)
+=
+85.71~\text{V}.
+\]
+
+The quadrature-axis component of the supply voltage is
+
+\[
+\begin{aligned}
+V_{\text{ph},q}
+&=
+E_{\text{ph},q}
++
+R_sI_{\text{ph},q} \\
+&=
+85.71
++
+0.020(313.33) \\
+&=
+91.98~\text{V}.
+\end{aligned}
+\]
+
+The direct-axis component is
+
+\[
+\begin{aligned}
+V_{\text{ph},d}
+&=
+-\omega_eL_sI_{\text{ph},q} \\
+&=
+-1142.84
+(0.2\times10^{-3})
+(313.33) \\
+&=
+-71.62~\text{V}.
+\end{aligned}
+\]
+
+Thus, the magnitude of the supplied phase voltage is
+
+\[
+\begin{aligned}
+V_{\text{ph}}
+&=
+\sqrt{
+V_{\text{ph},d}^2
++
+V_{\text{ph},q}^2
+} \\
+&=
+\sqrt{
+(-71.62)^2
++
+(91.98)^2
+} \\
+&=
+116.60~\text{V}.
+\end{aligned}
+\]
+
+The machine losses consist of the no-load losses and the stator copper losses:
+
+\[
+\begin{aligned}
+P_{\text{m,loss}}
+&=
+T_{\text{nl}}\omega_r
++
+3R_sI_{\text{ph},q}^2 \\
+&=
+2(285.71)
++
+3(0.020)(313.33)^2 \\
+&=
+6.462~\text{kW}.
+\end{aligned}
+\]
+
+Therefore, the input power is
+
+\[
+P
+=
+P_r+P_{\text{m,loss}}
+=
+80+6.462
+=
+86.462~\text{kW}.
+\]
+
+The machine efficiency is
+
+\[
+\eta
+=
+\frac{P_r}{P}
+\times100\%
+=
+\frac{80}{86.462}
+\times100\%
+=
+92.53\%.
+\]
+
+The apparent power is
+
+\[
+\begin{aligned}
+S
+&=
+3V_{\text{ph}}I_{\text{ph}} \\
+&=
+3(116.60)(313.33) \\
+&=
+109.6~\text{kVA}.
+\end{aligned}
+\]
+
+Thus, the power factor is
+
+\[
+\text{PF}
+=
+\frac{P}{S}
+=
+\frac{86.462}{109.6}
+=
+0.7889,
+\]
+
+which is \textbf{lagging}.
+
+ii) Generating at the Rated Condition
+
+During generating or braking operation, the electromagnetic torque is negative. Accounting for the no-load torque,
+
+\[
+T_{\text{em}}
+=
+T_r+T_{\text{nl}}
+=
+-280+2
+=
+-278~\text{N}\cdot\text{m}.
+\]
+
+The mechanical and electrical speeds are unchanged from the rated motoring condition.
+
+The phase current is
+
+\[
+I_{\text{ph},q}
+=
+\frac{T_{\text{em}}}{3k}
+=
+\frac{-278}{3(0.3)}
+=
+-308.89~\text{A}.
+\]
+
+The quadrature-axis voltage is
+
+\[
+\begin{aligned}
+V_{\text{ph},q}
+&=
+E_{\text{ph},q}
++
+R_sI_{\text{ph},q} \\
+&=
+85.71
++
+0.020(-308.89) \\
+&=
+79.53~\text{V}.
+\end{aligned}
+\]
+
+The direct-axis voltage is
+
+\[
+\begin{aligned}
+V_{\text{ph},d}
+&=
+-\omega_eL_sI_{\text{ph},q} \\
+&=
+-1142.84
+(0.2\times10^{-3})
+(-308.89) \\
+&=
+70.60~\text{V}.
+\end{aligned}
+\]
+
+Therefore,
+
+\[
+\begin{aligned}
+V_{\text{ph}}
+&=
+\sqrt{
+V_{\text{ph},d}^2
++
+V_{\text{ph},q}^2
+} \\
+&=
+\sqrt{
+(70.60)^2
++
+(79.53)^2
+} \\
+&=
+106.35~\text{V}.
+\end{aligned}
+\]
+
+The machine losses are
+
+\[
+\begin{aligned}
+P_{\text{m,loss}}
+&=
+T_{\text{nl}}\omega_r
++
+3R_sI_{\text{ph},q}^2 \\
+&=
+2(285.71)
++
+3(0.020)(308.89)^2 \\
+&=
+6.296~\text{kW}.
+\end{aligned}
+\]
+
+The regenerative electrical power is
+
+\[
+P
+=
+P_r+P_{\text{m,loss}}
+=
+-80+6.296
+=
+-73.704~\text{kW}.
+\]
+
+The generating efficiency is
+
+\[
+\eta
+=
+\frac{P}{P_r}
+\times100\%
+=
+\frac{-73.704}{-80}
+\times100\%
+=
+92.13\%.
+\]
+
+The apparent power is
+
+\[
+\begin{aligned}
+S
+&=
+3V_{\text{ph}}|I_{\text{ph}}| \\
+&=
+3(106.35)(308.89) \\
+&=
+98.551~\text{kVA}.
+\end{aligned}
+\]
+
+Therefore,
+
+\[
+\text{PF}
+=
+\frac{P}{S}
+=
+\frac{-73.704}{98.551}
+=
+-0.7479,
+\]
+
+which corresponds to a \textbf{leading} power factor.
+
+iii) Motoring at $70~\text{N}\cdot\text{m}$ and Half Rated Speed
+
+The electromagnetic torque is
+
+\[
+T_{\text{em}}
+=
+T_r+T_{\text{nl}}
+=
+70+2
+=
+72~\text{N}\cdot\text{m}.
+\]
+
+Therefore, the phase current is
+
+\[
+I_{\text{ph},q}
+=
+\frac{T_{\text{em}}}{3k}
+=
+\frac{72}{3(0.3)}
+=
+80~\text{A}.
+\]
+
+Since the machine operates at half the rated speed,
+
+\[
+\omega_r
+=
+\frac{\omega_{r,\text{rated}}}{2}
+=
+\frac{285.71}{2}
+=
+142.86~\text{rad/s},
+\]
+
+and
+
+\[
+\omega_e
+=
+\frac{\omega_{e,\text{rated}}}{2}
+=
+\frac{1142.84}{2}
+=
+571.42~\text{rad/s}.
+\]
+
+The back EMF is
+
+\[
+E_{\text{ph},q}
+=
+k\omega_r
+=
+0.3(142.86)
+=
+42.86~\text{V}.
+\]
+
+The quadrature-axis supply voltage is
+
+\[
+\begin{aligned}
+V_{\text{ph},q}
+&=
+E_{\text{ph},q}
++
+R_sI_{\text{ph},q} \\
+&=
+42.86
++
+0.020(80) \\
+&=
+44.46~\text{V}.
+\end{aligned}
+\]
+
+The direct-axis voltage is
+
+\[
+\begin{aligned}
+V_{\text{ph},d}
+&=
+-\omega_eL_sI_{\text{ph},q} \\
+&=
+-571.42
+(0.2\times10^{-3})
+(80) \\
+&=
+-9.14~\text{V}.
+\end{aligned}
+\]
+
+Thus,
+
+\[
+\begin{aligned}
+V_{\text{ph}}
+&=
+\sqrt{
+V_{\text{ph},d}^2
++
+V_{\text{ph},q}^2
+} \\
+&=
+\sqrt{
+(-9.14)^2
++
+(44.46)^2
+} \\
+&=
+45.39~\text{V}.
+\end{aligned}
+\]
+
+The machine losses are
+
+\[
+\begin{aligned}
+P_{\text{m,loss}}
+&=
+T_{\text{nl}}\omega_r
++
+3R_sI_{\text{ph},q}^2 \\
+&=
+2(142.86)
++
+3(0.020)(80)^2 \\
+&=
+670~\text{W}.
+\end{aligned}
+\]
+
+The mechanical output power is
+
+\[
+P_r
+=
+T_r\omega_r
+=
+70(142.86)
+=
+10.0~\text{kW}.
+\]
+
+Therefore, the input power is
+
+\[
+P
+=
+P_r+P_{\text{m,loss}}
+=
+10.0+0.670
+=
+10.67~\text{kW}.
+\]
+
+The machine efficiency is
+
+\[
+\eta
+=
+\frac{P_r}{P}
+\times100\%
+=
+\frac{10.0}{10.67}
+\times100\%
+=
+93.72\%.
+\]
+
+The apparent power is
+
+\[
+\begin{aligned}
+S
+&=
+3V_{\text{ph}}I_{\text{ph}} \\
+&=
+3(45.39)(80) \\
+&=
+10.89~\text{kVA}.
+\end{aligned}
+\]
+
+Finally, the power factor is
+
+\[
+\text{PF}
+=
+\frac{P}{S}
+=
+\frac{10.67}{10.89}
+=
+0.9798,
+\]
+
+which is \textbf{lagging}.
+ \end{example}
+
+\subsubsection{Machine Saturation}
+
+the principles of saturation which were previously discussed for the brushed DC machine also applies the the SPM machine.  
+
+We see that one of the effects of saturation is a significant increase in the current required
+to generate the torque, resulting in increased machine power loss.
+
+\begin{example}[Motoring Using an SPM Machine with Magnetic Saturation]
+
+Recalculate the previous examples assuming that the machine constant $k$ and the synchronous inductance $L_s$ decrease by $25\%$ due to magnetic saturation at the rated torque.
+
+\textbf{Solution}
+
+Due to magnetic saturation, the machine constant and synchronous inductance are reduced by $25\%$. Therefore,
+
+\[
+k
+=
+0.3(1-0.25)
+=
+0.225~\text{N}\cdot\text{m/A},
+\]
+
+and
+
+\[
+L_s
+=
+0.2(1-0.25)
+=
+0.15~\text{mH}.
+\]
+
+The rated operating conditions and machine speed remain unchanged from the previous example. Thus,
+
+\[
+\omega_r
+=
+285.71~\text{rad/s},
+\]
+
+and
+
+\[
+\omega_e
+=
+1142.84~\text{rad/s}.
+\]
+
+At the rated motoring condition, the electromagnetic torque is
+
+\[
+T_{\text{em}}
+=
+T_r+T_{\text{nl}}
+=
+280+2
+=
+282~\text{N}\cdot\text{m}.
+\]
+
+The required per-phase quadrature-axis current is
+
+\[
+\begin{aligned}
+I_{\text{ph},q}
+&=
+\frac{T_{\text{em}}}{3k} \\
+&=
+\frac{282}{3(0.225)} \\
+&=
+417.78~\text{A}.
+\end{aligned}
+\]
+
+The back EMF is
+
+\[
+\begin{aligned}
+E_{\text{ph},q}
+&=
+k\omega_r \\
+&=
+0.225(285.71) \\
+&=
+64.28~\text{V}.
+\end{aligned}
+\]
+
+The quadrature-axis component of the supply voltage is
+
+\[
+\begin{aligned}
+V_{\text{ph},q}
+&=
+E_{\text{ph},q}
++
+R_sI_{\text{ph},q} \\
+&=
+64.28
++
+0.020(417.78) \\
+&=
+72.64~\text{V}.
+\end{aligned}
+\]
+
+The direct-axis component of the supply voltage is
+
+\[
+\begin{aligned}
+V_{\text{ph},d}
+&=
+-\omega_eL_sI_{\text{ph},q} \\
+&=
+-1142.84
+(0.15\times10^{-3})
+(417.78) \\
+&=
+-71.62~\text{V}.
+\end{aligned}
+\]
+
+Therefore, the magnitude of the supplied per-phase voltage is
+
+\[
+\begin{aligned}
+V_{\text{ph}}
+&=
+\sqrt{
+V_{\text{ph},d}^2
++
+V_{\text{ph},q}^2
+} \\
+&=
+\sqrt{
+(-71.62)^2
++
+(72.64)^2
+} \\
+&=
+102.00~\text{V}.
+\end{aligned}
+\]
+
+The machine losses consist of the no-load losses and stator copper losses:
+
+\[
+\begin{aligned}
+P_{\text{m,loss}}
+&=
+T_{\text{nl}}\omega_r
++
+3R_sI_{\text{ph},q}^2 \\
+&=
+2(285.71)
++
+3(0.020)(417.78)^2 \\
+&=
+11.044~\text{kW}.
+\end{aligned}
+\]
+
+The electrical input power is therefore
+
+\[
+\begin{aligned}
+P
+&=
+P_r+P_{\text{m,loss}} \\
+&=
+80+11.044 \\
+&=
+91.044~\text{kW}.
+\end{aligned}
+\]
+
+The machine efficiency is
+
+\[
+\begin{aligned}
+\eta
+&=
+\frac{P_r}{P}
+\times100\% \\
+&=
+\frac{80}{91.044}
+\times100\% \\
+&=
+87.87\%.
+\end{aligned}
+\]
+
+The apparent power of the machine is
+
+\[
+\begin{aligned}
+S
+&=
+3V_{\text{ph}}I_{\text{ph}} \\
+&=
+3(102.00)(417.78) \\
+&=
+127.84~\text{kVA}.
+\end{aligned}
+\]
+
+Finally, the power factor is
+
+\[
+\begin{aligned}
+\text{PF}
+&=
+\frac{P}{S} \\
+&=
+\frac{91.044}{127.84} \\
+&=
+0.7122.
+\end{aligned}
+\]
+
+Therefore, the machine operates with a \textbf{lagging power factor} of
+
+\[
+\boxed{\text{PF}=0.7122}.
+\]
+
+The reduction in the machine constant due to saturation requires a substantially larger phase current to produce the same electromagnetic torque. This increases the stator copper losses and reduces both the machine efficiency and power factor.
+\end{example}
+
+
+\subsubsection{SPM Torque–Speed Characteristics}
+
+The torque–speed characteristic of the SPM machine can be easily generated by modifying the earlier equations.
+
+\begin{derivation}
+    
+\begin{equation*}
+    V_{ph}=\sqrt{\left(\omega_e L_s I_{ph,q}\right)+\left(E_{ph,q}+R_s I_{ph,q}\right)^2}
+\end{equation*}
+
+The machine equations
+
+\begin{equation*}
+    \omega_r = \frac{2}{p}\omega_e
+\end{equation*}
+\begin{equation*}
+    I_{ph,q}=\frac{T_{em}}{3k}
+\end{equation*}
+\begin{equation*}
+    E_{ph,q}=k\omega_r
+\end{equation*}
+
+So:
+\begin{equation*}
+    V_{ph}^2 \left(\frac{p}{2}\omega_r L_s \frac{T_{em}}{3k}\right)^2 +\left(k\omega_r + R_s \frac{T_{em}}{3k}\right)^2
+\end{equation*}
+
+\begin{equation*}
+    \left\{\left(\frac{p}{2}L_s \frac{T_{em}}{3k}\right)^2 +k^2\right\}+\left(2R_s \frac{T_{em}}{3}\right)\omega_r+\left(R_s \frac{T_{em}}{3k}\right)^2-V_{ph}^2=0
+\end{equation*}
+
+The maximum no-load speed \(\omega_{r(nl)}\) for a given supply voltage can also be easily estimated.
+
+If \(R_s\) and \(T_{nl}\) are both assumed to negligibly small as is the case for the automotive traction machine then:
+
+\begin{equation*}
+    \omega_{r(nl)}\approx \frac{V_{ph}}{k}
+\end{equation*}
+
+\end{derivation}
+
+\begin{example}[Determining No-Load Speed]
+
+Determine the no-load speed for the machine presented earlier in Section~9.2.2.1 when the per-phase supply voltage is $122.5~\text{V}$. This is the maximum phase voltage available from a $300~\text{V}$ battery, as discussed in Chapter~13, Section~13.2. Ignore battery and converter losses.
+
+\textbf{Solution}
+
+At no load, the phase current is approximately zero. Therefore, the voltage drop across the stator resistance and the synchronous inductance can be neglected. The applied phase voltage is consequently approximately equal to the back EMF:
+
+\[
+V_{\text{ph}}
+\approx
+E_{\text{ph},q}
+=
+k\omega_{r,\text{nl}}.
+\]
+
+Therefore, the no-load rotor speed is
+
+\[
+\begin{aligned}
+\omega_{r,\text{nl}}
+&=
+\frac{V_{\text{ph}}}{k} \\
+&=
+\frac{122.5}{0.3} \\
+&=
+408.3~\text{rad/s}.
+\end{aligned}
+\]
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/torque_power_v_speed.png}
+    \caption{Plots of rotor torque and power versus speed for a constant supply voltage with torque limit.}
+    \label{fig:torque_power_v_speed}
+\end{figure}
+
+Converting this speed to revolutions per minute,
+
+\[
+\begin{aligned}
+n_{r,\text{nl}}
+&=
+\omega_{r,\text{nl}}
+\left(
+\frac{60}{2\pi}
+\right) \\
+&=
+408.3
+\left(
+\frac{60}{2\pi}
+\right) \\
+&=
+3899~\text{rpm}.
+\end{aligned}
+\]
+
+Therefore, the approximate no-load speed is
+
+\[
+\boxed{
+\omega_{r,\text{nl}}
+=
+408.3~\text{rad/s}
+=
+3899~\text{rpm}
+}.
+\]
+
+The torque--speed characteristic for the $280~\text{N}\cdot\text{m}$, $80~\text{kW}$ machine used in the earlier examples is shown in Figure~9.13 for a constant per-phase supply voltage of $122.5~\text{V}$.
+
+The output torque is limited to the rated maximum value of
+
+\[
+T_{\text{max}}
+=
+280~\text{N}\cdot\text{m}.
+\]
+
+The machine is capable of producing the full rated torque from zero speed up to the rated full-power speed. The rated mechanical speed corresponding to the $80~\text{kW}$ operating point is
+
+\[
+\begin{aligned}
+\omega_{r,\text{rated}}
+&=
+\frac{P_{\text{rated}}}{T_{\text{rated}}} \\
+&=
+\frac{80\,000}{280} \\
+&=
+285.71~\text{rad/s},
+\end{aligned}
+\]
+
+which corresponds to
+
+\[
+n_{r,\text{rated}}
+=
+285.71
+\left(
+\frac{60}{2\pi}
+\right)
+=
+2728~\text{rpm}.
+\]
+
+Thus, the machine produces the rated torque of $280~\text{N}\cdot\text{m}$ up to the full-power operating point of $80~\text{kW}$ at $2728~\text{rpm}$.
+
+Beyond the rated speed, the output torque decreases from $280~\text{N}\cdot\text{m}$ and approaches zero at the calculated no-load speed of $3899~\text{rpm}$. As the rotor speed increases, both the back EMF and synchronous reactance increase, reducing the current that can be supplied by the fixed voltage source. Consequently, both the available electromagnetic torque and output power decrease rapidly with increasing speed.
+
+Therefore, without field weakening, the machine operates with the following approximate characteristics:
+
+\[
+\begin{array}{c|c|c}
+\text{Operating Region} &
+\text{Torque Behavior} &
+\text{Power Behavior} \\
+\hline
+0 \leq n_r \leq 2728~\text{rpm}
+&
+T \approx 280~\text{N}\cdot\text{m}
+&
+\text{Increases with speed} \\
+2728 < n_r < 3899~\text{rpm}
+&
+\text{Drops with increasing speed}
+&
+\text{Drops with increasing speed} \\
+n_r = 3899~\text{rpm}
+&
+T \approx 0
+&
+P \approx 0
+\end{array}
+\]
+\end{example}
+
+\subsubsection{High-Speed Operation of SPM Machine above Rated Speed}
+
+High speed operation is desirable for all machines.
+
+the high-speed operation of the SPM machine in field-weakening mode is studied above the rated speed a new current component must be introduced to weaken the field due to the permanent magnet.
+
+Consider the single coil example with turns \(a_{1+q}\) and \(a_{1-q}\) carries the quadrature current \(I_{ph,q}\) and generates electromagnetic torque \(3kI_{ph,q}\) for a three-phase machine by interacting with the permanent magnet.
+
+From the left-hand rule, the interaction between the current and the magnet results in a clockwise torque on the conductor, but since the stator conductor is physically fixed, a counterclockwise torque acts on the rotor magnet to spin the rotor.
+
+Next, we will place a virtual second winding, or the direct-current winding, at \(90^\circ\) to the first winding.  (the rationale for this second winding is more easily understood when
+the machine is analyzed from a dq perspective)

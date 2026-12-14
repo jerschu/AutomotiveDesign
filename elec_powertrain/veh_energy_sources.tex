@@ -5,12 +5,12 @@
 The first self-propelled vehicles were steam-powered (fueled by coal and wood). 
 Steam was generated to power pistons by heating the furnace of an external combustion engine.
 
-The modern vehicle, first developed by Karl Benz in the 1880s, is based on an internal combustion engine (ICE).
+The modern vehicle, first developed by Karl Benz in the 1880s, is based on an \gls{internal-combustion-engine} (ICE).
 
 Early vehicles were unreliable, noisy, polluting, and difficult to start. 
 Meanwhile, modern electrical technologies were being invented as Nikola Tesla (partnering with George Westinghouse) and Thomas Edison battled to invent and establish supremacy for their respective alternating-current (AC) and direct-current (DC) power systems.
 
-Battery electric vehicles (BEVs), energized by lead-acid batteries and using DC power systems, competed with ICE vehicles in the 1890s. EVs did not have starting issues and had no tailpipe emissions. The low range of EVs was not a major issue, as the road system had yet to be fully developed.
+\Glspl{battery-electric-vehicle} (BEVs), energized by lead-acid batteries and using DC power systems, competed with ICE vehicles in the 1890s. EVs did not have starting issues and had no tailpipe emissions. The low range of EVs was not a major issue, as the road system had yet to be fully developed.
 
 In 1900, sales of EVs and ICE vehicles were comparable in the US, but EV sales were poor in subsequent years as French and German manufacturers (Renault, Peugeot, Daimler, and Benz) led the world in the development of ICE vehicles.
 
@@ -57,7 +57,7 @@ Tesla released the Roadster in 2007—the first mass-market Li-ion EV, using ove
 
 Nissan introduced the lower-cost Leaf in 2011, becoming the top-volume EV seller. Government support via emissions credits helped subsidize EVs. As battery prices fell, GM introduced the Chevy Bolt (2016) and Tesla the Model 3 (2017), both with ~200 miles of range.
 
-Hybrids (HEVs) from Toyota, Ford, Honda, etc., still dominate. Plug-in hybrids (PHEVs), like the Chevy Volt, offer daily electric range plus a gas engine. 
+\glslink{hybrid-electric-vehicle}{Hybrids} (HEVs) from Toyota, Ford, Honda, etc., still dominate. \glslink{plug-in-hybrid-electric-vehicle}{Plug-in hybrids} (PHEVs), like the Chevy Volt, offer daily electric range plus a gas engine. 
 
 Fuel cell EVs (FCEVs) convert hydrogen to electricity, emitting only water, but face challenges in low-carbon hydrogen production and refueling infrastructure. Hyundai, Toyota, and Honda introduced FCEVs starting in 2014.
 
@@ -71,7 +71,8 @@ The first law of thermodynamics reminds us energy can only change form. Much has
 \begin{table}[H]
     \centering
     \scriptsize
-\begin{tabularx}{\textwidth}{cZ{2cm}Z{1.625cm}YZ{1.5cm}Z{2.25cm}Z{1.625cm}Z{2cm}}
+    \setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\TableLargeWidth}{@{}lZ{2.6cm}YYYYYY@{}}
 \toprule
 & & \multicolumn{2}{c}{\textbf{Specific Energy}} & & & \multicolumn{2}{c}{\textbf{\ce{CO2} Emissions}} \\ 
 \cline{3-4} \cline{7-8}
@@ -82,7 +83,7 @@ The first law of thermodynamics reminds us energy can only change form. Much has
 & \textbf{Density (kg/L)} 
 & \textbf{Energy density (kWh/L)} 
 & \textbf{(kg\ce{CO2}/kg fuel)} 
-& \textbf{(g\ce{CO2}/kWh)} \\  
+& \textbf{(g\ce{CO2}/\allowbreak kWh)} \\  
 \midrule
 
 Gasoline & \ce{C8H18} (iso-octane) & 11.1--11.6 & 40.1--41.9 & 0.72--0.775 & 8.0--9.0 & 3.09 & 266 \\ 
@@ -193,7 +194,7 @@ Particulate Matter (PM) -- A mix of tiny particles from combustion. Too small to
 
 Carbon Monoxide (CO) -- A colorless, odorless gas from combustion that can cause poisoning or death. Diesel engines produce lower levels than gasoline engines.
 
-Greenhouse Gas (GHG) -- Any atmospheric gas that traps infrared radiation, contributing to the greenhouse effect.
+\glslink{greenhouse-gas}{Greenhouse Gas} (GHG) -- Any atmospheric gas that traps infrared radiation, contributing to the greenhouse effect.
 
 Carbon Dioxide (\ce{CO2}) -- A greenhouse gas from burning fossil fuels (approx. 37 billion metric tons annually from human activities) that adds to atmospheric \ce{CO2} and enhances the greenhouse effect.
 
@@ -254,13 +255,21 @@ Growing populations and automobile use drive pollution and greenhouse gases. The
 In 1975, the U.S. Congress introduced Corporate Average Fuel Economy (CAFE) standards, which have significantly improved average fuel economy for cars and light trucks. Projected fuel economy for 2025 is 54.5 mpg, up from 18 mpg in 1978.
 
 
-\begin{table}[H]
-\centering
-
-\begin{tabular}{p{1.2cm} p{14cm}}
+\begin{longtable}{@{}Z{1cm}p{\dimexpr\linewidth-1cm-2\tabcolsep\relax}@{}}
 \toprule
 \textbf{Year} & \textbf{Development} \\
 \midrule
+\endfirsthead
+\toprule
+\textbf{Year} & \textbf{Development} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\caption{Timeline of vehicle-related developments in California}
+\label{tab:california_timeline}\\
+\endlastfoot
 
 1940 &
 California's population reached 7 million people with
@@ -355,15 +364,7 @@ Hyundai fuel cell vehicle debuts in California.\\
 
 2015 &
 Volkswagen diesel emissions scandal becomes a big news story. \\
-
-\bottomrule
-\end{tabular}
-
-\caption{Timeline of vehicle-related developments in California}
-\label{tab:california_timeline}
-
-
-\end{table}
+\end{longtable}
 
 Vehicle emissions impact global and local environments via greenhouse gases and smog, while fuel supply raises security and economic concerns. This has driven increased regulation of emissions and fuel economy.
 
@@ -389,7 +390,7 @@ Several factors drive hybridization of commercial vehicles: defined routes, lowe
 
 \subsection{Drive Cycles}
 
-Drive cycles are standardized profiles for benchmarking fuel economy and emissions using a dynamometer. The EPA cycles (widely referenced in the US) are more rigorous than the NEDC (Europe), which overpredicts fuel economy. The JC08 standard is used in Japan, while WLTP is adopted globally.
+\Glspl{drive-cycle} are standardized profiles for benchmarking fuel economy and emissions using a dynamometer. The EPA cycles (widely referenced in the US) are more rigorous than the NEDC (Europe), which overpredicts fuel economy. The JC08 standard is used in Japan, while WLTP is adopted globally.
 
 The EPA uses five drive cycles (\autoref{tab:drive_cycle_parameters}): FTP (city, Fig. 1.6a), HFET (highway, Fig. 1.6b), US06 (aggressive, Fig. 1.6c), SC03 (city with A/C at 95°F, Fig. 1.6d), and FTP (cold). These capture variations due to temperature, HVAC use, and cold/hot starts.
 
@@ -436,7 +437,8 @@ Combined estimates for the Prius Eco: 58 mpg city, 53 mpg highway, 56 mpg combin
 \begin{table}[H]
 \centering
 
-\begin{tabularx}{\TableLargeWidth}{@{}lYYYYYYYZ{2.5cm}@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\TableLargeWidth}{@{}lYYYYYYYZ{2cm}@{}}
 \toprule
 Drive cycle & {\ce{CO2} (g/mile)} & {THC (g/mile)} & {CO (g/mile)} & {\ce{NOx} (g/mile)} & {PM (g/mile)} & {\ce{CH4} (g/mile)} & {\ce{N2O} (g/mile)} & {Unadj. fuel economy (mpg)} \\
 \midrule
@@ -459,7 +461,7 @@ Comparing gasoline and diesel (Tables 1.5, 1.6): Diesel has lower \ce{CO2}, THC,
 
 BEVs produce no tailpipe emissions to their performance is evaluated using energy consumption and fuel economy.
 
-BEV fuel economy is expressed as miles per gallon equivalent (MPGe) which is used to compare electrical energy to gasoline
+BEV fuel economy is expressed as \gls{mpge} (MPGe) which is used to compare electrical energy to gasoline
 
 1 US gallon of gasoline contains \(\sim 33.705 kWh\) of energy
 
@@ -603,10 +605,11 @@ EPA datasets (\autoref{tab:fuel-economy}) include emissions and energy consumpti
 \begin{table}[H]
 \centering
 \footnotesize
+\setlength{\tabcolsep}{3pt}
 \newcommand{\rowspace}{\TableRowSpace}
-\begin{tabularx}{\textwidth}{
-    Z{1.8cm}YYZ{1.125cm}Z{1.3cm}Z{1.7cm} Z{2.65cm}>{\centering\arraybackslash}m{1.9cm}
-}
+\begin{tabularx}{\TableLargeWidth}{@{}
+    T c c Z{1.35cm} Z{1.6cm} Z{1.85cm} c c
+@{}}
 \toprule
 \multirow{2}{*}{\textbf{Vehicle}} 
 & \multirow{2}{*}{\textbf{Type}} 
@@ -657,7 +660,7 @@ EPA datasets (\autoref{tab:fuel-economy}) include emissions and energy consumpti
 \label{tab:fuel-economy}
 \end{table}
 
-Well to wheel -- describes the overal energy flow from the oil or gas well when the fossil fuiel comes out of the ground to the ultimate usage in the vehicle to spin the wheels.
+\glslink{well-to-wheel-efficiency}{Well to wheel} -- describes the overal energy flow from the oil or gas well when the fossil fuiel comes out of the ground to the ultimate usage in the vehicle to spin the wheels.
 
 Argonne National Laboratory iin the US developed the GREET (Greenshouse gasses Regulated Emissions and energy used in transportation) a module used to estimate the emissions in EPA models.  
 Cradle-to-grave emissions go further by including:
@@ -705,10 +708,16 @@ Gas has \(\sim50\%\) generation efficiency
     Carbon emissions are \(198 \text{g\ce{CO2}/kWh}\) for gas and \(350 \text{g\ce{CO2}/kWh}\) for coal from \autoref{tab:E_fuels}:
 
     \begin{equation*}
-        \text{coal: \ce{CO2}/kWh (electrical)} = \frac{350 \ce{CO2}/kWh}{\eta_{coal}} = \frac{350 \ce{CO2}/kWh}{0.38} = 920 \text{ g\ce{CO2}/kWh (electrical)}
+    \begin{split}
+        \text{coal: \ce{CO2}/kWh (electrical)} &= \frac{350 \ce{CO2}/kWh}{\eta_{coal}} = \frac{350 \ce{CO2}/kWh}{0.38}\\
+        &= 920 \text{ g\ce{CO2}/kWh (electrical)}
+    \end{split}
     \end{equation*}
     \begin{equation*}
-        \text{gas: \ce{CO2}/kWh (electrical)} = \frac{350 \ce{CO2}/kWh}{\eta_{gas}} = \frac{350 \ce{CO2}/kWh}{0.5} = 396 \text{ g\ce{CO2}/kWh (electrical)}
+    \begin{split}
+        \text{gas: \ce{CO2}/kWh (electrical)} &= \frac{350 \ce{CO2}/kWh}{\eta_{gas}} = \frac{350 \ce{CO2}/kWh}{0.5}\\
+        &= 396 \text{ g\ce{CO2}/kWh (electrical)}
+    \end{split}
     \end{equation*}
 
     The emissions are them prorated according to their grid usage:
@@ -796,7 +805,7 @@ Lower energy density of batteries limits driving range compared to liquid fuels.
 
 \subsubsection{HEVs -- Hybrid Electric Vehicles}
 
-HEVs improve fuel efficiency through engine idling elimination, regenerative braking, engine load shifting, and operation near optimal efficiency points. Electric motors also provide high low-speed torque and enable engine downsizing.
+HEVs improve fuel efficiency through engine idling elimination, \gls{regenerative-braking}, engine load shifting, and operation near optimal efficiency points. Electric motors also provide high low-speed torque and enable engine downsizing.
 
 PHEVs -- Plug-in Hybrid Electric Vehicles
 
@@ -909,7 +918,8 @@ The results are summarized in Table 1.10. Conventional gasoline and diesel vehic
 \begin{table}[H]
 \centering
 \footnotesize
-\begin{tabularx}{\TableLargeWidth}{@{}llccccYYZ{2cm}@{}}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\TableLargeWidth}{@{}llccccYYc@{}}
 \toprule
 & \multirow{2}{*}{\textbf{Fuel}} 
 & \multirow{2}{*}{\textbf{Storage}} 

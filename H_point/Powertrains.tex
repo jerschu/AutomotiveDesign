@@ -130,21 +130,21 @@ The main priority of the vehicle package determines how dominant the powertrain 
 
 The final drive system distributes power to the wheels and strongly affects layout
 
-Front-Wheel Drive (FWD)
+\glsdisp{front-wheel-drive}{Front-Wheel Drive (FWD)}
 
 \begin{itemize}
     \item Engine mass over driven wheels improves traction 
     \item efficient for packaging and interior space
 \end{itemize}
 
-Rear-Wheel Drive (RWD)
+\glsdisp{rear-wheel-drive}{Rear-Wheel Drive (RWD)}
 
 \begin{itemize}
     \item Better traction during acceleration and when loaded
     \item Requires a driveshaft and transmission tunnel through the passenger compartment
 \end{itemize}
 
-All-Wheel drive (AWD/4WD)
+\glsdisp{all-wheel-drive}{All-Wheel drive (AWD/4WD)}
 
 \begin{itemize}
     \item Best overall traction
@@ -258,7 +258,7 @@ Sedans/performance cars are designed for higher horsepower
     \centering
     \begin{tabularx}{\TableLargeWidth}{YY}
         Heavy Duty Truck  Engine & SUV Engine \\
-\begin{tikzpicture}
+\begin{ScaledTikz}[\linewidth]
 % Torque axis (left)
 \begin{axis}[
     width=\linewidth,
@@ -278,10 +278,10 @@ Sedans/performance cars are designed for higher horsepower
 \addplot[col2, smooth, domain = 1:5] {(-75*(\x-1)*(\x-5)+300)*\x/5.250} node[pos = 0.5, color = black, anchor = south east] {HP};
 
 \end{axis}
-\end{tikzpicture}
+\end{ScaledTikz}
 &
 
-\begin{tikzpicture}
+\begin{ScaledTikz}[\linewidth]
 % Torque axis (left)
 \begin{axis}[
     width=\linewidth,
@@ -301,7 +301,7 @@ Sedans/performance cars are designed for higher horsepower
 \addplot[col2, smooth, domain =1:7.5] {(-6*(\x-3)*(\x-4.5)+320)*\x/5.250} node[pos = 0.5, color = black, anchor = south east] {HP};
 
 \end{axis}
-\end{tikzpicture}
+\end{ScaledTikz}
 \\
     \end{tabularx}
     \caption{Torque and Horsepower curves for Trucks and SUVs \cite{stewart2017fundamentals}}
@@ -596,7 +596,7 @@ Key Advantages:
 
     \item Large battery packs mounted low in the chassis lower the center of gravity, improving stability and handling
 
-    \item Enables highly space-efficient “skateboard” vehicle architectures
+    \item Enables highly space-efficient \glsdisp{skateboard-architecture}{“skateboard” vehicle architectures}
 \end{itemize}
 
 
@@ -618,9 +618,9 @@ Overall, electric drive systems provide significant flexibility in vehicle desig
 \subsection{Hybrid Drive Systems}
 
 
-Hybrid powertrains combine internal combustion engines (ICE) with electric motors to provide fuel-efficient operation and extended range. They serve as a transitional technology toward fully electric vehicles. Hybrids can have more components than conventional vehicles, but the ICE can be smaller because the electric motor provides additional torque.
+\Glspl{hybrid-powertrain} combine internal combustion engines (ICE) with electric motors to provide fuel-efficient operation and extended range. They serve as a transitional technology toward fully electric vehicles. Hybrids can have more components than conventional vehicles, but the ICE can be smaller because the electric motor provides additional torque.
 
-Parallel Hybrids
+\glsdisp{parallel-hybrid}{Parallel Hybrids}
 
 \begin{itemize}
     \item The ICE and electric motor are mechanically linked
@@ -631,7 +631,7 @@ Parallel Hybrids
 \end{itemize}
 
 
-Series Hybrids
+\glsdisp{series-hybrid}{Series Hybrids}
 
 \begin{itemize}
     \item The ICE drives a generator, which powers electric motors

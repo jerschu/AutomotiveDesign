@@ -8,7 +8,7 @@ It extends fundamental conceptions to real-world application including pretensio
 
 Occupant motion is controlled by both the vehicle crash pulse and restraint system factors. 
 
- These complement each other in producing occupant responses. Trucks, which are generally stiffer than passenger cars, often require pretensioners to improve ridedown efficiency.
+ These complement each other in producing occupant responses. Trucks, which are generally stiffer than passenger cars, often require \glspl{pretensioner} to improve ridedown efficiency.
 
  Two-Degree-of-Freedom (TWODOF) Occupant Model -- A generalized model simulates occupant motion in a frontal collision.
 
@@ -224,7 +224,7 @@ w/ preload ($M_3, M_4$) & 3.0, 0.1 & 3, 0.5 & 0.6 \\
 \begin{table}[H]
 \centering
 
-\begin{tabularx}{\TableLargeWidth}{@{}lZ{3cm}Z{2.5cm}Z{3cm}YZ{1.5cm}@{}}
+\begin{tabularx}{\TableLargeWidth}{@{}lZ{2.7cm}Z{2.5cm}Z{2.8cm}YZ{1.8cm}@{}}
 \toprule
 \textbf{Model} & \textbf{Occupant Max. Displ., in @ ms} & \textbf{Chest Decel., g @ ms} & \textbf{Restraint Peak Deflection, in} & \textbf{Force, klb} & \textbf{Energy, klb-ft} \\
 \midrule
@@ -677,7 +677,7 @@ The velocity change at the damage centroid P is greater than at the CG.
 \end{derivation}
 \subsection{Use of \texorpdfstring{\(\Delta V\)}{Delta V} and BEV in Crash Severity Assessment}
 
-Barrier Equivalent Velocity (BEV): The speed at which a vehicle impacting a fixed rigid barrier would absorb the same crush energy as in the actual collision.
+\glslink{barrier-equivalent-velocity}{Barrier Equivalent Velocity} (BEV): The speed at which a vehicle impacting a fixed rigid barrier would absorb the same crush energy as in the actual collision.
 
 Crash Severity Index (CSI)
 
@@ -808,7 +808,7 @@ The acceleration of a vehicle in a two-vehicle collision depends on relative app
 
 \subsubsection{Damage Boundary Curve (DBC)}
 
-Adopted from packaging industry, DBC defines the threshold between damage and safe zones based on peak acceleration (stiffness effect) and velocity change (mass effect). 
+Adopted from packaging industry, \glslink{damage-boundary-curve}{DBC} defines the threshold between damage and safe zones based on peak acceleration (stiffness effect) and velocity change (mass effect). 
 
 \begin{figure}[H]
     \centering
@@ -1041,7 +1041,7 @@ Energy redistribution occurs but peak accelerations remain constant.
 
 \subsubsection{Background}
 
-CRASH3 (Calspan Reconstruction of Accident Speeds on Highways) estimates impact speeds and speed changes from physical evidence.
+\gls{crash3} (Calspan Reconstruction of Accident Speeds on Highways) estimates impact speeds and speed changes from physical evidence.
 
 
 \begin{derivation}
@@ -1115,7 +1115,8 @@ In conventional units (mph, in, lb):
 \begin{table}[H]
 \centering
 
-\begin{tabularx}{\TableLargeWidth}{@{}Z{1.6cm}YYZ{1.8cm}YYYZ{1.25cm}@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\TableLargeWidth}{@{}Z{1.95cm}YYYYYYY@{}}
 \toprule
 \multirow{2}{*}{\textbf{\makecell{Size\\Category}}}
 & \textbf{1}
@@ -1134,7 +1135,7 @@ In conventional units (mph, in, lb):
 & \textbf{Luxury}
 & \textbf{Vans} \\
 \midrule
-$W_b$ (in)     & 80.9--94.8 & 94.8--101.6 & 101.6--110.4 & 110.4--117.5 & 117.5--123.2 & 123.2--150 & 109--130 \\
+$W_b$ (in)     & 80.9--\allowbreak 94.8 & 94.8--\allowbreak 101.6 & 101.6--\allowbreak 110.4 & 110.4--\allowbreak 117.5 & 117.5--\allowbreak 123.2 & 123.2--\allowbreak 150 & 109--\allowbreak 130 \\
 $T$ (in)       & 51.1 & 54.6 & 58.9 & 61.8 & 63.7 & 63.7 & 67.6 \\
 $L$ (in)       & 159.8 & 174.9 & 196.2 & 212.8 & 223.7 & 229.4 & 183.6 \\
 $W$ (in)       & 60.8 & 67.2 & 72.6 & 77.0 & 79.8 & 79.8 & 79.0 \\
@@ -1169,7 +1170,9 @@ Definitions:
 \begin{table}[H]
 \centering
 
-\begin{tabularx}{\TableLargeWidth}{@{}Z{1.5cm}ccYcccccZ{1cm}@{}}
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\TableLargeWidth}{@{}Z{1.3cm}cYYYYYYYY@{}}
 \toprule
 & 
 & \textbf{1}
@@ -1183,31 +1186,31 @@ Definitions:
 \multicolumn{2}{c}{\textbf{\makecell[t]{Stiffness\\Category}}}
 & \textbf{\makecell[t]{Mini-\\Car}}
 & \textbf{\makecell[t]{Sub-\\compact}}
-& \textbf{Compact}
+& \textbf{\makecell[t]{Com-\\pact}}
 & \textbf{\makecell[t]{Inter-\\mediate}}
-& \textbf{Full-Size}
+& \textbf{\makecell[t]{Full-\\Size}}
 & \textbf{Luxury}
 & \textbf{Vans}
 & \textbf{\makecell[t]{Pick\\-up}} \\
 \midrule
-\multirow{3}{*}{(F) Front}
+\multirow{3}{*}{\makecell{(F)\\Front}}
 & A & 302 & 259 & 317 & 356 & 325 & 325 & 383 & 480 \\
 & B & 47 & 43 & 56 & 34 & 37 & 37 & 126 & 50 \\
 & G & 967 & 778 & 901 & 1874 & 1429 & 1429 & 580 & 2315 \\
 \midrule
-\multirow{3}{*}{(B) Rear}
+\multirow{3}{*}{\makecell{(B)\\Rear}}
 & A & 366 & 391 & 410 & 357 & 297 & 297 & 300 & 346 \\
 & B & 38 & 41 & 44 & 13 & 70 & 70 & 55 & 25 \\
 & G & 1755 & 1874 & 1931 & 4986 & 628 & 628 & 818 & 2373 \\
 \midrule
-\multirow{3}{*}{(R,L) Side}
+\multirow{3}{*}{\makecell{(R,L)\\Side}}
 & A & 77 & 140 & 173 & 143 & 177 & 177 &
 \multirow{3}{*}{\makecell{See\\Note\\1}} &
 \multirow{3}{*}{\makecell{See\\Note\\1}} \\
 & B & 37 & 67 & 57 & 50 & 47 & 47 & & \\
 & G & 81 & 148 & 263 & 203 & 331 & 331 & & \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}\endgroup
 
 \textbf{Note 1}: For side damage, pick a size category (1 to 6) by wheelbase.
 
@@ -1224,7 +1227,7 @@ NHTSA database: \(V = 9.27+0.97X\)
 \begin{table}[H]
 \centering
 
-\begin{tabularx}{\TableMediumWidth}{@{}Z{2cm}lYY@{}}
+\begin{tabularx}{\TableLargeWidth}{@{}Z{2.5cm}lYY@{}}
 \toprule
 \multirow{2}{*}{\textbf{Vehicle}} & \multirow{2}{*}{\makecell{\textbf{Barrier Speed, mph as a }\\\textbf{Function of Residual Crush, in}}} & \multicolumn{2}{c}{\textbf{Front}} \\
 & & \textbf{A (lb/in)} & \textbf{B (lb/in$^2$)} \\

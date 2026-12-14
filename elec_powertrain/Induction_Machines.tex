@@ -1,0 +1,987 @@
+\section{Traction Machines}
+
+Stators for automotive interior-permanent-magnet (IPM) and induction machines (IMs) are as shown in \autoref{fig:machine_stators}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/machine_stators.png}
+    \caption{Machine stators for (a) 2007 Toyota Camry IPM motor, (b) USH induction machine, and (c) f2004 Toyota Prius stator lamination.}
+    \label{fig:machine_stators}
+\end{figure}
+
+Each of these stators is fed by balanced three-phase ac voltages and currents, and the result is a spinning magnetic field. 
+
+stator iron is built from stacked laminations of ferromagnetic material.
+
+While the stators are similar for the IPM and IM, the winding construction can be different as will be discussed later.
+
+The three-phase ac machine has three identical but separate windings which are
+wound into the stator slots. The three-phase windings are physically
+wound such that they are displaced by 120 from each other.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/3phase_winding.png}
+    \caption{Three-phase windings for an elementary three-phase machine}
+    \label{fig:3phase_winding}
+\end{figure}
+The alignment of a magnetic axis is the direction of the magnetic field when the phase winding is energized with current.
+
+The three-phase windings of the stator can be connected in either of two configurations: star and delta, as shown in \autoref{fig:star_delta_mesh_config}. Automotive traction machines are typically
+wired in star, which is also known as Y or wye. The phases are typically designated \(abc\) or \(uvw\). The common point of coupling of a star configuration is known as the neutral.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/star_delta_mesh_config.png}
+    \caption{Star/wye and delta/mesh configurations of the stator windings.}
+    \label{fig:star_delta_mesh_config}
+\end{figure}
+
+Machines can also be wired in delta, also known as mesh – this is often the case for machines requiring maximum voltage across the phase winding. 
+
+The voltage across the phase winding is \(\sqrt{3}\) higher in the delta configuration than in the star.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \draw (0,0) -- ++(-2.5,0);
+        \draw (-0.5,0) -- ++(-0.75,-0.75) -- ++(-1.25,0);
+        \draw (-0.5,0) -- ++(-0.75,0.75) -- ++(-1.25,0);
+        \node [circle,draw,fill=white, inner sep=0,minimum size=2cm] {M};
+        
+    \end{tikzpicture}
+    \caption{Three-phase
+motor electrical symbol.}
+    \label{fig:3phase_symbol}
+\end{figure}
+
+In order to understand the concept of the rotating magnetic field, let us start by understanding the magnetic field due to a single coil.
+
+The current directions are as shown for the conductors of the coil, with the a+ conductor carrying current out of the page and the same current returning through the a- conductor going into the page.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{elec_powertrain/figures/mag_field_curA.png}
+    \caption{Magnetic field due to phase a current}
+    \label{fig:mag_field_curA}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{elec_powertrain/figures/mag_flux_density.png}
+    \caption{Magnetic flux density due to current of phase a.}
+    \label{fig:mag_flux_density}
+\end{figure}
+
+The magnetic axis of phase a is along the \(\theta=0\) axis, and the flux due to phase a is a symmetric around this axis. Thus, the magnetic flux density through the air gap around the rotor circumference is positive from \(-\pi/2\) to \(+\pi/2\) and negative from \(+\pi/2\) to \(+3\pi/2\)
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{elec_powertrain/figures/mag_flux_3phase.png}
+    \caption{Magnetic flux densities for the
+phases and stator of the elementary three-phase two-pole machine.}
+    \label{fig:mag_flux_3phase}
+\end{figure}
+
+Some basic winding approaches can be employed to generate a less distorted stator flux
+density. First, the phase winding is distributed into more than one slot. This is known as distributed winding. 
+
+If the return winding for a conductor is 180 later, then such a machine winding is known as a fullpitch winding. If the return winding is less than a full pitch, then the winding is known as a fractional-pitch winding. This type of winding is commonly used in IMs in order to reduce the distortion.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureLargeWidth]{elec_powertrain/figures/dist_windings.png}
+    \caption{Distributed windings for three-phase two-pole machines with (a) full pitch and (b)
+fractional pitch.}
+    \label{fig:dist_windings}
+\end{figure}
+
+Distributed windings introduce a notch in the phase flux-density waveform compared with concentrated windings.
+\begin{itemize}
+    \item Fractional-pitch windings shift the notch and produce a waveform with less harmonic distortion.
+    \item Full-pitch windings have acceptable distortion for IPM machines.
+\end{itemize}
+
+Fractional-pitch windings are generally needed for induction motors (IMs) to further reduce distortion.
+Rotor skewing provides an additional way to reduce distortion in induction motors.
+Overall, balanced three-phase currents in balanced three-phase stator windings produce an approximately sinusoidal air-gap magnetic flux-density distribution.
+
+The effect of the fractional pitch is to shift
+the notch and create a wave shape with lower distortion. The harmonic distortion of
+the full-pitch winding is acceptable for IPM machines, while the fractional-pitch winding is necessary to further reduce the distortion in IMs. 
+
+Additionally to skewing the rotor reduces the distortion.
+
+Injecting balanced three-phase currents into the balanced three-phase stator of the ac machine results in a stator magnetic flux density which has an approximately sinusoidal distribution about the air gap.
+
+Balanced three-phase currents, separated by 120° in time, combine to create a single rotating magnetic field in the stator.
+
+I space vector current represents the combined effect of the three phase current:
+
+\begin{equation}
+    i_s = \hat{I}_s e^{j2\pi f_c t}
+\end{equation}
+\begin{equation}
+    \hat I_s=\frac{3\sqrt{2}}{2}I_{ph}
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item \(I_{ph}\) -- rms value of the phase current
+    \item \(f_e\) -- electrical frequency
+\end{itemize}
+
+The resulting magnetic field strength and flux density rotate at the same synchronous frequency.
+
+For a 2-pole machine, the magnetic field rotates at the electrical frequency.
+
+For a p-pole machine:
+
+\begin{equation}
+    f_{syn}=\frac{f_e}{p/2}
+\end{equation}
+
+Thus, physically offset stator windings supplied with time-offset three-phase currents produce Tesla's fundamental rotating magnetic field.
+
+\subsection{Induction Machine Rotor Voltage, Current, and Torque}
+
+Rotor Construction: The squirrel-cage rotor consists of conductive bars running the length of the rotor, shorted at both ends by end rings. While high-performance machines use copper for its lower resistance, aluminum rotors offer a significant manufacturing advantage, as the bars and end rings can be cast in a single assembly step (copper rotors require brazing). To reduce undesirable spatial harmonics and cogging, the rotor bars are deliberately skewed along the rotor length, and the rotor typically features a different number of slots than the stator (e.g., 44 rotor slots vs. 36 stator slots). The air gap between rotor and stator is kept very small—typically around \(0.5mm\)—to maximize magnetic coupling.
+
+Principle of Operation: The rotating stator magnetic field moves relative to the stationary (or slower-moving) rotor conductors. Per Faraday's law, this relative motion induces a back electromotive force (EMF) along the rotor bars. Because the bars are shorted by the end rings, this induced EMF drives a current, which is limited only by the resistance of the bars and rings. By the left-hand rule (or Lorentz force law), the interaction between this rotor current and the stator magnetic field produces a tangential force on the bars, generating an electromagnetic torque that pulls the rotor in the direction of the rotating field.
+
+Slip and Synchronous Speed: The rotor can never quite catch up to the magnetic field. The difference between the synchronous speed of the stator field (\(\omega_{syn}\)) and the actual rotor speed (\(\omega_r\)) is defined as the \gls{slip} speed:
+
+\begin{equation}
+\omega_{slip} = \omega_{syn} - \omega_r
+\end{equation}
+
+Slip is also expressed as a per-unit ratio or percentage of synchronous speed:
+
+\begin{equation}
+s = \frac{\omega_{slip}}{\omega_{syn}}
+\end{equation}
+
+At standstill, the rotor speed is zero, so \(\omega_{slip}=\omega_{syn}\) and the slip is maximum (\(s=1\))). As the rotor accelerates toward synchronous speed, the slip speed decreases, reducing the relative motion. If the rotor were to reach synchronous speed exactly (\(s=0\)), there would be no relative motion, no induced rotor voltage, no rotor current, and consequently zero electromagnetic torque. Therefore, an induction motor inherently operates slightly below synchronous speed under load, with slip increasing as the mechanical load increases.
+
+Induced Voltage and Current: For a single rotor bar (\(N=1\)), the magnitude of the induced back EMF depends directly on the flux density \(B\), the active length of the bar \(l\), its radial distance from the center \(r\), and the slip speed:
+
+\begin{equation}
+e_{bar} = B l r \omega_{slip}
+\end{equation}
+
+Consequently, assuming a constant rotor bar resistance \(R_{bar}\), resulting rotor current is proportional to the slip speed and flux density:
+
+\begin{equation}
+i_{bar} = \frac{e_{bar}}{R_{bar}} = \frac{B l r}{R_{bar}} \omega_{slip}
+\end{equation}
+
+This current also alternates at the slip frequency (\(f_{slip}=sf_{syn}\)), meaning the rotor electrical frequency varies with mechanical load.
+
+Torque Production and Relationships: The instantaneous torque developed on a single rotor bar is the product of the force and its moment arm. Since force is given by \(F=Bi_{bar}l\), the torque is:
+
+\begin{equation}
+T_{bar} = B i_{bar} l r = \frac{l^2 r^2}{R_{bar}} B^2 \omega_{slip}
+\end{equation}
+
+From this fundamental equation, several key proportionalities for steady-state operation emerge:
+
+\begin{enumerate}
+    \item For a constant flux density (field-weakening region excluded), torque is directly proportional to slip speed: \(T\propto \omega_{slip}\)
+    \item Torque is directly proportional to the rotor current: \(T\propto i_{bar}\)
+    \item For a variable flux density, torque is proportional to the product of the flux density squared and the slip speed: \(T\propto B^2 \omega_{slip}\)
+    \item As the rotor speeds up, slip decreases, reducing the induced rotor voltage and current until the motor reaches an equilibrium point where the developed electromagnetic torque precisely matches the opposing load torque.
+\end{enumerate}
+
+Steady-State Equivalent Circuit: On a per-phase basis, the induction machine is modeled using a transformer equivalent circuit, as it acts like a transformer with a rotating secondary. The circuit includes:
+
+\begin{itemize}
+    \item Stator parasitics: A series resistance \(R_s\) (modeling stator copper losses) and a leakage inductance \(L_{ls}\).
+    \item Magnetizing branch: A magnetizing inductance \(L_m\) (to produce the air-gap flux) in parallel with a core-loss resistance \(R_c\)(modeling hysteresis and eddy current losses).
+    \item Rotor circuit: An induced rotor back EMF \(E_r\), a rotor leakage inductance \(L_{lr}\), and the rotor resistance \(R_r\).
+\end{itemize}
+
+A critical distinction from a standard transformer is that the rotor circuit operates at the slip frequency. The equivalent circuit inherently accounts for the electromechanical power conversion process, where the electrical power crossing the air gap is transformed into mechanical power, with the slip frequency determining the ratio of rotor copper loss to developed power.
+
+\subsection{Machine Model and Steady-State Operation}
+
+The induction machine operates as a transformer with a spinning secondary. The per-phase equivalent circuit includes:
+
+\begin{table}[H]
+    \centering
+\begin{tabularx}{\TableMediumWidth}{@{}llY@{}}
+\toprule
+\textbf{Symbol} & \textbf{Description} & \textbf{Purpose} \\
+\midrule
+$R_s$   & Stator resistance         & Models stator copper loss \\
+$L_{ls}$ & Stator leakage inductance & Models flux that doesn't link the rotor \\
+$L_m$   & Magnetizing inductance    & Creates rotating magnetic flux \\
+$R_c$   & Core loss resistance      & Models hysteresis and eddy current losses \\
+$E_r$   & Rotor back EMF            & Induced voltage in the rotor \\
+$R_r$   & Rotor resistance          & Models rotor copper loss \\
+$L_{lr}$ & Rotor leakage inductance  & Models rotor leakage flux \\
+\bottomrule
+\end{tabularx}
+    \caption{Circuit Components}
+    \label{tab:circ_comps}
+\end{table}
+
+Ampere's Circuital Law (current relationship):
+
+\begin{equation}
+    N_rI_r = N-s I_r'
+\end{equation}
+
+Faraday's Law (voltage relationship):
+\begin{equation}
+    \frac{E_r}{N_r}=\frac{E_m}{N_s}s
+\end{equation}
+
+The slip term appears because rotor voltage depends on both turns ratio AND slip. If \(s=0\), no voltage is induced. If  \(s=1\) (locked rotor), the machine behaves like a static transformer.
+
+To simplify the circuit, rotor parameters are reflected to the stator side.
+
+\begin{itemize}
+    \item Rotor Impedance (actual)
+\end{itemize}
+
+\begin{equation}
+    Z_r = \frac{E_r}{I_r}=R_r + j \omega_{slip}L_{lr}
+\end{equation}
+
+\begin{itemize}
+    \item Reflected rotor Impedance
+\end{itemize}
+
+\begin{equation}
+    Z'_r = \frac{E_m}{I'_r}=\left(\frac{N_s}{N_r}\right)^2\frac{Z_r}{s}
+\end{equation}
+\begin{equation}
+    Z'_r =\left(\frac{N_s}{N_r}\right)^2\left(\frac{R_r}{s}+j\frac{\omega_e}{p/2}L_{lr}\right)
+\end{equation}
+
+\begin{itemize}
+    \item Standard Reflected Form:
+\end{itemize}
+
+\begin{equation}
+    Z_r' = \frac{R'_r}{s}+j\omega_e L_{lr}' 
+\end{equation}
+\begin{equation}
+    R_r' = \left(\frac{N_s}{N_r}\right)^2R_r
+\end{equation}
+\begin{equation}
+    L_{lr}' = \frac{2}{p}\left(\frac{N_s}{N_r}\right)^2L_{lr}
+\end{equation}
+
+The factor \(2/p\) accounts for the number of pole pairs when converting slip frequency to electrical frequency.
+
+The reflected rotor resistance can be split into two components:
+
+\begin{equation}
+    \frac{R_r'}{s}=R_r'+R_r'\left(\frac{1-s}{s}\right)
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(R_r'\) -- rotor copper loss
+    \item \(R_r'\left(\frac{1-s}{s}\right)\) -- electromechanical power conversion
+\end{itemize}
+
+Air Gap Power (\(P_{ag}\) -- power crossing from stator to rotor through the air gap
+\begin{equation}
+    P_{ag} = \frac{3R_r'I_r'^2}{s}=T_{em}\omega_{syn}
+\end{equation}
+
+Electromechanical Power (\(P_{em}\)) -- power converted from electrical to mechanical
+
+\begin{equation}
+    P_{em} = 3 R_r' \left(\frac{1-s}{s}\right)I_r'^2 = T_{em}\omega_r
+\end{equation}
+
+Rotor Copper Loss (\(P_{R_r}\) 
+\begin{equation}
+    P_{R_r}=3R_r'I_r^2 = T_{em\omega_{slip}}
+\end{equation}
+
+Rotor copper loss increases with slip frequency. This is why automotive IMs operate at low slip values to minimize heat generation in the rotor.
+
+Power Flow Diagram:
+
+\begin{equation}
+    P_{ag}=P_{em}+P_{R_r}
+\end{equation}
+
+For constant rotor flux linkage (\(\lambda_r\) maintained constant):
+
+\begin{equation}
+    T_{em}\propto I_r'\propto\omega_{slip}
+\end{equation}
+
+This linear relationship holds in all four quadrants of operation.
+
+\begin{table}[H]
+    \centering
+\begin{tabularx}{\TableMediumWidth}{@{}Z{3cm}cY@{}}
+\hline
+\textbf{Slip} & \textbf{Region} & \textbf{Behavior} \\
+\hline
+$s = 0$        & Zero     & No torque \\
+$0 < s < s_{\max}$ & Low      & Torque increases linearly with slip \\
+$s = s_{\max}$ & Moderate & Maximum torque (pull-out torque) \\
+$s > s_{\max}$ & High     & Torque decreases (leakage dominates) \\
+$s < 0$        & Negative & Regenerative braking \\
+\hline
+\end{tabularx}
+    \caption{Torque Speed Characteristics}
+    \label{tab:tor_speed_chars}
+\end{table}
+
+Factors Limiting Torque:
+
+\begin{itemize}
+    \item Leakage inductances cause voltage drops
+    \item As rotor current increases, leakage voltage drops increase
+    \item This limits the torque-generating current
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/phasor_motoring.png}
+    \caption{Phasor diagram of
+induction motor.}
+    \label{fig:phasor_motoring}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/phasor_regen.png}
+    \caption{Phasor diagram of induction generator.}
+    \label{fig:phasor_regen}
+\end{figure}
+
+Current Source Operation Analysis
+
+\begin{equation}
+    P_{em}=P_r +P_{cfw}
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/sim_equiv_circ.png}
+    \caption{ Simplified equivalent circuit model.}
+    \label{fig:sim_equiv_circ}
+\end{figure}
+
+\begin{derivation}
+    Rotor Current From Power:
+
+    \begin{equation*}
+        I_r '=\sqrt{\frac{sP_{em}}{3R_r'(1-s)}}=\sqrt{\frac{T_{em}\omega_{slip}}{3R'_r}}
+    \end{equation*}
+
+    Set rotor current as reference:
+
+    \begin{equation*}
+        \bar I_r'=I_r'+j0
+    \end{equation*}
+
+    Reflected rotor impedance:
+
+    \begin{equation*}
+        \bar Z_r' = \frac{R_r'}{s}+j\omega_eL'_{lr}
+    \end{equation*}
+
+    Back EMF:
+
+    \begin{equation*}
+        \bar E_m = \bar I_r' \bar Z_r'
+    \end{equation*}
+
+    Magnetizing current:
+
+    \begin{equation*}
+        \bar I_m = \frac{\bar E_m}{j\omega_eL_m}
+    \end{equation*}
+
+    Phase Current:
+
+    \begin{equation*}
+        \bar I_{ph}= \bar I_r'+\bar I_m
+    \end{equation*}
+
+    Stator Impedance:
+
+    \begin{equation*}
+        \bar Z_s = R_s +j\omega_e L_{ls}
+    \end{equation*}
+
+    Stator voltage drop:
+
+    \begin{equation*}
+        \bar V_{Zs}=\bar I_{ph}\bar Z_s
+    \end{equation*}
+
+    Supply Voltage:
+
+    \begin{equation*}
+        \bar V_{ph}=\bar E_m+\bar V_{Zs}
+    \end{equation*}
+\end{derivation}
+
+\begin{example}[ Motoring at Rated Speed using Induction Machine]
+
+A 4-pole squirrel-cage induction machine is used as the traction motor for a BEV. At rated operation:
+
+\begin{itemize}
+    \item Rated Power: \(P_{rated}=80kW\)
+    \item Rated Torque: \(T_{rated}=140 Nm\)
+    \item Slip: \(s=1.5\%\)
+\end{itemize}
+
+machine parameters:
+
+\begin{itemize}
+    \item \(R_s= 12m\Omega\)
+    \item \(L_{ls}=50\mu H\)
+    \item \(L_m =2.0 mH\)
+    \item \(L_{lr}=40\mu H\)
+    \item \(R_r = 4.8m\Omega\)
+    \item \(T_{nl}=2Nm\)
+\end{itemize}
+
+Find:
+
+\begin{itemize}
+    \item Input current per phase
+    \item Input voltage per phase
+    \item Electrical frequency
+    \item Power factor
+    \item Machine efficiency
+\end{itemize}
+
+Assume no magnetic saturation or temperature rise.
+
+
+The rated rotor speed is:
+
+\begin{equation*}
+    \omega_{r(rated)}=\frac{P_{r(rated)}}{T_{r(rated)}}= \frac{80000}{140}\text{rad/s}=571.43\text{rad/s}
+\end{equation*}
+
+The rotor frequency is:
+
+\begin{equation*}
+    f_{r(rated)}=\frac{\omega_{r(rated)}}{2\pi}=\frac{571.43}{2\pi}Hz=90.05Hz
+\end{equation*}
+the synchronous frequency is:
+
+\begin{equation*}
+    f_{syn}=\frac{f_{r(rated)}}{1-s}=\frac{90.05}{1-0.015}Hz=92.33Hz
+\end{equation*}
+
+The slip frequency is:
+
+\begin{equation*}
+    f_{slip}=f_{syn}-f_{r(rated)}=92.33hz-90.05Hz=1.38Hz
+\end{equation*}
+The electrical frequency is:
+\begin{equation*}
+    f_e = \frac{p}{2}f_{syn}=\frac{4}{2}\times 92.33Hz=184.66Hz
+\end{equation*}
+
+The no load or core, friction and windage loss is:
+
+\begin{equation*}
+    P_{cfw}=T_{nl}\times \omega_r=2\times 571.43W=1.143kW
+\end{equation*}
+
+When operating in motoring mode the electromagnetic torque and power are the sums of the output and the no-load values:
+\begin{equation*}
+    T_{em}=T_r+T_{nl}=140Nm+2Nm=142Nm
+\end{equation*}
+\begin{equation*}
+    P_{em}+P_r +P_{cfw}=80kW+1.143kW=81.143kW
+\end{equation*}
+
+Given the slip eq can determine \(I_r'\):
+
+\begin{equation*}
+    I_r' = \sqrt{\frac{sP_{em}}{3R_r'(1-s)}}=sqrt{\frac{0.015\times 81134}{3\times 0.0048\times (1-0.015)}}A=292.94A
+\end{equation*}
+
+in polar form
+\begin{equation*}
+    \bar I_r' = (292.94+j0)A=292.94\angle0^\circ A
+\end{equation*}
+
+The reflected rotor impedance is
+
+\begin{equation*}
+    \bar Z_r'=\frac{R_r'}{s}+j\omega_eL_{lr}'=\left(\frac{0.0048}{0.015}+j2\pi \times 184.66\times 40\times 10^{-6}\right)\Omega=(0.32+j0.0464)\Omega
+\end{equation*}
+
+The back emf is
+\begin{equation*}
+    \bar E_m = \bar I_r'\bar Z_r' = (292.94+j0)\times (0.32+j0.0464)V=(93.74+j13.59)V=94.72\angle+8.25^\circ V
+\end{equation*}
+The magnetizing current is given by
+\begin{equation*}
+    \bar I_m = \frac{\bar E_m}{j \omega_e L_m}= \frac{(93.74 + j13.59)}{j2\pi \times 184.66\times 2\times 10^{-3}}A= (5.86-j40.39)A=40.81\angle -81.74^\circ A
+\end{equation*}
+
+The rotor flux linkage is given by
+\begin{equation*}
+\begin{split}
+    \bar \lambda_r&=L_m \bar I_m - L_{lr}'\bar I_r'\\
+    &=2\times 10^{-3}\times (5.86-j40.39)\text{Wb}-\text{turns}-40\times 10^{-6}\times(292.94\times j0)\text{Wb}-\text{turns} 
+\end{split}
+\end{equation*}
+\begin{equation*}
+    \bar \lambda_r=(0-j0.08078)\text{Wb}-\text{turns}=0.08078\angle -90^\circ\text{Wb}-\text{turns}
+\end{equation*}
+
+The phase current is the sum of the reflected rotor and magnetizing currents:
+
+\begin{equation*}
+    \bar I_{ph}=\bar I_r'+\bar I_m = (292.94+j0+5.86-j40.39)A=(298.8-j40.39)A=301.5\angle -7.7^\circ A
+\end{equation*}
+The stator impedance is
+\begin{equation*}
+    \bar Z_s = R_s k\omega_eL_{ls}=(0.012+j2\pi \times 184.66\times 50\times 10^{-6})\Omega =(0.012+j0.058)\Omega
+\end{equation*}
+
+The voltage drop agross the stator impedance is
+
+\begin{equation*}
+    \bar{V}_{Zs}=\bar I_{ph}\bar Z_s= (298.8-j40.39)(0.012+j0.058)V=(5.93+j16.85)V=104.21\angle 16.98^\circ V
+\end{equation*}
+
+The machine power loss is the sum of the ohmic, core, and friction, and windage losses:
+
+\begin{equation*}
+\begin{split}
+    P_{m(loss)}&=P_{cfw}+3R_sI_{ph}^2+3 R_r'I_r'^2\\
+    &=1143W+3\times 0.012\times 201.5^2 +3\times 0.0048\times 292.94^2W=5651W
+\end{split}
+\end{equation*}
+
+The machine input power is:
+
+\begin{equation*}
+    P_{in}=P_r+P_{m(loss)}=80kW+5.651kW=85.651kW
+\end{equation*}
+
+The machine efficiency is given by:
+
+\begin{equation*}
+    \eta= \frac{P_r}{P_{in}}=\frac{80kW}{85.651kW}\times 100\%=93.4\%
+\end{equation*}
+
+The machine power factor is given by:
+
+\begin{equation*}
+    PF= \frac{P_{in}}{3V_{ph}I_{ph}}=\frac{85651}{3\times 104.21\times 301.5}=0.9087
+\end{equation*}
+\end{example}
+
+\subsection{Variable-Speed Operation of Induction Machine}
+
+For electric vehicle (EV) applications, the induction machine must operate across all four quadrants of torque and speed
+
+\begin{itemize}
+    \item Motoring (forward/reverse)
+    \item Regenerative braking (forward/reverse)
+\end{itemize}
+
+Full control over torque/speed range is achieved by controlling:
+\begin{enumerate}
+    \item Input electrical frequency (\(f_e\))
+    \item Phase current (\(I_{ph}\))
+\end{enumerate}
+
+For a given phase current, the slip magnitude determines how the current splits between:
+\begin{itemize}
+    \item Magnetizing branch (\(I_m\)) - creates flux
+    \item Rotor Branch (\(I_r'\)) -- produces torque
+\end{itemize}
+
+\subsubsection{Torque-Flux Relationships}
+
+\begin{equation*}
+    T_{em} = 3\frac{p}{2}\lambda_r I_r'=3\frac{p}{2}(L_m I_m-L_{lr}'I_r')I_r'
+\end{equation*}
+\begin{equation*}
+    T_{em}=\frac{3p^2}{4R_r'}\lambda_r^2 \omega_{slip}=\frac{3p}{2R_r'}\lambda_r\omega_es
+\end{equation*}
+
+Where:
+
+\begin{itemize}
+    \item \(P\) -- number of poles
+    \item \(\lambda_r\) -- rotor flux linkage
+    \item \(I_r'\) -- reflection rotor current
+    \item \(L_m\) -- magnetizing inductance
+    \item \(L_r\) -- rotor inductance (including leakage)
+\end{itemize}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\TableMediumWidth}{@{}cZ{3cm}Y@{}}
+    \toprule
+        Region & Flux & Torque Capability \\ \midrule
+        Below Rated Torque & \makecell{Maximum flux\\(\(\lambda_r = \text{constant}\))}
+         & maximum torque available\TableRowSpace
+         Above rated speed &\makecell{Field-weakening\\(\(\lambda_r\) reduced)} & Power remains constant. torque drops\\
+
+         \bottomrule
+    \end{tabularx}
+    \caption{Operating Regions}
+\end{table}
+
+Constant Volts per Hertz (\(V/f\)) Operation
+
+\begin{itemize}
+    \item Maintaining a constant rotor flux linkage requires:
+\end{itemize}
+
+\begin{equation}
+    \lambda _r = L_m I_m - L_{lr}I_r'
+=\text{constant}\end{equation}
+
+\begin{itemize}
+    \item Approximate Relationship (ignoring parasitics):
+\end{itemize}
+
+\begin{equation}
+    \lambda_r \approx L_m I_m \approx \frac{E_m}{\omega_e}=\frac{V_{ph}}{\omega_e}\propto \frac{V_{ph}}{f_e}
+\end{equation}
+
+\begin{itemize}
+    \item Constant \(V/f\) rule
+\end{itemize}
+
+\begin{equation}
+    \frac{V_{ph}}{f_e}=\text{constant}
+\end{equation}
+
+\subsection{Operating Characteristics by Region}
+
+\subsubsection{Below Rated Speed ($\omega_r \leq \omega_{\mathrm{rated}}$)}
+
+Control Strategy
+
+\begin{itemize}
+    \item maintain \(\lambda_r\) approximately constant
+    \item increase voltage with frequency (\(V/f\) constant)
+\end{itemize}
+
+Torque Relationships:
+
+\begin{equation}
+    T_{em}\approx I_r'
+\end{equation}
+\begin{equation}
+    T_{em}\approx \omega{slip}
+\end{equation}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\TableMediumWidth}{@{}cY@{}}
+         \toprule Consideration & Effect \\ \midrule 
+         High Flux & Fast dynamic response, but high core loss\\
+         Low flux & Lower efficiency,slower response\\ \bottomrule
+    \end{tabularx}
+    \caption{Key trade-offs}
+\end{table}
+
+\subsubsection{Above Rated Speed (Field-Weakening Region)}
+
+\begin{itemize}
+    \item Reduce magnetizing current inversely with speed
+    \item \(\lambda_r\) must be reduced
+    \item Voltage is limited (often at inverter maximum)
+\end{itemize}
+
+Torque Relationships (ignoring leakage, \(\lambda_r \approx L_m I_m\))
+
+\begin{equation}
+    T_{em}\propto I_m I_r'
+\end{equation}
+\begin{equation}
+    T_{em}\propto
+I_m^2 \omega_{slip}\end{equation}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\TableMediumWidth}{@{}cY@{}}
+        \toprule
+        \textbf{Parameter} & \textbf{Behavior Above Rated Speed} \\
+        \midrule
+        \textbf{Torque} & Decreases inversely with speed 
+        ($T \propto 1/\omega$) \\
+        \textbf{Magnetizing current} & Decreases inversely with speed 
+        ($I_m \propto 1/\omega$) \\
+        \textbf{Rotor current} & Remains approximately constant \\
+        \textbf{Slip frequency} & Increases with speed 
+        (slip remains constant) \\
+        \textbf{Power} & Remains constant 
+        ($P = T\omega$) \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Constant Power Operation}
+\end{table}
+
+\subsection{Machine Test}
+
+Induction machines must be experimentally characterized to determine its parameters
+
+There are several industry test standards (IEEE Std 112) 
+
+There are 3 basic tests: dc resistance test, the locked or blocked rotor test and the no load (free spinning) test
+
+DC Resistance tests - the resistance of the phase winding is measured in order to determine the stator winding resistance \(R_s\).  For a star-connected machine, as shown in \autoref{fig:DC_res_test}, the measured value of Rdc is
+twice the per-phase resistance, and Rs can be determined from
+
+\begin{equation}
+    R_s = \frac{R_{dc}}{2}
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureSmallWidth]{elec_powertrain/figures/DC_res_test.png}
+    \caption{DC resistance test.}
+    \label{fig:DC_res_test}
+\end{figure}
+
+ Locked-Rotor Test -- similar to the short-circuit test of a transformer. The value of slip is unity (s=1) as the rotor is locked or blocked from moving.  the rotor branch impedance is very low and much lower than the impedance of the magnetizing branch (so magnetized branch is ignored).  the circuit is simplified to \autoref{fig:sim_circ_no_mag}.
+
+ \begin{figure}[H]
+     \centering
+     \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/sim_circ_no_mag.png}
+     \caption{Equivalent circuit for locked-rotor test}
+     \label{fig:sim_circ_no_mag}
+ \end{figure}
+ 
+
+ \begin{note}
+     the electrical frequency is important for this test. The rotor bars are relatively thick, and the skin depth of copper can significantly impact the measurement if the electrical frequency is relatively high
+ \end{note}
+
+ \begin{itemize}
+     \item Conducting the test at a high frequency can result in significant skin-depth effects for the rotor bars. 
+     \item A lower frequency test is appropriate for a machine buffered by an inverter as the input electrical frequency is controlled by the inverter, and the rotor frequency is very low under regular operation
+     \item 3 of the following measurements are required for this test: \(V_{ph(lr)}\) (per-phase voltage), \(I_{ph(lr)}\) (per-phase current), \(S_{lr}\) (three-phase apparent power, \(P_{lr}\) (three-phase real power), \(Q_{lr}\) (three-phase reactive power), \(PF_{lr}\) ( power factor)
+ \end{itemize}
+
+\begin{derivation}
+    
+
+ The input power is
+
+\begin{equation*}
+    P_{lr}=3(R_s +R_r')I_{ph(lr)}^2
+\end{equation*}
+\begin{equation*}
+    R_r'
+=\frac{P_{lr}}{3I_{ph(lr)}^2}-R_s\end{equation*}
+
+Where:
+\begin{itemize}
+    \item \(R_s\) -- known from dc resistance test
+\end{itemize}
+
+The three-phase reactive power is given by:
+
+\begin{equation*}
+    Q_{lr}=\sqrt{\left(3V_{ph(lr)}I_{ph(lr}\right)^2-P_{lr}^2}
+\end{equation*}
+
+Ignoring the magnetizing branch:
+
+\begin{equation*}
+    Q_{lr}\approx 3\times 2\pi f_e (L_{ls}+L_{lr}')I_{ph(lr)}^2
+\end{equation*}
+
+We thus obtain the following expression for the combined leakage inductance:
+
+\begin{equation}
+    L_{ls}+L_{lr}'=\frac{Q_{lr}}{6\pi f_e I_{ph(lr)}}
+\end{equation}
+
+\end{derivation}
+
+No-Load Test -- the machine is energized and allowed to free spin without any load on the rotor shaft. This test is similar to the open-circuit test of a transformer (\autoref{fig:sim_circ_no_load}) the slip is very low under no load, and the rotor branch can be assumed to be a very high impedance or an open circuit compared to the magnetizing branch.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/sim_circ_no_load.png}
+    \caption{Per-phase equivalent circuit for no-load test}
+    \label{fig:sim_circ_no_load}
+\end{figure}
+
+\begin{note}
+    \centering The losses are lumped together for simplicity
+\end{note}
+
+\begin{itemize}
+     \item 3 of the following measurements are required for this test: \(V_{ph(lr)}\) (per-phase voltage), \(I_{ph(lr)}\) (per-phase current), \(S_{lr}\) (three-phase apparent power, \(P_{lr}\) (three-phase real power), \(Q_{lr}\) (three-phase reactive power), \(PF_{lr}\) ( power factor)
+\end{itemize}
+
+\begin{derivation}
+    
+
+The core, friction, and windage power Pcfw is determined from
+
+\begin{equation*}
+    P_{cfw}=P_{nl}-3R_s I_{ph(nl)}^2
+\end{equation*}
+
+The three-phase reactive power is given by:
+
+\begin{equation*}
+    Q_{nl}=\sqrt{\left(2V_{ph(nl)}I_{ph(nl)}\right)^2-P_{nl^2}}
+\end{equation*}
+
+If the stator leakage inductance is known from the locked-rotor test, the reactive power of the magnetizing inductance \(Q_{Lm(nl)}\) is given by
+
+\begin{equation*}
+    Q_{Lm(nl)}\approx Q_{nl}-3\times 2\pi f_e L_{ls}I_{ph(ln)}
+^2\end{equation*}
+
+As the power factor is easily measured or calculated, the per-phase current can be written in phasor form:
+
+\begin{equation*}
+    \bar I_{ph(nl)}=I_{ph(nl)}\left(\cos{\phi_{nl}-j\sin{\phi _{nl}}}\right)
+\end{equation*}
+
+Where:
+
+\begin{itemize}
+    \item \(\phi_{nl} = \cos^{-1}{PF_{nl}}\)
+\end{itemize}
+
+The magnetizing
+inductance back-emf phasor \(\bar E_{ph(nl)}\) is then given by:
+
+\begin{equation*}
+\begin{split}
+    \bar E_{ph(nl)}&=E_{ph(nl)}\angle \phi_{Eph(nl)}=\bar V_{ph}-\bar Z_{s\bar I_{ph(nl)}}\\
+    &=V_{ph(nl)} - (R_s+j2\pi f_e L_{ls})\times I_{ph(nl)}\left(\cos\phi_{nl}-j\sin\phi_{nl}\right)
+\end{split}
+\end{equation*}
+
+The per-phase magnetizing inductance is then given by:
+
+\begin{equation}
+    L_m = \frac{3E_{ph(nl)}^2}{2\pi f_e Q_{Lm(nl)}}
+\end{equation}
+
+\end{derivation}
+
+\begin{example}[Machine Characterization]
+
+The symmetrical, four-pole, three-phase, star-connected 80 kW induction motor used in
+the examples in this chapter is now characterized as follows. The dc phase-to-phase
+resistance is measured to be \(24m\Omega\). A locked-rotor test with an applied voltage o 5.2 V (line-line), 10 Hz, results in a phase current of 293.1 A, and a three-phase power of 4.33 kW. A no-load test with an applied voltage of 102.6 V (line-line), 200 Hz, results in a phase current of 40 A, and a three-phase power of 1.423 kW.
+Estimate the per-phase equivalent circuit arameters: \(R_s\), \(L_{ls}\), \(L_m\), \(L_{lr}'\), \(R_r'\) and \(P_{cfw}\)
+
+Assume that \(L_{ls}/L'_{lr}=5/4\) for this machine.
+
+\textbf{DC resistance Test}
+
+The stator resistance is:
+
+\begin{equation*}
+    R_s = \frac{R_{dc}}{2}=\frac{24m\Omega}{2}=12m\Omega 
+\end{equation*}
+
+\textbf{Locked Rotor Test}
+
+The rotor resistance is given by:
+
+\begin{equation*}
+    R_r' = \frac{P_{lr}}{3 I_{ph(lr)}^2}-R_s=\frac{4330}{3\times 293.1^2}m\Omega -12m\Omega=4.8m\Omega
+\end{equation*}
+The apparent power is given by:
+
+\begin{equation*}
+    S_{lr}=3V_{ph(lr)}I_{ph(lr)}3\times 5.2\times 293.1VA = 4572VA
+\end{equation*}
+
+The input reactive power is given by
+\begin{equation*}
+    Q_{lr}=\sqrt{S_{lr}^2=P_{lr}^2}=\sqrt{4572^2-4330^2 }VAr = 1468 VAr
+\end{equation*}
+
+The combined leakage inductance is:
+
+\begin{equation*}
+    L_{ls}+L_{lr}'=\frac{Q_{lr}}{3\times 2\pi f_e \times I_{ph(lr)}^2}=\frac{1468}{6\pi \times 10\times 293.1^2}H=90.7\mu H
+\end{equation*}
+
+In this problem, it is assumed that the leakage splits as \(L_{lr}' = \frac{5}{4}L_{ls}\) thus:
+
+\begin{equation*}
+    L_{ls} = \frac{5}{9}\times (L_{ls}+L_{lr}')=\frac{5}{9}90.7\mu H = 50 \mu H
+\end{equation*}
+\begin{equation*}
+    L_{lr'}=\frac{4}{9}\times (L_{ls}+L_{lr}')=\frac{4}{9}\times 90.7\mu H = 40\mu H
+\end{equation*}
+
+\textbf{No-Load Test}
+
+The apparent power is given by:
+
+\begin{equation*}
+    S_{nl}=3V_{ph(nl)}I_{ph(nl)}=3\times 102.6\times 40 VA=12312 VA
+\end{equation*}
+
+The input power factor is given by:
+
+\begin{equation*}
+    PF_{nl}=\frac{P_{nl}}{S_{nl}}=\frac{1423}{12312}=0.1156
+\end{equation*}
+
+The input phase angle is
+
+\begin{equation*}
+    \phi _{nl}= \cos^{-1}{PH_{nl}}=\cos^{-1}0.1156=83.36^\circ
+\end{equation*}
+
+The input reactive power is given by:
+
+\begin{equation*}
+    Q_{nl} = \sqrt{S_{nl}^2-P_{nl}^2}=\sqrt{12312^2-1423^2}\text{VAr}=12229\text{VAr}
+\end{equation*}
+
+The lumped core, friction, and windage loss is
+
+\begin{equation*}
+    P_{cfw}=P_{nl}-3R_sI_{ph(nl)}^2=1423W-3\times 0.012\times 40^2W=1365W
+\end{equation*}
+The reactive power supplied to the magnetizing inductance is
+\begin{equation*}
+    Q_{Lm(nl)}\approx Q_{nl}-3\times 2\pi f_e L_{ls}I_{ph(nl)}^2=12229\text{VAr}-6\pi \times 200\times 50\times 10^{-6}\times 40^2\text{VAr}=11927\text{VAr}
+\end{equation*}
+
+Taking the input voltage as the reference, the per-phase input current is
+\begin{equation*}
+    \bar I_{ph(nl)}=I_{ph(nl)}\left(\cos\phi_{nl}-j\sin\phi_{nl}\right)=40\left(\cos83.36^\circ-j\sin83.36^\circ\right)A=(4.62-j39.73)A
+\end{equation*}
+The per-phase back emf is
+\begin{equation*}
+\begin{split}
+    \bar E_{ph(nl)}&=V_{ph(nl)}-(R_s+j2\pi f_e L_{ls})\times I_{ph(nl)}\left(\cos\phi_{nl}-j\sin\phi_{nl}\right)\\
+    &100\angle=(100+j0.2)V=0.11^\circ V
+\end{split}
+\end{equation*}
+
+The magnetizing inductance is given by:
+
+\begin{equation*}
+    L_m = \frac{3E^2_{ph(nl)}}{2\pi f_eQ_{Lm(nl)}}=\frac{3\times 100^2}{2\pi \times 200\times 11927}H=2mH
+\end{equation*}
+\end{example}
+

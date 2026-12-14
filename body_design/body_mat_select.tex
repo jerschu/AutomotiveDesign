@@ -16,13 +16,13 @@ Steel Property Range and Trade-offs
     \end{itemize}
 \end{itemize}
 
-Advanced High-Strength Steels (AHSS)
+\glsdisp{advanced-high-strength-steel}{Advanced High-Strength Steels (AHSS)}
 
 \begin{table}[H]
     \centering
 \begin{tabularx}{\TableMediumWidth}{
 @{}
-lZ{4cm}YY
+lYYY
 @{}}
 \toprule
 Steel Type & Yield Strength (MPa) & Elongation & Relative Cost \\
@@ -199,7 +199,7 @@ Key Insights from Material Comparison
 
 \subsection{Automobile Body Material Selection Methodology}
 
-Material Index Concept
+\glsdisp{material-index}{Material Index} Concept
 
 
 \begin{equation}
@@ -215,7 +215,6 @@ m = \left[ \frac{(1 + r)L^4}{12r^2 \left( 1 + \frac{r}{3} \right) b^2} \right] \
 Maximize \( \frac{E}{\rho} \) for light, stiff beams
 
 
-\renewcommand{\arraystretch}{\TableRowStretch}
 \begin{table}[H]
     \centering
 \begin{tabularx}{\TableMediumWidth}{@{}lYYY@{}}
@@ -391,7 +390,7 @@ Mass Estimation Throughout Vehicle Development
 \begin{table}[H]
     \centering
 \begin{tabularx}{\TableLargeWidth}{@{}
-    p{2.2cm}p{5cm}TT 
+    @{}TTTT@{}
 @{}}
 \toprule
 Stage & Objectives & Data Availability & Estimation Methods \\
@@ -428,12 +427,12 @@ Actual subsystem designs \\
 Vehicle Mass Definitions
 
 \begin{itemize}
-    \item \textbf{Curb Mass ($M_{CURB}$)}: Vehicle mass with all fluids
-    \item \textbf{Test Mass}: Vehicle mass with two passengers (140 kg) and high-penetration options
+    \item \glsdisp{curb-mass}{Curb Mass ($M_{CURB}$)}: Vehicle mass with all fluids
+    \item \glsdisp{test-mass}{Test Mass}: Vehicle mass with two passengers (140 kg) and high-penetration options
     \begin{itemize}
         \item Used to determine Test Weight Class (TWC) for fuel economy testing
     \end{itemize}
-    \item \textbf{Gross Vehicle Mass ($M_{GVM}$)}: Maximum mass including all passengers, cargo, and options
+    \item \glsdisp{gross-vehicle-mass}{Gross Vehicle Mass ($M_{GVM}$)}: Maximum mass including all passengers, cargo, and options
     \begin{itemize}
         \item Critical for structural requirements determination
         \item Many subsystems sized based on GVM
@@ -533,7 +532,7 @@ Mass Estimation Calculations:
 \textbf{Subsystem Mass Breakdown}:
 
 \begin{center}
-\begin{tabularx}{\TableSmallWidth}{@{}p{4cm}T@{}}
+\begin{tabularx}{\TableSmallWidth}{@{}TL@{}}
 \toprule
 Subsystem & Mass (kg) \\
 \midrule
@@ -560,14 +559,14 @@ Closures & 65.10 \\
 
 \subsection{Mass-Compounding Model}
 
-Vehicle design exhibits compounding mass effects:
+Vehicle design exhibits \glsdisp{mass-compounding}{compounding mass effects}:
 \begin{itemize}
     \item Primary change: Direct mass change in a component
     \item Secondary changes: Cascading effects through resizing of other components
     \item A 10 kg reduction can lead to 6.7 kg additional reduction through resizing
 \end{itemize}
 
-Each subsystem has a mass influence coefficient:
+Each subsystem has a \gls{mass-influence-coefficient}:
 
 \begin{equation}
 \gamma_i = \frac{\partial m_i}{\partial M} \bigg|_{M_0}
@@ -608,7 +607,7 @@ Where secondary coefficient for subsystem i:
 
 \begin{table}[H]
     \centering
-    \begin{tabularx}{\TableSmallWidth}{@{}p{3.5cm}T@{}}
+    \begin{tabularx}{\TableSmallWidth}{@{}TL@{}}
     \toprule
     Subsystem & Influence Coefficient ($\gamma_i$) \\
     \midrule
@@ -658,7 +657,7 @@ Mathematical representation:
 \begin{center}
 \footnotesize
     \centering
-    \begin{tabularx}{\TableLargeWidth}{@{}Z{3cm}Z{4cm}YYYY@{}}
+    \begin{tabularx}{\TableLargeWidth}{@{}TTYYYY@{}}
     \toprule
     Subsystem & Technology & Mass Saving (kg) & Unit Cost (\$) & Marginal Cost (\$/kg) & Cumulative Saving \\
     \midrule
@@ -707,7 +706,7 @@ m_2^C = 351.54 - 15 - 40 \times 0.3213 = 323.69 \, \text{kg}
 
 
 \begin{center}
-    \begin{tabularx}{\TableLargeWidth}{lrrrU}
+    \begin{tabularx}{\TableLargeWidth}{@{}TUUUU@{}}
     \toprule
     Subsystem & Initial Mass (kg) & Primary $\Delta$ (kg) & Secondary $\Delta$ (kg) & Final Mass (kg) \\
     \midrule

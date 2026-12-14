@@ -11,9 +11,9 @@ Early design stages focus on avoiding large amplitudes rather than precise ampli
 
 \subsection{First-Order Vibration Modeling}
 
- Assume well-designed vehicle has uncoupled vibration (source frequency doesn't coincide with path resonance)
+ Assume well-designed vehicle has \gls{uncoupled-vibration} (source frequency doesn't coincide with path resonance)
 
-Model as independent single-degree-of-freedom (SDOF) oscillators with non-coincident natural frequencies
+Model as independent \glsdisp{single-degree-of-freedom}{single-degree-of-freedom (SDOF)} oscillators with non-coincident natural frequencies
 
 \begin{example}[First-order vibration model of steering column]
     Steering column mounting structure designed for static stiffness: 200 N/mm vertical stiffness at steering wheel
@@ -120,7 +120,7 @@ where:
     \centering
     \caption{Four Automobile Vibration Systems}
     \label{tab:7-1}
-    \begin{tabularx}{\TableLargeWidth}{@{}lYZ{3cm}Z{3cm}Y@{}}
+    \begin{tabularx}{\TableLargeWidth}{@{}LYYYY@{}}
         \toprule
         System & Source \(F(\omega)\) & Isolator \(T(\omega)\) & Force into Body \(F_T(\omega)\) & Body Response \(X(\omega)\) \\
         \midrule
@@ -286,8 +286,7 @@ Powertrain path: Reciprocating unbalance
     \centering
     \caption{Powertrain Path Vibration System}
     \label{tab:7-2}
-    \begin{tabularx}{\FigureLargeWidth}{
-    @{}YYZ{3.5cm}Z{3.5cm}Z{3.5cm}@{}}
+    \begin{tabularx}{\TableLargeWidth}{@{}YYYYY@{}}
         \toprule
         Source \(F(\omega)\) & Isolator \(T(\omega)\) & Force into Body \(F_T(\omega)\) & Body Structure \(P(\omega)\) & Body Deflection \(X(\omega)\) \\
         \midrule
@@ -310,7 +309,7 @@ Powertrain path: Reciprocating unbalance
     \centering
     \caption{Unbalance Forcing Function for Multiple Cylinder Engines}
     \label{tab:7-17}
-    \begin{tabularx}{\FigureMediumWidth}{@{}Z{2cm}Z{4cm}Y@{}}
+    \begin{tabularx}{\TableMediumWidth}{@{}LYY@{}}
         \toprule
         Engine Type & Excitation Amplitude (2× engine speed) & Balance Strategy \\
         \midrule
@@ -349,7 +348,7 @@ Suspension path: Load at spindle
     \centering
     \caption{Suspension Path Vibration System: Load at Spindle}
     \label{tab:7-3}
-    \begin{tabularx}{\TableLargeWidth}{@{}YYZ{3.5cm}Z{3.5cm}Z{3.5cm}@{}}
+    \begin{tabularx}{\TableLargeWidth}{@{}YYYYY@{}}
         \toprule
         Source \(F(\omega)\) & Isolator \(T(\omega)\) & Force into Body \(F_T(\omega)\) & Body Structure \(P(\omega)\) & Body Deflection \(X(\omega)\) \\
         \midrule
@@ -387,12 +386,11 @@ Force transmitted to body:
 
 Suspension path: Deflection at tire patch
 
-\renewcommand{\arraystretch}{\TableRowStretch}
 \begin{table}[H]
     \centering
     \caption{Suspension Path Vibration System: Road Input}
     \label{tab:7-4}
-    \begin{tabularx}{\FigureLargeWidth}{@{}YYZ{3.5cm}Z{3.5cm}Z{3.5cm}@{}}
+    \begin{tabularx}{\TableLargeWidth}{@{}YYYYY@{}}
         \toprule
         Source \(F(\omega)\) & Isolator \(T(\omega)\) & Force into Body \(F_T(\omega)\) & Body Structure \(P(\omega)\) & Body Deflection \(X(\omega)\) \\
         \midrule
@@ -434,7 +432,7 @@ Force transmitted to body:
     \centering
     \caption{Design for Vibration Strategies}
     \label{tab:7-5}
-    \begin{tabularx}{\FigureMediumWidth}{@{}Z{2.5cm}X@{}}
+    \begin{tabularx}{\TableMediumWidth}{@{}Z{2.5cm}T@{}}
         \toprule
         Strategy & Examples \\ \midrule
 
@@ -466,7 +464,7 @@ Force transmitted to body:
 
 \subsection{Mode map of vehicle vibratory systems}
 
-Important strategy: detune body resonances from sources and responders
+Important strategy: \glsdisp{detuning}{detune} body resonances from sources and responders
 
 Desirable structural resonance band: 22-25 Hz
 
@@ -628,12 +626,11 @@ Resonant frequencies:
 
 Vibration isolation through elastomeric elements
 
-\renewcommand{\arraystretch}{\TableRowStretch}
 \begin{table}[H]
     \centering
     \caption{Suspension Element Noise Path Vibration System}
     \label{tab:7-7}
-    \begin{tabularx}{\FigureLargeWidth}{@{}YYZ{3.5cm}Z{3.5cm}Z{3.5cm}@{}}
+    \begin{tabularx}{\TableLargeWidth}{@{}YYYYY@{}}
         \toprule
         Source \(F(\omega)\) & \(T(\omega)\) & \(F_T(\omega)\) & \(P(\omega)\) & \(X(\omega)\) \\
         \midrule
@@ -687,7 +684,7 @@ Bushing attached to flexible structure with local stiffness \(K_L\):
 
 \subsection{Use of Rotating Phasors to Solve Damped Vibration Problems}
 
- Represent sinusoidal functions as rotating phasors: \(x(t) = Xe^{i\omega t}\)
+ Represent sinusoidal functions as \glspl{rotating-phasor}: \(x(t) = Xe^{i\omega t}\)
 
 Complex amplitude: \(X^* = X_{Re} + iX_{Im}\)
 
@@ -728,7 +725,7 @@ Loop equations: relative deflections around closed path sum to zero
     \centering
     \caption{Impedance of Mechanical Elements}
     \label{tab:7-8}
-    \begin{tabularx}{\FigureMediumWidth}{@{}LY@{}}
+    \begin{tabularx}{\TableMediumWidth}{@{}TY@{}}
         \toprule
         Element & Impedance \(Z\) \\
         \midrule

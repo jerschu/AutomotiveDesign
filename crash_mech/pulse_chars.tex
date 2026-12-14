@@ -22,10 +22,10 @@ Key parameters used include:
 
 \begin{itemize}
     \item Dynamic crush -- maximum deformation during impact
-    \item Velocity change (\(\Delta V\)) -- reduction in vehicle speed during crash
+    \item \glslink{delta-v}{Velocity change} (\(\Delta V\)) -- reduction in vehicle speed during crash
     \item Time of dynamic crush -- time when maximum deformation occurs
     \item Centroid time -- center of the crash pulse area
-    \item Static crush -- permanent deformation after impact
+    \item \Gls{static-crush} -- permanent deformation after impact
     \item Separation (rebound) velocity -- velocity after vehicles separate
 \end{itemize}
 
@@ -36,22 +36,22 @@ They are grouped into two categories:
 \begin{enumerate}
     \item Non-zero initial deceleration
     \begin{itemize}
-        \item Average Square Wave (ASW)
-        \item Equivalent Square Wave (ESW)
-        \item Tipped Equivalent Square Wave (TESW)
+        \item \glslink{average-square-wave}{Average Square Wave} (ASW)
+        \item \glslink{equivalent-square-wave}{Equivalent Square Wave} (ESW)
+        \item \glslink{tipped-equivalent-square-wave}{Tipped Equivalent Square Wave} (TESW)
     \end{itemize}
     \item Zero initial deceleration
     \begin{itemize}
-        \item Fourier Equivalent Wave (FEW)
-        \item Trapezoidal Wave Approximation (TWA)
-        \item Bi-Slope Approximation (BSA)
+        \item \glslink{fourier-equivalent-wave}{Fourier Equivalent Wave} (FEW)
+        \item \glslink{trapezoidal-wave-approximation}{Trapezoidal Wave Approximation} (TWA)
+        \item \glslink{bi-slope-approximation}{Bi-Slope Approximation} (BSA)
         \item Basic harmonic pulses
     \end{itemize}
 \end{enumerate}
 
 \subsection{Moment-Area Method}
 
-The moment-area method is used to determine vehicle displacement (crush) during a crash using accelerometer data.
+The \gls{moment-area-method} is used to determine vehicle displacement (crush) during a crash using accelerometer data.
 
 Normally:
 \begin{itemize}
@@ -450,7 +450,8 @@ Thus the deceleration:
             
             \\
             
-            v_0T_1 + \frac{e}{6}T_1^3+\left[v_0-\frac{e}{2}T_1^2+\frac{f}{2}T_1^2\right]*(t-T_1) + \left[\frac{e}{2}-\frac{f}{2}\right]T_1 (t-T_1)^2 + \frac{f}{6}(t-T_1)^3& 
+            v_0T_1 + \frac{e}{6}T_1^3+\left[v_0-\frac{e}{2}T_1^2+\frac{f}{2}T_1^2\right]*(t-T_1) & \\
+            \qquad + \left[\frac{e}{2}-\frac{f}{2}\right]T_1 (t-T_1)^2 + \frac{f}{6}(t-T_1)^3& 
             
             T_1 < t  < T_m\\
             

@@ -34,7 +34,7 @@ where:
 
 \subsection{Bending of Non-Symmetric Beams}
 
-Automotive beams are typically non-symmetrical, meaning a symmetrically applied load will not produce a colinear deflection. The analysis requires the use of Principal Axes (u, v), which are orthogonal axes through the centroid for which a load applied along one axis produces deflection only along that same axis.
+Automotive beams are typically non-symmetrical, meaning a symmetrically applied load will not produce a colinear deflection. The analysis requires the use of \glsdisp{principal-axis}{Principal Axes} (u, v), which are orthogonal axes through the centroid for which a load applied along one axis produces deflection only along that same axis.
 
 \begin{figure}[H]
     \centering
@@ -150,12 +150,12 @@ The effectiveness of warping restraint diminishes as the beam length increases.
 
 \subsection{Effect of Spot Welds on Structural Performance}
 
-Automotive sections are fabrications joined by spot welds, which introduce local flexibility.
+Automotive sections are fabrications joined by \glspl{spot-weld}, which introduce local flexibility.
 
 Loading Conditions
 \begin{itemize}
     \item Shear Loading: Preferred. Loads act in-plane, minimizing moment at the weld.
-    \item Peel Loading: Undesirable. Creates a large moment, significantly reducing fatigue strength and ultimate load capacity. Design should aim to place welds in shear.
+    \item \glsdisp{peel-loading}{Peel Loading}: Undesirable. Creates a large moment, significantly reducing fatigue strength and ultimate load capacity. Design should aim to place welds in shear.
 \end{itemize}
 
 \begin{derivation}[Longitudinal Stiffness of a Welded Flange]
@@ -183,7 +183,7 @@ where:
 
 \subsection{Thin-Wall Beam Section Design and Plate Buckling}
 
-For a given cross-sectional area (constant mass), moving material away from the neutral axis increases stiffness (I) and strength. However, very thin-walled sections are susceptible to plate buckling of their compressive elements.
+For a given cross-sectional area (constant mass), moving material away from the neutral axis increases stiffness (I) and strength. However, very thin-walled sections are susceptible to \gls{plate-buckling} of their compressive elements.
 
 Plate Buckling Stress
 
@@ -197,7 +197,7 @@ where k is the buckling coefficient. For a simply supported plate, k = 4.
 \centering
 \caption{Buckling Coefficient k for Various Plate Boundary Conditions and Loading \cite{malen_fundamentals_2011}}
 \label{tab:buckling_coeff}
-\begin{tabular}{ccc}
+\begin{tabularx}{\TableMediumWidth}{@{}cYc@{}}
 \toprule
 Loading & Boundary Conditions & Coefficient k \\ \midrule
 Compression & All edges simply supported & 4.0 \\ 
@@ -205,12 +205,12 @@ Compression & Unloaded edges simply supported, loaded edges fixed & 6.97 \\
 Compression & One long edge free, other simply supported & 0.425 \\ 
 Shear & All edges simply supported & 5.34 \\ 
 Bending & All edges simply supported & 23.9 \\ \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 Post-Buckling Behavior and Effective Width
 
-Unlike a slender column, a plate can carry load beyond its buckling stress. The concept of effective width is used to calculate the load capacity in the post-buckling regime.
+Unlike a slender column, a plate can carry load beyond its buckling stress. The concept of \gls{effective-width} is used to calculate the load capacity in the post-buckling regime.
 \begin{equation}
     w = \frac{1}{2} \left( 1 + \frac{\sigma_{CR}}{\sigma_s} \right) b
 \end{equation}
@@ -242,11 +242,11 @@ Normal Loading of Curved Panels
     \begin{equation}
         \frac{1}{R_{EQ}} = \frac{4H_c}{L_1 L_2}, \quad \text{where} \quad H_c = \frac{L_1^2}{8R_1} + \frac{L_2^2}{8R_2}
     \end{equation}
-    \item Oil-Canning Load: The critical load at which the panel snaps through to an inverted shape.
+    \item \glsdisp{oil-canning}{Oil-Canning Load}: The critical load at which the panel snaps through to an inverted shape.
     \begin{equation}
         P_{CR} = \frac{C R_{CR} \pi^2 E t^4}{L_1 L_2 (1 - \mu^2)}
     \end{equation}
-    \item Dent Resistance: The energy required to cause a permanent dent.
+    \item \glsdisp{dent-resistance}{Dent Resistance}: The energy required to cause a permanent dent.
     \begin{equation}
         W = 56.8 \frac{(\sigma_{YD} t^2)^2}{K}
     \end{equation}

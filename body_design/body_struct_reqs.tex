@@ -13,7 +13,7 @@ A systems engineering approach is used to define automotive body structure requi
 \node (predict) [process, below of=concept] {Predict concept performance};
 \node (gap) [circleblock, below of=predict] {-};
 \node[below] at (gap.south) {Performance GAP};
-\node (decision) [decision, right of=gap, xshift=5cm] {\parbox{2cm}{\centering changes to\\close GAP}};
+\node (decision) [flowdecision, right of=gap, xshift=5cm] {\parbox{2cm}{\centering changes to\\close GAP}};
 \node (complete) [right of=decision, xshift=3cm, align=center] {Design complete-- \\ GAP sufficiently small};
 
 % Arrows
@@ -62,12 +62,12 @@ In structures we constantly deal with loads and deformations.  A useful way to e
     \label{fig:stress_strain}
 \end{figure}
 
-elastic region -- when the load is removed the deformation returns to zero.  This is when the load applied is linear resulting in a linear relationship between stress and strain (or the load applied and the deformation of the object)
+\gls{elastic-region} -- when the load is removed the deformation returns to zero.  This is when the load applied is linear resulting in a linear relationship between stress and strain (or the load applied and the deformation of the object)
 
 
-inelastic region -- region where the load is increased and the structure exhibits a nonlinear relationship between the stress of the load and the stress applied.  When the load is removed there remains a small permanent deformation
+\gls{inelastic-region} -- region where the load is increased and the structure exhibits a nonlinear relationship between the stress of the load and the stress applied.  When the load is removed there remains a small permanent deformation
 
-ultimate load - when the load continues to increase the structure eventual fails
+\gls{ultimate-load} - when the load continues to increase the structure eventual fails
 \begin{itemize}
     \item load goes to zero -- structure fracture
     \item load becomes very large -- bottoming out
@@ -3223,7 +3223,7 @@ These ball joint loads are reacted at the lower control arm front and rear bushi
     \node[anchor = west] at (0.375,1) {Top View};
 \end{ScaledTikz}
 \\
-    \end{tabular}
+    \end{tabularx}
     \caption{Suspension fore-aft loading at lower control arm attachment}
 
     
@@ -3306,8 +3306,8 @@ Thus, for a typical SLA lower control arm with lever ratio of \(\lambda = 0.7\),
     \centering
 
     \begin{tabularx}{\TableMediumWidth}{@{}YY@{}}
-    Strut & Short and long arm\\
-\begin{ScaledTikz}
+        Strut & Short and long arm \\
+        \begin{ScaledTikz}
     \draw[] (-1.5,0) -- ++(3,0);
     \draw[colg, fill = colg!50] (0,0) rectangle ++(0.5,2);
 
@@ -3381,7 +3381,6 @@ Thus, for a typical SLA lower control arm with lever ratio of \(\lambda = 0.7\),
     \draw[<-,col2] (-1.25,1.5) -- ++(-0.625,0) node[left]{\(A_U\)};
 
 \end{ScaledTikz}
-\\
     \end{tabularx}
     \caption{Vertical bump load for SLA suspension}
     \label{fig:sla_suspension}

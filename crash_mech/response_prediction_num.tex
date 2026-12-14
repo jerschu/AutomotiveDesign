@@ -117,11 +117,11 @@ The characteristic equation is a 4th-order polynomial with all positive coeffici
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{clc}\toprule
+    \begin{tabularx}{\TableLargeWidth}{@{}cXZ{6cm}@{}}\toprule
         Case& Root Combination&Damping Level\\ \midrule
         1& Two pairs of complex conjugates&Moderate damping\\
         2&   One complex conjugate pair + two real negative roots&Moderate to high\\
-        3&   Four real negative roots&Large damping (no oscillation)\\  \bottomrule \end{tabular}
+        3&   Four real negative roots&Large damping (no oscillation)\\  \bottomrule \end{tabularx}
     \caption{Solutions of characteristic Equations \cite{huang2002vehicle}}
     \label{tab:char_eq_sols}
 \end{table}
@@ -153,11 +153,11 @@ The characteristic equation is a 4th-order polynomial with all positive coeffici
     s_{3,4}= -28.21 \pm i 59.09
 \end{equation*}
 \begin{center}
-    \begin{tabular}{>{\centering\arraybackslash}p{0.15\linewidth}>{\centering\arraybackslash}p{0.25\linewidth}>{\centering\arraybackslash}p{0.25\linewidth}}\toprule
+    \begin{tabularx}{\TableMediumWidth}{@{}Z{2cm}YY@{}}\toprule
     k & 1 & 2 \\\midrule
     \(p_k\) & 2.87 & 28.21 \\
     \(q_k\) & 20.61 \text{ rad/s } (3.3 \text{ Hz}) & 59.09 \text{ rad/s } (9.4 \text{ Hz})\\ \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{center}
 
 The closed for displacement equation for mass \(i\) is:
@@ -542,7 +542,7 @@ For a spring-damper model with power curve loading and unloading characteristics
 
 \begin{figure}[H]
     \centering
-    \begin{ScaledTikz}[\FigureLargeWidth][
+    \begin{ScaledTikz}[\FigureMediumWidth][
     >=Latex,
     node distance=1.2cm and 1.8cm,
     font=\small,
@@ -758,7 +758,7 @@ This behavior is consistent with experimental comparisons such as the 35 mph tru
 
 A system can be modeled by a lumped mass model with an infinite number of natural frequencies. The motion of a system can be studied by the summation of many subsystems with different natural frequencies. These subsystems, which generate high frequency noise, can be excluded from system modeling.
 
-CRUSH II (Crash Reconstruction Using Static History) is a one-dimensional mathematical model used to simulate the impact dynamics of objects or masses connected by springs and dampers. Since it uses connecting masses, it is frequently referred to as a lumped-mass model (or lumped-parameter model), and the springs and dampers are referred to as energy absorbers (EA) . The original version was developed under contract with the U.S. Department of Transportation [1] for simulating collinear car-to-car and car-to-barrier collisions.
+CRUSH II (Crash Reconstruction Using Static History) is a one-dimensional mathematical model used to simulate the impact dynamics of objects or masses connected by springs and dampers. Since it uses connecting masses, it is frequently referred to as a \gls{lumped-mass-model} (or lumped-parameter model), and the springs and dampers are referred to as \glspl{energy-absorber} (EA) . The original version was developed under contract with the U.S. Department of Transportation [1] for simulating collinear car-to-car and car-to-barrier collisions.
 
 \subsubsection{Simple Structure Force-Deflection Table}
 
@@ -788,11 +788,11 @@ The elastic stiffness of a structure under a specific loading can be obtained fr
 \begin{figure}[H]
     \centering
 
-    \begin{tabular}{c}
-        \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/stiff_1.png} \\ 
-        \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/stiff_2.png}\\
-        \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/stiff_3.png}\\
-        \includegraphics[width=\FigureSmallWidth]{crash_mech/figures/stiff_4.png}\\
+    \begin{tabular}{@{}cc@{}}
+        \includegraphics[width=0.48\linewidth]{crash_mech/figures/stiff_1.png} &
+        \includegraphics[width=0.48\linewidth]{crash_mech/figures/stiff_2.png}\\
+        \includegraphics[width=0.48\linewidth]{crash_mech/figures/stiff_3.png} &
+        \includegraphics[width=0.48\linewidth]{crash_mech/figures/stiff_4.png}\\
     \end{tabular}
     
     \caption{Deflection and Stiffness of Structural Members \cite{huang2002vehicle}}
@@ -965,8 +965,8 @@ Where:
 
     \begin{table}[H]
         \centering
-        \begin{tabularx}{\TableMediumWidth}{@{}ccccY@{}}\toprule
-            Scenario & Type  & \(e\)& \(e^2\) (\% elastic rebound)&\makecell{\((1-e^2)\)\\(\% energy dissipated)}\\\midrule
+        \begin{tabularx}{\TableLargeWidth}{@{}cccYY@{}}\toprule
+            Scenario & Type  & \(e\)& \makecell{\(e^2\)\\(\% elastic rebound)}&\makecell{\((1-e^2)\)\\(\% energy dissipated)}\\\midrule
  (A)& Elastic& \(1.0\)& \(100\%\)&\(0\%\)\\
  (B)& Elasto-Plastic& \(0.283\)& \(8\%\)&\(92\%\)\\
 (C)& Plastic & 0.0& \(0\%\)&\(100\%\)\\ \bottomrule\end{tabularx}

@@ -1,0 +1,30 @@
+# LaTeX build output (build.ps1). The sources and figure files stay tracked.
+*.aux
+*.log
+*.toc
+*.lof
+*.lot
+*.out
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.mmz
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.idx
+*.ind
+*.ilg
+*.gls
+*.glg
+*.glo
+*.ist
+main.pdf
+main-quick.pdf
+
+# diagram cache
+main.memo.dir/
+
+# Inkscape export leftover (103 MB, not used by the book)
+drawing-1.svg
