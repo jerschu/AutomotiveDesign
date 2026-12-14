@@ -1,0 +1,768 @@
+\section{Fuel Cells}
+
+Fuel cells are electrochemical devices that convert chemical energy of a fuel (hydrogen) and an oxidant (air) to electrical energy and heat.
+
+Similar to electrochemical batteries the electrical energy is output ad DC Power
+
+Unlike electrochemical batteries the fuel and oxidant are stored outside the cell and transferred into the cell as reactances are consumed
+
+The fuel cell converts energy rather than storing it and can provide power as long as fuel is provided.
+
+The first fuel cell was recorded in 1838 and the first commercial use was in the 1950s for the national Aeronautics and Space Administration (NASA) and are now regularly used for primary power production on space craft.
+
+Fuel cells power the international space station
+
+The proton exchange membrane (PEM), or polymer electrolyte membrane, fuel cell used in modern vehicles was invented by Willard Thomas Grubb and Leonard Niedrach at General Electric (GE) in the 1950s. Several types of fuel cells exist, including solid-oxide fuel cells for stationary backup power and alkaline fuel cells for spacecraft, and all can operate using hydrogen fuel.
+
+The proton exchange membrane (PEM) fuel cell is the preferred technology for automotive applications because it operates at low temperatures (\(<100^\circ C\)), is compact, highly efficient, and performs well over a wide operating range. 
+
+Challenges include the high cost of platinum catalysts, limited lifetime, sensitivity to impurities, and the need for extensive balance-of-plant systems to support operation.
+
+Since each PEM fuel cell produces only 0.5–1 V, hundreds of cells are connected in series to form a stack, with multiple stacks connected in parallel to increase power output.
+
+Fuel cell vehicles have been explored since the 1960s and 1970s, with renewed interest in the 21st century because they emit only water vapor during operation. 
+
+They combine the high energy density of hydrogen with the efficiency of electric drivetrains, although commercialization has progressed slowly due to challenges related to cost, size, manufacturing, and durability. 
+
+Notable production vehicles include the 2014 Hyundai Tucson Fuel Cell, 2015 Toyota Mirai, and 2017 Honda Clarity Fuel Cell.
+
+PEM fuel cells are particularly promising for heavy-duty vehicles, where hydrogen's high energy density and rapid refueling provide significant advantages over battery-electric vehicles. 
+
+Compared with diesel and compressed natural gas (CNG) vehicles, fuel cells eliminate tailpipe emissions of particulate matter, hydrocarbons, and \ce{CO_x}, reduce maintenance requirements, and avoid the need for onboard fossil fuels. 
+
+A fuel cell functions as a combustion-free engine, generating electricity directly through the electrochemical reaction of hydrogen and oxygen.
+
+Hydrogen is generated in large quantities by the petroleum industry via the
+reformation of hydrocarbon gas
+
+The reforming process is where CNG reacts with steam at very high temepratures to produce hydrogen and carbon monoxide:
+\begin{equation}
+    \ce{CH4}+\ce{H2O}+\text{heat} \rightarrow \ce{CO}+\ce{3H2}
+\end{equation}
+
+Fuel cell vehicles have a powertrain efficiency of \(\sim\%\), resulting in an overall well-to-wheel efficiency of \(\sim27\%\), similar to BEVs powered by a conventional grid.
+
+Hydrogen produced from renewable energy, biomass, or nuclear-powered electrolysis can significantly reduce upstream emissions.
+
+FCEVs are especially well suited for heavy-duty vehicles because of high energy density, fast refueling, and zero tailpipe emissions.
+
+The Hindenburg disaster created a negative perception of hydrogen, but hydrogen has been safely used for decades, including in spacecraft.
+
+Hydrogen is non-toxic, lighter than air, and disperses rapidly when leaked, reducing the risk of accumulation.
+
+Hydrogen leaks can be readily detected using appropriate sensors.
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\TableLargeWidth}{Z{6cm}YYY}
+        \toprule
+         & Hydrogen & natural Gas & Gasoline \TableRowSpace
+         \midrule
+         Physical State at \(25^\circ C\) at 1 atm & Gas & gas & Liquid \TableRowSpace
+         Color & None & None & Clear to amber \TableRowSpace
+         Odor & none & None & Yes \TableRowSpace
+         Toxicity & None & Some & High\TableRowSpace
+         Buoyancy relative to air & \(14.4\times\) lighter & \(1.6\times\) lighter & \(3.7\times\) heavier\TableRowSpace
+         Diffusions coefficient in air (\(\text{cm}^2/s\))  & 0.61 & 0.16 & 0.05\TableRowSpace
+         Detection & yes & Yes & Limited\TableRowSpace
+         \parbox{\linewidth}{NPFA 704  Diamond\\
+         0 = none 4 = Severe\\ Red (top): Flammability\\
+         Blue (left): Health\\
+         yellow (right): Reactivity\\
+         White (bottom): Special hazard} & 
+\begin{tikzpicture}[scale=0.75, transform shape,baseline=(current bounding box.center)]
+    \node [diamond, fill = red!70, draw, minimum width = 1cm, minimum height = 1cm] at (0,0.5cm) {4};
+    \node [diamond, fill = yellow!70, draw, minimum width = 1cm, minimum height = 1cm] at (0.5cm,0) {0};
+    \node [diamond, fill = blue!70, draw, minimum width = 1cm, minimum height = 1cm] at (-0.5cm,0) {0};
+    \node [diamond, fill = white, draw, minimum width = 1cm, minimum height = 1cm] at (0,-0.5cm) {0};
+\end{tikzpicture} &
+\begin{tikzpicture}[scale=0.75, transform shape,baseline=(current bounding box.center)]
+    \node [diamond, fill = red!70, draw, minimum width = 1cm, minimum height = 1cm] at (0,0.5cm) {4};
+    \node [diamond, fill = yellow!70, draw, minimum width = 1cm, minimum height = 1cm] at (0.5cm,0) {0};
+    \node [diamond, fill = blue!70, draw, minimum width = 1cm, minimum height = 1cm] at (-0.5cm,0) {2};
+    \node [diamond, fill = white, draw, minimum width = 1cm, minimum height = 1cm] at (0,-0.5cm) {0};
+\end{tikzpicture} &
+\begin{tikzpicture}[scale=0.75, transform shape,baseline=(current bounding box.center)]
+    \node [diamond, fill = red!70, draw, minimum width = 1cm, minimum height = 1cm] at (0,0.5cm) {3};
+    \node [diamond, fill = yellow!70, draw, minimum width = 1cm, minimum height = 1cm] at (0.5cm,0) {0};
+    \node [diamond, fill = blue!70, draw, minimum width = 1cm, minimum height = 1cm] at (-0.5cm,0) {1};
+    \node [diamond, fill = white, draw, minimum width = 1cm, minimum height = 1cm] at (0,-0.5cm) {0};
+\end{tikzpicture} \\
+         
+         
+     \end{tabularx}
+    \caption{Various safety factors for different fuels}
+    \label{tab:fuel_SF}
+\end{table}
+
+
+The National Fire Protection Association (NFPA) in the United States provides a
+simple easily recognized standard for labeling hazardous materials. 
+
+\subsection{Basic Operation}
+
+A redox reaction (oxidation-reduction) is the fundamental process behind fuel cells and batteries. A fuel cell consists of two half-cells, with oxidation occurring at the anode and reduction occurring at the cathode. The two half-cells are separated by an electrolyte that allows ion transport while preventing direct electron flow.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureLargeWidth]{elec_powertrain/figures/elec_fuel.png}
+    \caption{Electrochemical fuel cell.}
+    \label{fig:elec_fuel_cell}
+\end{figure}
+
+Anode (- terminal) -- The anode is the location where oxidation occurs. During operation, hydrogen molecules are separated into hydrogen ions and electrons. The electrons flow through an external circuit to provide electrical power, while the hydrogen ions pass through the electrolyte to the cathode.
+
+\begin{equation}
+    \ce{H2 -> 2H+ + 2e-}
+\end{equation}
+
+Cathode (+ terminal) -- The cathode is the location where reduction occurs. At the cathode, oxygen combines with hydrogen ions and electrons to produce water.
+
+\begin{equation}
+    \frac{1}{2}\ce{O2}+2\ce{H+}+2\ce{e-} \rightarrow \ce{H2O}
+\end{equation}
+
+Combining the two half-cell reactions gives the overall fuel cell reaction:
+
+\begin{equation}
+    \ce{H2}+\frac{1}{2}\ce{O2} \rightarrow \ce{H2O}+\text{electricity}+\text{heat}
+\end{equation}
+
+Electrolyte:
+\begin{itemize}
+    \item Allows ionic charge flow while preventing electron flow.
+    \item In PEM fuel cells, the electrolyte is a proton exchange membrane (PEM) that conducts \ce{H+} ions and separates the electrodes.
+\end{itemize}
+
+Catalyst:
+\begin{itemize}
+    \item Platinum is commonly used at both electrodes.
+    \item Facilitates hydrogen separation at the anode and the reaction between hydrogen ions, oxygen, and electrons at the cathode.
+\end{itemize}
+
+Gas Diffusion Layer (GDL) -- The complete assembly of the electrodes, catalysts, GDLs, and membrane is known as the membrane electrode assembly (MEA).
+\begin{itemize}
+    \item Distributes hydrogen and oxygen along the membrane.
+    \item Helps remove produced water.
+\end{itemize}
+
+
+
+Voltage Generation -- The voltage produced by a PEM fuel cell is determined relative to the standard hydrogen electrode:
+\begin{itemize}
+    \item Anode half-cell voltage: \(0~\mathrm{V}\).
+    \item Cathode half-cell voltage: approximately \(1~\mathrm{V}\).
+    \item Overall PEM fuel cell voltage: approximately \(1~\mathrm{V}\) per cell.
+\end{itemize}
+
+Water and Thermal Management -- Fuel cells produce electricity along with water, heat, and unused fuel. Proper management systems are required to maintain efficient operation.
+
+Thermal management
+\begin{itemize}
+    \item Prevents excessive temperatures that can damage the fuel cell.
+    \item PEM fuel cells operate at relatively low temperatures, providing an advantage for vehicle applications.
+\end{itemize}
+
+Water management
+\begin{itemize}
+    \item Excess water can flood the membrane and reduce performance.
+    \item Insufficient water can dry the membrane and reduce ionic conductivity.
+    \item Maintaining proper membrane hydration is critical for fuel cell operation.
+\end{itemize}
+
+\subsubsection{Fuel Cell Model and Cell Voltage}
+
+The fuel cell electrochemical model is similar to a battery model and typically uses a simplified static model (ignoring dynamic capacitive effects).
+
+\begin{equation}
+    V_r^0=-\frac{\Delta G^0}{2F}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(V_r^0\) -- the open-circuit reversible voltage which represents the ideal no-load voltage of the fuel cell
+    \item \(\Delta G^0\) -- the change in Gibbs free Energy
+    \item \(F\) -- Faraday;s constant (\(96485 J/(V\cdot \text{mol})\))
+\end{itemize}
+
+The ideal cell voltage changes with temperature and reactant concentrations according to the Nernst equation which applies only under no-load conditions (zero current):
+
+\begin{equation}
+    V_{fc}=V_r^0-\frac{RT}{2F}\ln{Q_R}
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item R -- ideal gas constant
+    \item \(T\) -- temperature
+    \item \(Q_R\) -- reaction quotient
+\end{itemize}
+
+When current flows, the actual fuel cell voltage decreases due to three primary losses:
+
+\begin{equation}
+    V_{fc}=V_r^0-\Delta V_\Omega-\Delta V_a-\Delta V_c
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(\Delta V_\Omega\) -- ohmic polarization  which is caused by electrical resistance in the cell components (electrodes, current collectors, and connection) and increases linearly with current density.
+    \(\Delta V_a\) -- activation polarization which is caused by the  energy required for electron-transfer reactions at the electrode-electrolyte interface, dominates from low to high power operation and is described by the Tafel equation
+    \item \(\Delta V_c\) -- caused by limitations in reactant transport and ion concentration changes.  It dominates at high current densities beyond maximum power operation
+
+
+\end{itemize}
+
+\begin{equation}
+    \Delta V_\Omega = R_\Omega i_{fc}
+\end{equation}
+
+Tafel equation:
+
+\begin{equation}
+    \Delta V_a = A\ln{\left(\frac{i_{fc}}{i_0}\right)}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(i_0\) -- exchange current density
+    \item \(A\) -- activation low coefficient
+\end{itemize}
+
+\begin{equation}
+    \Delta V_c = me^{ni_{fc}}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(m\) --  concentration loss coefficient
+    \item \(n\) -- concentration loss exponent
+\end{itemize}
+
+Final Fuel Cell Voltage Model:
+
+\begin{equation}
+    V_{fc} = V_r^0-\Delta V_\Omega -\Delta V_a-\Delta V_c
+\end{equation}
+
+\begin{example}[No-Load and Load Voltages of a PEM Fuel Cell]
+
+The parameters of a fuel cell are provided below. For simplicity, the effects of
+temperature and pressure are ignored.
+Determine (i) the no-load voltage and (ii) the full-load voltage at 15,000 A/m2.
+
+\begin{center}
+    \begin{tabularx}{\TableMediumWidth}{@{}Z{5cm}YYY@{}}
+\toprule
+    Description & Parameter & Value & Units \\
+    \midrule
+    Change in Gibbs free energy & \(\Delta G^0\) & \(-180\times 10^3\) & \(J/mol\)\\
+    Faraday's constant & \(F\) & 96485 & \(J/V-mol\)\\
+    Fuel cell area specific resistance & \(R_\Omega\) & \(1.5\times 10^{-5}\) & \(\Omega m^2\)\\
+    Activation loss coefficient & \(A\) &\(5\times 10^{-3}\) & \(V\)\\
+    Exchange current density & \(i_0\) & \(20\) & \(A/m^2\)\\
+    Concentration loss coefficient & \(m\) & \(3\times 10^{-5}\) & \(V\)\\
+    Concentration loss exponent & \(n\) & \(0.5\times 10^{-3}\) & \(m^2/A\)\\
+    Cell thickness & \(t_{fc}\) & 1.34 & \(mm\)\\ \bottomrule
+\end{tabularx}
+\end{center}
+\vspace{1em}
+The no-load reversible voltage is:
+\begin{equation*}
+    V_r^0=-\frac{\Delta G^0}{2F} = \frac{-180000}{2\times 96485}V = 0.933V
+\end{equation*}
+
+The voltage drops under load are the follows.
+
+\begin{itemize}
+    \item The ohmic voltage drop \(\Delta V_\Omega\) is
+\end{itemize}
+
+\begin{equation*}
+    \Delta V_\Omega = R_\Omega i_{fc} = 1.5\times 10^{-5}\times 15000V = 0.225V
+\end{equation*}
+
+\begin{itemize}
+    \item The activation voltage drop \(\Delta V_a\) is
+\end{itemize}
+
+\begin{equation*}
+    \Delta V_a = A\log_e\left(\frac{i_{fc}}{i_0}\right)=0.005\times \log_e\left(\frac{15000}{20}\right)V=0.033V
+\end{equation*}
+\begin{itemize}
+    \item The concentration voltage drop \(\Delta V_c\) is
+\end{itemize}
+\begin{equation*}
+    \Delta V_c=me^{ni_{fc}}=3\times 10^{-5}\times e^{0.0005\times 15000}V=0.054V
+\end{equation*}
+The fuel-cell voltage under full load is:
+
+\begin{equation*}
+    V_{fc} = V_r^0-\Delta V_\Omega -\Delta V_a-\Delta V_c= 0.933V-0.225C-0.033V-0.054V=0.621V
+\end{equation*}
+\end{example}
+
+\subsubsection{Power and Efficiency of Fuel cell and Fuel cell Power Plant System}
+
+The specific power density of the fuel cell \(P_{sfc}\) with units of \(\text{W}/\text{m}^2\) is given by:
+
+\begin{equation}
+    P_{sfc}=V_{fc}i_{fc}
+\end{equation}
+
+The efficiency of the fuel cell is the ratio of the output voltage to no-load reversible voltage:
+
+\begin{equation}
+    \eta_{fc}=\frac{V_{fc}}{V_r^0}\times 100\%
+\end{equation}
+
+A significant portion of the output power of the fuel cell is required to power the balance of plant and is more useful to consider to efficiency 
+
+A portion of the output power of the fuel cell is required to power the balance of plant, and it is more useful to
+consider the efficiency of the overall fuel cell system or power plant:
+
+\begin{equation}
+    \eta_{fcp} = \eta_{bop}\times \eta_{fc}=\eta_{bop}\frac{V_{fc}}{V_r^0}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(\eta_{fc}\) is the efficiency of the fuel cell
+    \item \(\eta_{bop}\) - is the efficiency of the balance of plant
+    \item \(n_{fcp}\) - efficiency of the fuel cell power plant
+\end{itemize}
+
+\begin{example}[Full-Load Power and Efficiency of PEM Fuel Cell Stack]
+    Determine the power density and the efficiencies of the fuel cell and plant at full load if the balance of plant consumes 20\% of the fuel cell output power (\(\eta_{bop}\) equals 80\%).
+
+    The power density of the fuel cell is:
+
+    \begin{equation*}
+        P_{sfc} = V_{fc}i_{fc}=0.621 \times 15000 W/m^2 = 9315 W/m^2
+    \end{equation*}
+    The efficiency of the fuel cell is:
+    \begin{equation*}
+        \eta_{fc}=\frac{V_{fc}}{V_r^0}\times 100\%=\frac{0.621}{0.933}\times 100\%=66.56\%
+    \end{equation*}
+
+Fuel cell power plant efficiency:
+\begin{equation*}
+    \eta_{fcp}=\eta_{bop}\times \eta_{fc} = 0.8\times 66.56\% = 53.25\%
+\end{equation*}
+\end{example}
+
+\subsubsection{Fuel Cell Characteristic Curves}
+
+the polarization curve of a fuel cell is a plot of the fuel cell voltage as a function of the specific current
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/fuel_cell_polarization.png}
+    \caption{Fuel cell polarization curve and power curve.}
+    \label{fig:fuel_cell_polarization}
+\end{figure}
+
+It is assumed in these curves that 20\% of the fuel cell power is required to power the balance of plant. 
+
+The fuel cell power plant typically does not operate at very light loads (lower than 5\%–10\% of rated power) due to the light-load losses. 
+
+The plant also does not typically operate
+beyond the maximum power point as the system power and efficiency both drop
+significantly.
+
+\subsection{Sizing the Fuel Cell Plant}
+
+stacks -- multiple fuel cells are typically arranged in series
+\begin{itemize}
+    \item this is done to achieve the voltage and power levels required for an automotive powertrain
+\end{itemize}
+
+fuel cell stack voltage should be as high as possible to maximum the overall efficiency of the electric powertrain (typically hundreds of individual fuel cells are required in series).
+
+Current and power of fuel cells are proportional to the area of the fuel cell thus the area of the individual fuel cell is sized in order to output the required power.
+
+The stack ouput voltage form the fuel cell power plat is given by:
+
+\begin{equation}
+    V_{fcp}=N_{fc}\times V_{fc}
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item \(V_{fcp}\) -- stack output voltage from the fuel cell power plant
+    \item \(N_{fc}\) -- number of cells in a fuel cell stack
+\end{itemize}
+
+The fuel cell plant output power is:
+
+\begin{equation}
+    P_{fcp} = \eta_{bop}P_{fc}
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item \(P_{fpc}\) -- fuel cell plant output power
+    \item \(P_{fc}\) -- fuel cell stack output power
+    \(\eta_{bop}\) -- efficiency of the BOP
+\end{itemize}
+
+\begin{equation}
+    A_{fc}=\frac{P_{fc}}{N_{fc}P_{sfc}}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(A_{fc}\) -- area of an individual fuel cell
+    \item \(P_{fc}\) --  maximum output power of the stack
+    \item \(P_{sfc}\) -- maximum specific power of the fuel cell
+\end{itemize}
+
+\begin{equation}
+    v_{fc}=N_{fc}t_{fc}A_{fc}
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item \(t_{fc}\) -- thickness of the fuel cell
+    \(v_{fc}\) -- volume of the fuel cell stack
+\end{itemize}
+
+The energy input into the fuel cell:
+
+\begin{equation}
+    E_{in} = \frac{P_{fcp}}{\eta_{fcp}}\times t
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item \(t\) is time
+\end{itemize}
+
+The fuel mass flow rate of hydrogen then is:
+
+\begin{equation}
+    \dot m_{H2} = \frac{E_{in}}{Q\times t}=\frac{P_{fcp}\times t}{\eta_{fcp}\times Q \times t} = \frac{P_{fcp}}{\eta_{fcp}Q}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(Q =120 \text{MJ/kg }(33.33 \text{kWh})\) is the specific energy or lower heating value (LHV) of hydrogen
+\end{itemize}
+
+\begin{example}[Sizing a Fuel Cell]
+    A fuel cell power plant outputs 114 kW and has 370 cells in series. The cell thickness \(t_{fc}\) is 1.34 mm.
+    
+    Determine the area of each fuel cell, the volume of the stack, the mass flow rate of fuel, and the stack voltage at full power for the full-load condition of 15,000 A/m2.
+
+    The fuel cell power must factor in the balance of plant:
+
+    \begin{equation*}
+        P_{fc} = \frac{P_{fcp}}{\eta_{bop}}=\frac{114}{0.8}kW=142.5kW
+    \end{equation*}
+    the area of the fuel cell stack is:
+
+    \begin{equation*}
+        A_{fc}=\frac{P_{fc}}{N_{fc}P_{sfc}}=\frac{142500}{370\times 9315}m^2=0.04135 m^2=20.3cm\times 20.3cm
+    \end{equation*}
+    the volume of the fuel cell stack is:
+
+    \begin{equation*}
+        v_{fc}= N_{fc}t_{fc}A_{fc}=370\times 1.34\times10^{-3}\times 0.04135m^2=0.0205 (=20.5\text{ litres})
+    \end{equation*}
+    the mass flow rate of hydrogen is
+    \begin{equation*}
+        \dot m_{H2}=\frac{P_{fcp}}{\eta_{fcp}Q}=\frac{114 kW}{0.5325\times 120 \frac{kJ}{g}}=1.784 \frac{g}{s}
+    \end{equation*}
+    The stack voltage is:
+    \begin{equation*}
+        V_{fcp}=N_{fc}V_{fc}=370\times 0.621V=230V
+    \end{equation*}
+\end{example}
+
+Toyota Mirai has 370 fuel cells in a single stack with a cell thickness of 1.34 mm each. The vehicle stores 5 kg of hydrogen in a carbon-fiber-reinforced high-pressure tank which weighs 87.5 kg. The vehicle can be refueled in about 3 min. The fuel cell stack outputs 114 kW maximum. The energy system features a NiMH battery.
+
+Power plants in general require significant support components and ancillary equipment in order to output power. These additional components and equipment are known as the balance of plant
+
+There are several functions for the fuel cell balance of plant as follows:
+
+\begin{itemize}
+    \item Fuel Processing
+    \item Air Processing]
+    \item Thermal and water management
+    \item Electrical controls
+    \item Protection
+    \item DC-DC converter
+    \item Vehicle Level Cooling
+\end{itemize}
+
+Energy requirement for the balance of panel typical consumes about 20\% of the fuel cell putput power for high-pressure fuel cell systems and about 10\% for low-pressure fuel cell systems to power the required fans, pump, compressors and more.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/fc_bop.png}
+    \caption{Automotive fuel cell and balance of plant. (Courtesy of US Hybrid.)}
+    \label{fig:fc_bop}
+\end{figure}
+
+A boost dc-dc power converter is required to interface the fuel cell to the high-voltage dc link. 
+
+The fuel cell of the Toyota Mirai is interfaced to the electric drive by a four-phase boost converter with a maximum output voltage of 650 V. 
+
+\subsection{Fuel Cell Aging}
+
+uel cell performance gradually degrades over time due to deterioration of the gas diffusion layers (GDLs) and membrane. Modern fuel cells have significantly improved durability, meeting the demanding lifetime requirements of heavy-duty vehicles, which are designed for approximately 20,000 operating hours (compared to about 5,000 hours for passenger cars).
+
+For a 100 kW fuel cell system with 540 cells connected in series:
+
+\begin{itemize}
+    \item Cell voltage decreases over its lifetime:
+\begin{itemize}
+    \item Beginning of Life (BOL): 0.88 V (light load) to 0.70 V (full load).
+    \item End of Life (EOL, 20,000 hours): 0.85 V (light load) to 0.57 V (full load).
+\end{itemize}
+\item Stack voltage and power also decline:
+\begin{itemize}
+    \item BOL: 475 V to 370 V, with a maximum power of about 118 kW.
+    \item EOL: 460 V to 310 V, with a maximum power of about 95 kW.
+\end{itemize}
+\item Efficiency decreases with aging:
+\begin{itemize}
+    \item BOL: 64\% at 10 kW and 49\% at full load.
+    \item EOL: 54\% at 10 kW and 46\% at full load.
+    \item Average lifetime efficiency: approximately 59\% at light load and 47.5\% at full load.
+\end{itemize}
+\end{itemize}
+
+although fuel cell degradation reduces voltage, power output, and efficiency over time, current-generation systems maintain acceptable performance throughout their intended service life of approximately 20,000 hours.
+
+\subsection{Fuel Cell Examples}
+
+\begin{example}[Sizing Fuel Cell System for Heavy Goods Tractor–Trailer Combination]
+    A fuel cell system is designed for a heavy-duty tractor–trailer transporting cargo over an 8-hour work shift at a constant speed of 64 km/h, covering a total distance of 512 km. The fully loaded truck has a gross vehicle weight of 36,280 kg (80,000 lb) and an unloaded weight of 13,600 kg. The vehicle parameters include:
+
+    \begin{itemize}
+        \item Drag coefficient: 0.7
+        \item Frontal area: 10 \(m^2\)
+        \item Rolling resistance coefficient: 0.008
+        \item Powertrain efficiency: 85\%
+        \item Auxiliary load: 2 kW
+        \item Fuel cell efficiency: 48\%
+        \item Air density: 1.2 \(kg/m^3\)
+    \end{itemize}
+
+    The fuel cell system mass consists of:
+\begin{itemize}
+    \item A fixed 400 kg for the fuel cell stack, balance of plant, storage tanks, and mounting hardware.
+    \item An additional 80 kg for every 5 kg of stored hydrogen.
+\end{itemize}
+
+i) Determine the mpge and the overall mass of the fuel cell if the vehicle is to travel at a
+constant speed of 64 km/h for a full work shift of 8 h, or 512 km. The fuel cell plant efficiency is 48\% for this operating condition.
+ii) Determine the mass of battery which would be required if the battery pack specific energy \(SE_b\) is 0.15 kWh/kg.What are challenges facing the battery for this application?
+
+The speed of the vehicle is:
+
+\begin{equation*}
+    v= \frac{64}{3.6}m/s=17.78 m/s
+\end{equation*}
+
+The road load power of the fully-loaded vehicle is:
+
+\begin{equation*}
+    P_v = \frac{1}{2}\rho C_D Av^3 +C_r mgv
+\end{equation*}
+\begin{equation*}
+    P_v = \frac{1}{2}\times 1.2\times 0.7\times 10\times 17.78^3 W +0.008\times 36280\times 9.81\times 17.78 W=74.23 kW
+\end{equation*}
+
+The fuel cell plant output power is the sum of the power to the powertrain plus the auxiliary power \(P_{aux}\):
+
+\begin{equation*}
+    P_{fcp}=\frac{P_v}{\eta_{pt}}+P_{aux}=\frac{74.23}{0.85}kW+2kW=89.33kW
+\end{equation*}
+
+The overall driving time is 8 h, and so the energy output by the fuel cell plant is:
+\begin{equation*}
+    E_{fcp}=P_{fcp}t=89.33 \times 8 kWh=714.6 kWh
+\end{equation*}
+The input energy carried by the hydrogen fuel is:
+\begin{equation*}
+    E_{in}=\frac{E_{fcp}}{\eta_{fcp}}=\frac{714.6}{0.48}kWh=1489 kWh
+\end{equation*}
+The mass of hydrogen required is
+\begin{equation*}
+    m_{H2}=\frac{E_{in}}{Q}=\frac{1489}{33.33}kg=44.67 kg
+\end{equation*}
+The mpge is
+\begin{equation*}
+    \text{mpge}= \frac{\displaystyle\frac{\text{s}}{1.609}}{E_{in}\times \displaystyle\frac{\text{gal}}{33.705 \text{kWh}}}= \frac{\displaystyle\frac{512}{1.609}}{1489\times \displaystyle\frac{\text{gal}}{33.705 \text{kWh}}}=\frac{318.2 \text{miles}}{44.17 \text{gal}}=7.2 \text{mpge}
+\end{equation*}
+The overall weight of the fuel cell system is
+\begin{equation*}
+    m_{fcp}=400kg + \frac{80}{5}m_{H2}=400 kg+\frac{80}{5}\times 44.67 kg=1115 kg
+\end{equation*}
+The equivalent battery output energy must equal the fuel cell output energy. Thus, the battery mass \(m_b\) is:
+\begin{equation*}
+    m_b = \frac{E_{fcp}}{SE_b}=\frac{714.6}{0.15}\text{kg}=4764\text{kg}
+\end{equation*}
+\end{example}
+
+\begin{example}[Fuel Economy of Fuel Cell Electric Vehicle]
+    This example investigates the performance of a fuel cell electric vehicle (FCEV) over a 1-hour drive cycle on a flat road consisting of:
+
+    \begin{itemize}
+        \item Cruising at 50 km/h for 1,800 s (30 min)
+        \item Cruising at 90 km/h for 1,200 s (20 min)
+        \item Idling for 600 s (10 min)
+    \end{itemize}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/fc_arch.png}
+        \caption{ Fuel cell vehicle architecture}
+        \label{fig:fc_arch}
+    \end{figure}
+
+    The vehicle architecture (shown in \autoref{fig:fc_arch})is assumed to have an electric drive efficiency of 85\%, a boost converter efficiency of 98\%, an equivalent idle load of 1 kW, and a 64\% efficiency for hydrogen production and delivery (including steam reforming, transmission, distribution, compression, and fueling).
+
+    To maximize efficiency, the fuel cell operates only above a minimum power level, charging the battery or supplying auxiliary loads before shutting down. For simplicity, the fuel cell is assumed to provide a 1 kW equivalent load during the idle period.
+    
+    The fuel cell power plant efficiency varies with output power, decreasing approximately linearly from 59\% at a light load of 4 kW to 47.5\% at a full load of 80 kW. The efficiency varies approximately linearly with output power over the range between light and full load, and can be represented by
+
+    \begin{equation*}
+        \eta_{fcp}=\eta_{fcp(ll)}+\frac{\left(\eta_{fcp(fl)}-\eta_{fcp(ll)}\right)}{\left(P_{fcp(fl)}-P_{fcp(ll)}\right)}\times \left(P_{fcp}-P_{fcp(ll)}\right)
+    \end{equation*}
+
+
+The power required from the fuel cell power plant \(P_{fcp}\) is the motor output power divided by the electric drive efficiency \(\eta_{ed}\) and the boost converter efficiency \(\eta_{boost}\):
+
+\begin{equation*}
+    P_{fcp}=\frac{P_t}{\eta_{ed}\eta_{boost}}
+\end{equation*}
+
+The traction powers are \(P_{t1} = 3.478 kW\) and \(P_{t2}= 12.050 kW\) 
+The fuel cell plant powers, \(P_{fcp1}\), \(P_{fcp2}\), and \(P_{fcp3}\) are:
+
+\begin{equation*}
+    P_{fcp1}=\frac{P_{t1}}{\eta_{ed}\eta_{boost}}=\frac{3.478}{0.85\times 0.98}kW=4.175kW
+\end{equation*}
+\begin{equation*}
+    P_{fcp2}=\frac{P_{t2}}{\eta_{ed}\eta_{boost}}=\frac{12.050}{0.85\times 0.98}kW=14.466kW
+\end{equation*}
+\begin{equation*}
+    P_{fcp3}=1kW
+\end{equation*}
+
+The energy consumed from the fuel cell plant is simply the product of power and time:
+
+\begin{equation*}
+    E_{fcp}=P_{fcp}\times t
+\end{equation*}
+\begin{equation*}
+    E_{fcp1}=P_{fcp1}\times t_1=4.175\times 1800kJ=7.515 MJ
+\end{equation*}
+\begin{equation*}
+    E_{fcp2}=P_{fcp2}\times t_2=14.466\times 1200kJ=17.359 MJ
+\end{equation*}
+\begin{equation*}
+    E_{fcp3}=P_{fcp3}\times t_3=1.0\times 600kJ=0.6 MJ
+\end{equation*}
+\begin{equation*}
+    E_{fcpC}=\sum_iE_{fcpi}=7.515MJ+17.359MJ+0.6MJ=25.474MJ(=7.08kWh)
+\end{equation*}
+The energy supplied in the hydrogen \(E_{in}\) is:
+
+\begin{equation*}
+    E_{in}=\frac{E_{fcp}}{\eta_{fcp}}
+\end{equation*}
+
+The plant efficiency is given by:
+
+    \begin{equation*}
+        \eta_{fcp}=\eta_{fcp(ll)}+\frac{\left(\eta_{fcp(fl)}-\eta_{fcp(ll)}\right)}{\left(P_{fcp(fl)}-P_{fcp(ll)}\right)}\times \left(P_{fcp}-P_{fcp(ll)}\right)
+    \end{equation*}
+        \begin{equation*}
+        \eta_{fcp}=59\%+\frac{\left(47.5\%-59\%\right)}{\left(80kW-4kW\right)}\times \left(P_{fcp}-0.1513\%\right)= 59-0.1513\times(P_{fcp}-4kW)
+    \end{equation*}
+
+    \begin{equation*}
+        \eta_{fcp1}=59\%-0.1513\%(4.175kW-4kW)\approx 59\%
+    \end{equation*}
+    \begin{equation*}
+        \eta_{fcp2}=59\%-0.1513\%(14.466kW-4kW)\approx 57.4\%
+    \end{equation*}
+    \begin{equation*}
+        \eta_{fcp3}=59\%
+    \end{equation*}
+
+    The input energies \(E_{in1}\), \(E_{in2}\) and \(E_{in3}\) are:
+
+    \begin{equation*}
+        E_{in1}=\frac{E_{fcp1}}{\eta_{fcp1}}=\frac{7.515}{0.59}MJ=12.737MJ
+    \end{equation*}
+    \begin{equation*}
+        E_{in2}=\frac{E_{fcp2}}{\eta_{fcp2}}=\frac{17.359}{0.574}MJ=30.242MJ
+    \end{equation*}
+    \begin{equation*}
+        E_{in3}=\frac{E_{fcp3}}{\eta_{fcp3}}=\frac{0.6}{0.59}MJ=1.017MJ
+    \end{equation*}
+    \begin{equation*}
+        E_{inC}\sum_i E_{ini}=12.737 MJ+30.242MJ+1.017 MJ
+    \end{equation*}
+    The mass of hydrogen used per interval and over the cycle \(m_1\), \(m_2\), \(m_3\) and \(m_c\) are:
+
+    \begin{equation*}
+        m_1 = \frac{E_{in1}}{Q}=\frac{12.737 MJ}{120 MJ}kg =0.106 kg
+    \end{equation*}
+    \begin{equation*}
+        m_2 = \frac{E_{in2}}{Q}=\frac{30.242 MJ}{120 MJ}kg =0.252 kg
+    \end{equation*}
+    \begin{equation*}
+        m_c = \frac{E_{inC}}{Q}=\frac{43.996 MJ}{120 MJ}kg =0.336 kg
+    \end{equation*}
+
+    The powertrain conversion efficiency \(\eta_{pt}\) from the fuel tank to the traction machine output is:
+
+    \begin{equation*}
+        \eta_{pt}=\frac{E_{tC}}{E_{inC}}\times 100\%=\frac{20.72}{43.996}\times 100\%=47.1\%
+    \end{equation*}
+
+    The fuel consumption of the vehicle and the related fuel economy are based on the input energy from the fuel
+
+    \begin{equation*}
+        FC = \frac{E_{in}}{s}\left(in\frac{Wh}{km}\right) = \frac{12.22}{55}\frac{kWh}{km}=222\frac{kWh}{km}
+    \end{equation*}
+    The mpge for the cycle is
+    \begin{equation*}
+        \text{mpge}= \frac{\displaystyle\frac{\text{s}}{1.609}}{E_{in}\times \displaystyle\frac{\text{gal}}{33.705 \text{kWh}}}= \frac{\displaystyle\frac{55}{1.609}}{12.22\times \displaystyle\frac{\text{gal}}{33.705 \text{kWh}}}=\frac{34.18 \text{miles}}{0.363 \text{gal}}=94 \text{mpge}
+    \end{equation*}
+
+    Knowing the input energy, the upstream carbon emissions due to the FCEV can be estimated.
+
+    \begin{equation*}
+        \frac{\text{gCO}_2}{\text{km}}=\frac{E_{in}}{\eta_{H2}}\times \frac{198\text{gCO}_2}{\text{kWh}}\times \frac{1}{s}
+    \end{equation*}
+
+    which for this cycle is
+
+    \begin{equation*}
+        \frac{\text{gCO}_2}{\text{km}}=\frac{E_{inC}}{\eta_{H2}}\times \frac{198\text{gCO}_2}{\text{kWh}}\times \frac{1}{s}=\frac{12.22\text{gCO}_2}{\text{kWh}}\times \frac{1}{55\text{km}}=69\frac{\text{gCO}_2}{\text{km}}
+    \end{equation*}
+
+    The vehicle range for the FCEV is simply the tank stored energy divided by the fuel consumption:
+
+    \begin{equation*}
+        \text{Range}=\frac{m\times Q}{E_{in}/s} = \frac{5\times 33.33}{12.22\times 10^6/55}=750km
+    \end{equation*}
+
+    \includegraphics[width = \FigureMediumWidth]{elec_powertrain/figures/drive_cycle_FCEV.png}
+
+    
+\end{example}

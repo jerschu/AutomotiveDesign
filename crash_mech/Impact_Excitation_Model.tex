@@ -1355,12 +1355,21 @@ Using half-sine excitation and the assumed restraint parameters of the tests, th
 The final sets of restraint parameters used to validate the occupant model for the truck and car are 
 
 \begin{table}[H]\centering
-    \begin{tabular}{cccccccc}\toprule
-    Vehicle & \parbox{1.5cm}{\centering structure\\ \(A_p\) [g] \\@ \(T_p\) [ms]}& \parbox{1.5cm}{\centering structure\\ \(f\) [Hz]}& \parbox{1.5cm}{\centering restraint\\ \(A_p\) [g] \\@ \(T_p\) [ms] }& \parbox{1.5cm}{\centering restraint\\ \(f\) [Hz]} & \parbox{1.5cm}{\centering Frequency ratio\\ \(r=f/f_c\)} & DAF & \parbox{1.5cm}{\centering Chest g\\ @ \(T_g\) [ms]}\\\midrule
-    \#1, Truck & 13.4 @ 69 & 3.6 & 40 & 8 & 0.45 & 2.22 & 30 @ 89\\
-    \#2 Car & 22.2 @ 69 & 3.6 & 33 & 6 & 0.51 & 1.93 & 43 @ 105\\ \bottomrule
-    
-\end{tabular}
+\begin{tabularx}{\TableLargeWidth}{cccccccY}
+\toprule
+Vehicle &
+\makecell{Structure\\$A_p$ [g]\\@ $T_p$ [ms]} &
+\makecell{Structure\\$f$ [Hz]} &
+\makecell{Restraint\\$A_p$ [g]\\@ $T_p$ [ms]} &
+\makecell{Restraint\\$f$ [Hz]} &
+\makecell{Frequency ratio\\$r=f/f_c$} &
+DAF &
+\makecell{Chest g\\@ $T_g$ [ms]} \\
+\midrule
+\#1 Truck & 13.4 @ 69 & 3.6 & 40 & 8 & 0.45 & 2.22 & 30 @ 89\\
+\#2 Car   & 22.2 @ 69 & 3.6 & 33 & 6 & 0.51 & 1.93 & 43 @ 105\\
+\bottomrule
+\end{tabularx}
 \caption{Model Parameters and Responses for damping \(\zeta =0\), slack \(>0\)}
 \label{tab:mod_param_resp}
 \end{table}
@@ -1374,14 +1383,22 @@ The chest decelerations for the car and truck in the central impact did not star
     \label{fig:Chest_g_kc}
 \end{figure}
 
-The occupant model subjected to truck  halfsine pulse approximates the test occupant better than tha of the car.
+The occupant model subjected to truck  halfsine pulse approximates the test occupant better than that of the car.
 
 In an example where the restraint slack is set to zero, assuming both vehicles  are equipped with pretension the occupant responses with the same restraint system (same restraint natrual frequency )
 
 
 \begin{table}[H]\centering
     \begin{tabularx}{\TableLargeWidth}{cccccccY}\toprule
-    Vehicle & \makecell{structure\\ \(A_p\) [g] \\@ \(T_p\) [ms]}& \makecell{structure\\ \(f\) [Hz]}& \makecell{restraint\\ \(A_p\) [g] \\@ \(T_p\) [ms] }& \makecell{restraint\\ \(f\) [Hz]} & \makecell{ Frequency ratio\\ \(r=f/f_c\)} & DAF & \makecell{Chest g\\ @ \(T_g\) [ms]}\\\midrule
+    Vehicle &
+\makecell{Structure\\$A_p$ [g]\\@ $T_p$ [ms]} &
+\makecell{Structure\\$f$ [Hz]} &
+\makecell{Restraint\\$A_p$ [g]\\@ $T_p$ [ms]} &
+\makecell{Restraint\\$f$ [Hz]} &
+\makecell{Frequency ratio\\$r=f/f_c$} &
+DAF &
+\makecell{Chest g\\@ $T_g$ [ms]} \\
+\midrule
     \#1, Truck & 13.4 @ 69 & 3.6 & 0 & 8 & 0.45 & 1.69 & 23 @ 86\\
     \#2 Car & 22.2 @ 69 & 3.6 & 0 & 6 & 0.51 & 1.74 & 39 @ 94\\ \bottomrule
     

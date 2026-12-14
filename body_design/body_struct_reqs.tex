@@ -3223,7 +3223,7 @@ These ball joint loads are reacted at the lower control arm front and rear bushi
     \node[anchor = west] at (0.375,1) {Top View};
 \end{ScaledTikz}
 \\
-    \end{tabular}
+    \end{tabularx}
     \caption{Suspension fore-aft loading at lower control arm attachment}
 
     
@@ -3306,8 +3306,8 @@ Thus, for a typical SLA lower control arm with lever ratio of \(\lambda = 0.7\),
     \centering
 
     \begin{tabularx}{\TableMediumWidth}{@{}YY@{}}
-    Strut & Short and long arm\\
-\begin{ScaledTikz}
+        Strut & Short and long arm \\
+        \begin{ScaledTikz}
     \draw[] (-1.5,0) -- ++(3,0);
     \draw[colg, fill = colg!50] (0,0) rectangle ++(0.5,2);
 
@@ -3381,7 +3381,6 @@ Thus, for a typical SLA lower control arm with lever ratio of \(\lambda = 0.7\),
     \draw[<-,col2] (-1.25,1.5) -- ++(-0.625,0) node[left]{\(A_U\)};
 
 \end{ScaledTikz}
-\\
     \end{tabularx}
     \caption{Vertical bump load for SLA suspension}
     \label{fig:sla_suspension}

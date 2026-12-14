@@ -1,0 +1,756 @@
+\section{Conventional and Hybrid Powertrain}
+
+Internal combustion engine (ICE) vehicles have dominated transportation for over a century but suffer from low efficiency, especially at low speeds and low torque, while producing greenhouse gas emissions and pollutants.
+
+Hybrid electric vehicles (HEVs) improve efficiency by combining an ICE with an electric motor, allowing the engine to operate closer to its most efficient operating region.
+
+The primary advantages of HEVs are:
+\begin{itemize}
+    \item Elimination of idling losses through automatic engine stop/start.
+    \item Regenerative braking to recover energy during deceleration.
+    \item Optimized energy management between the engine and electric motor.
+    \item Use of smaller, more efficient engines.
+\end{itemize}
+
+Together, these improvements can double the fuel economy compared to conventional vehicles.
+
+The chapter compares several propulsion technologies:
+
+\begin{itemize}
+    \item Spark-Ignition (SI) Gasoline Engine (Otto Cycle): Operates using spark ignition with efficiencies typically in the high-20\% to low-30% range.
+    \item Compression-Ignition (CI) Diesel Engine: Uses compression ignition, providing higher torque and efficiencies in the mid-to-high 30\% range, with modern engines exceeding 40\%.
+    \item Atkinson-Cycle Gasoline Engine: Offers higher efficiency (36–38\%) through a longer expansion stroke but produces lower peak torque. In hybrid vehicles (e.g., Toyota), the electric motor compensates for this lower torque.
+    \item Electric Powertrains (BEVs and FCEVs): Deliver maximum torque from zero speed, with torque decreasing as speed increases under constant-power operation. Battery electric vehicles (BEVs) achieve the highest drivetrain efficiencies (80–90\%), while fuel cell electric vehicles (FCEVs) typically achieve 50–60\%, still significantly higher than ICEs.
+\end{itemize}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/torque_eff_pt.png}
+    \caption{Representative torque and efficiency characteristics for various powertrains.}
+    \label{fig:torque_eff_pt}
+\end{figure}
+
+Overall, hybrid systems combine the high efficiency and instant torque of electric motors with the high energy density and long driving range of gasoline, diesel, or hydrogen fuel systems, resulting in improved fuel economy, lower emissions, and better overall vehicle performance.
+
+\subsection{Brake Specific Fuel Consumption}
+
+The brake specific fuel consumption (BSFC) is a measure of the fuel consumption of
+an engine and is inversely related to the efficiency. The ypical units of BSFC is \(\text{g}/\text{kWh}\).
+
+\begin{equation}
+    BSFC = \frac{3600 \dot m}{P_{eng}}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(\dot m\) -- is the fuel mass consumption rate with units of g/s
+    \item\(P_{emg}\) -- engine power output 
+\end{itemize}
+
+The fuel consumption of an engine is often characterized by a BSFC map, a plot of the  engine fuel consumption with speed and output torque when the engine is tested on a dynamometer. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/BSFC_map.png}
+    \caption{BSFC map for 1997 Toyota Prius }
+    \label{fig:BSFC_map_prius}
+\end{figure}
+
+The engine efficiency \(\eta_{eng}\) can be calculated from 
+
+\begin{equation}
+    \eta_{eng}=\frac{P_{eng}}{\dot m Q }=\frac{3600}{BSFC\times Q}
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(Q\) -- specific energy of a fuel
+    \item \(\eta_{eng}\) -- the engine efficiency
+\end{itemize}
+
+The Q value is dependent on the specific blends of fuel. Values of \(42.6 kJ/g\) and
+\(42.9 kJ/g\) are typically used in this particular chapter for gasoline and diesel
+
+\begin{example}[ Energy Consumption, Power Output, Efficiency, and BSFC]
+
+Determine the fuel mass flow rate, output power, and engine efficiency for the 1997
+Toyota Prius engine at 80 Nm and 2000 rpm. Assume that the gasoline fuel has a specific
+energy of 42.6 kJ/g and a density of 0.749 kg/L.
+
+At the operating point of 80 Nm and 2000 rpm, the engine is operating within the contour of the lowest BSFC of 230 g/kW (the most efficient operating region)
+
+The operating power is :
+
+\begin{equation*}
+    P_{eng}=T_{eng}\omega_{eng}=80\times 2000\times \frac{2\pi}{60}W=16.755kW
+\end{equation*}
+The fuel mass flow rate is
+
+\begin{equation*}
+    \dot m = \frac{BSFC}{3600}\times P_{eng}=\frac{230}{3600}\times 16.755 \frac{g}{s}=1.07 \frac{g}{s}
+\end{equation*}
+The efficiency is:
+
+\begin{equation*}
+    \eta_{eng}=\frac{3600}{BSFC\times Q}=\frac{3600}{230\times 42.6}\times 100\%=36.47\%
+\end{equation*}
+\end{example}
+
+Replotting the brake specific fuel consumption (BSFC) data as fuel consumption and engine efficiency versus torque provides additional insight into the performance of the Atkinson-cycle engine.
+\begin{itemize}
+    \item Fuel consumption increases approximately linearly with torque (and power) at a given engine speed.
+    \item Engine efficiency increases with torque, meaning the engine operates most efficiently under higher loads.
+    \item The maximum efficiency is about 38\%, achieved at 93 Nm and 3000 rpm.
+    \item At low torque, efficiency decreases significantly, dropping to about 12\% at 9 Nm and 4000 rpm.
+    \item Efficiency also declines at high engine speeds; for example, at 93 Nm, efficiency decreases from 38\% at 3000 rpm to 35% at 4000 rpm.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/prius_atkinson_char.png}
+    \caption{1997 Toyota Prius Atkinson-cycle SI engine characteristics for (a) fuel consumption and (b) efficiency.}
+    \label{fig:prius_atkinson_char}
+\end{figure}
+Representative brake specific fuel consumption (BSFC) maps are presented for 1.9 L gasoline and 1.7 L diesel engines to compare their operating efficiency.
+
+\begin{itemize}
+    \item Gasoline engine:
+    \begin{itemize}
+        \item Achieves a peak efficiency of approximately 33.8\% at 125 Nm and 2500 rpm.
+        \item At a high engine speed of 6000 rpm, efficiency is only 11\% at 16 Nm, increasing to about 29\% at 125 Nm.
+        \item This shows that gasoline engines are most efficient at moderate speeds and high torque, with efficiency dropping significantly at low torque and high speeds.
+    \end{itemize}
+    \item Diesel engine:
+    \begin{itemize}
+        \item Reaches a peak efficiency of approximately 37.8\% at 180 Nm and 2200 rpm.
+        \item Maintains over 30\% efficiency across much of the 2000–3000 rpm operating range.
+        \item Diesel engines therefore provide higher efficiency over a broader range of operating conditions than gasoline engines.
+    \end{itemize}
+\end{itemize}
+
+
+Overall, the BSFC maps demonstrate that diesel engines are generally more efficient than gasoline engines, particularly under medium-speed, high-torque conditions, highlighting why diesel engines are often preferred for applications requiring high fuel efficiency.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/BSFC_saturn.png}
+    \caption{BSFC map for GM Saturn 1.9 L SI IC engine}
+    \label{fig:BSFC_saturn}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/BSFC_mercedes_CI.png}
+    \caption{BSFC map for Mercedes 1.7 L CI IC engine }
+    \label{fig:BSFC_mercedes_CI}
+\end{figure}
+
+\subsection{Comparative Examples of Conventional, Series, and Series-Parallel Hybrid Systems}
+
+\begin{example}[Fuel Economy of IC Engine Vehicle with Gasoline or Diesel Engine]
+
+The vehicle fuel economy, efficiency, and driving range are estimated for a 1.9~L gasoline engine and a 1.7~L diesel engine using the BSFC maps in \autoref{fig:BSFC_saturn} and \autoref{fig:BSFC_mercedes_CI}, respectively. Fuel consumption is determined by interpolating the BSFC values at the engine operating points. The conventional vehicle powertrain configuration is shown in \autoref{fig:conventional_power_flow}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\FigureMediumWidth]{elec_powertrain/figures/conventional_power_flow.png}
+    \caption{Conventional vehicle power flow.}
+    \label{fig:conventional_power_flow}
+\end{figure}
+
+Both engines are assumed to idle at 700~rpm with a fuel consumption of 0.15~g/s (not used in the analysis). The vehicle is equipped with a 40~L fuel tank. Gasoline and diesel are assumed to have specific energies of 42.6 and 42.9~kJ/g, respectively, with densities of 0.749 and 0.843~kg/L.
+
+The transmission gear ratios and operating ranges are given in \autoref{tab:gear_ratios}. The differential allows the drive wheels to rotate at different speeds while cornering.
+
+\begin{table}[H]
+    \centering
+    \caption{Vehicle transmission gear ratios and operating ranges.}
+    \label{tab:gear_ratios}
+    \begin{tabularx}{\TableSmallWidth}{@{}YYc@{}}
+        \toprule
+        \textbf{Gear} & \textbf{Ratio} & \textbf{Operating Range} \\
+        \midrule
+        1 & 3.72 & \(0 < \text{km/h} < 11\) \\
+        2 & 2.13 & \(11 < \text{km/h} < 37\) \\
+        3 & 1.30 & \(37 < \text{km/h} < 53\) \\
+        4 & 0.89 & \(53 < \text{km/h} < 72\) \\
+        5 & 0.69 & \(\text{km/h} > 72\) \\
+        Reverse & 3.31 & --- \\
+        Differential & 3.70 & --- \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+The gear ratio from the engine shaft to the drive axle is the product of the particular
+gear ratio and the differential gear ratio \(n_{diff}\).
+
+vehicle operates in 3rd
+gear, with ratio \(n_{g3}\), at 50 km/h and in 5th gear, with ratio \(n_{g5}\), at 90 km/h
+
+The linear speeds are \(v_1 = 13.89 m/s\)and \(v_2 = 25 m/s\)
+
+The engine angular speeds \(\omega_{eng1}\) and \(\omega_{eng2}\) are given by
+
+\begin{equation*}
+    \omega_{eng1} = \frac{v_1}{r}\times n_{g3}n_{diff}=\frac{13.89}{0.315}\times 1.30\times 3.70 \text{rad/s}=212.1\text{rad/s}
+\end{equation*}
+\begin{equation*}
+    \omega_{eng2} = \frac{v_2}{r}\times n_{g3}n_{diff}=\frac{25}{0.315}\times 0.69\times 3.70 \text{rad/s}=202.6\text{rad/s}
+\end{equation*}
+
+The engine speeds \(N_{eng1}\) and \(N_{eng2}\) are given by
+
+\begin{equation*}
+    N_{eng1} = \omega_{eng1}\times \frac{60}{2\pi}=212.1\times \frac{60}{2\pi}\text{rpm}=2025 \text{rpm}
+\end{equation*}
+
+\begin{equation*}
+    N_{eng2} = \omega_{eng2}\times \frac{60}{2\pi}=202.6\times \frac{60}{2\pi}\text{rpm}=1935 \text{rpm}
+\end{equation*}
+The engine shaft torques \(T_{eng1}\) and \(T_{eng2}\) are given by:
+
+\begin{equation*}
+    T_{eng1}=\frac{P_{eng1}}{\omega_{eng1}}=\frac{P_{t1}}{\omega_{eng1}} = \frac{3478}{2212.1} \text{Nm}=16.4 \text{Nm}
+\end{equation*}
+\begin{equation*}
+    T_{eng2}=\frac{P_{eng2}}{\omega_{eng2}}=\frac{P_{t2}}{\omega_{eng2}} = \frac{12050}{202.6} \text{Nm}=59.5 \text{Nm}
+\end{equation*}
+\begin{center}
+    \scriptsize
+    \begin{tabularx}{\TableMediumWidth}{@{}cYYcYYYcY@{}}
+        \toprule
+    Time&Duration (s)&Speed (km/h)&Gear&Speed (rpm)&\(T_{eng}\) (Nm)&\(P_{eng}\) (kW)&d (km)&\(E_t\) (kWh)\\
+    \midrule
+     1& 1800& 50& 3& 2025& 16.4& 3.478& 25&1.74\\
+     2& 1200& 90& 5& 1935& 59.5& 12.050& 30&4.02\\
+     3& 600& idle& neutral& 700& --& --& 0&0\\
+     cycle& 36000& & & & & & 55&5.76\\ \bottomrule
+    \end{tabularx}
+\end{center}
+
+The fuel mass consumption rate m is given by:
+\begin{equation*}
+    \dot m  =\frac{BSFC\times P_{eng}}{3600}
+\end{equation*}
+
+The fuel mass consumption rates \(\dot m_1\), \(\dot m_2\), and \(\dot m_3\) are:
+\begin{equation*}
+    \begin{array}{ccc}
+        \displaystyle\dot m_1 =\frac{600\times 3.478}{3600}\frac{g}{s}=0.58 \frac{g}{s} & \displaystyle\dot m_2 = \frac{310\times 12.05}{3600}\frac{g}{s}=1.038 \frac{g}{s} & \displaystyle\dot m_3 = 0.15 \frac{g}{s}\\
+    \end{array}
+\end{equation*}
+
+The fuel mass m consumed over time is
+
+\begin{equation*}
+    m=\dot m\times t
+\end{equation*}
+\begin{equation*}
+    \begin{array}{c}
+        m_1 = \dot m_1 \times t_1 =0.58\times 1800g=1.044kg \\ m_2 = \dot m_2 \times t_2 =1.246\times 1200g=1.246kg \\ \dot m_3 = \dot m_3 \times t_3 =0.15\times 600g=0.09kg\\
+    \end{array}
+\end{equation*}
+The total mass of fuel consumed over the drive cycle \(m_C\) is the sum of the fuel masses consumed during each interval:
+\begin{equation*}
+    m_C = \sum_i m_i=1.044kg+1.246kg+0.09kg=2.38kg
+\end{equation*}
+The volume of fuel is given by:
+\begin{equation*}
+    V=\frac{m}{\rho}
+\end{equation*}
+the fuel density \(\rho\) is \(0.749 kg/L\) for gasoline and \(0.843 kg/L\) for diesel.
+
+The fuel volumes \(V_1\), \(V_2\), and \(V_3\) are given by
+\begin{equation*}
+    \begin{array}{c}
+        \displaystyle
+        V_1 = \frac{m_1}{\rho}=\frac{1.044}{0.749}L=1.394L\\
+        \displaystyle
+        V_2 = \frac{m_2}{\rho}=\frac{1.246}{0.749}L=1.664L \\ 
+        \displaystyle
+        V_3 = \frac{m_3}{\rho}=\frac{0.09}{0.749}L=0.12L\\
+    \end{array}
+\end{equation*}
+
+The total volume of fuel consumed over the drive cycle \(V_C\) is the sum of the fuel
+volumes consumed during each interval:
+\begin{equation*}
+    V_C=\sum_i V_i=V_1+V_2+V_3=1.394L+1.664L+0.12L=3.178L
+\end{equation*}
+The energy input to the IC engine \(E_{in}\) is the product of the specific energy and the mass:
+
+\begin{equation*}
+    E_{in}=m\times Q
+\end{equation*}
+The energy inputs \(E_{in1}\), \(E_{in2}\), and \(E_{in3}\) are:
+\begin{equation*}
+    \begin{array}{c}
+    \displaystyle
+         E_{in1}=m_1 \times Q = 1.044\times 42.6MJ=44.47MJ\\
+         E_{in2}=m_2\times Q =1.246\times 42.6MJ=53.08MJ\\
+         E_{in3}=m_3\times Q = 0.090\times 42.6MJ=3.83MJ\\
+    \end{array}
+\end{equation*}
+The total energy consumed over the drive cycle \(E_{inC}\) is the sum of the fuel volume consumed during each interval:
+\begin{equation*}
+    E_{inC}=\sum_i E_{in\:i}=44.47MJ+53.08MJ+3.83 MJ=101.38 MJ (=28.16kWh)
+\end{equation*}
+The engine efficiency \(\eta_{eng}\) is:
+\begin{equation*}
+    \eta_{eng}=\frac{E_t}{E_{in}}\times 100\%
+\end{equation*}
+\begin{equation*}
+    \begin{array}{c}
+        \displaystyle
+        \eta_{eng1}=\frac{E_{t1}}{E_{in1}} \times 100\%=\frac{6.26}{44.47}\times 100\%=14.1\\
+        \displaystyle\eta_{eng2}=\frac{E_{t2}}{E_{in2}} \times 100\%=\frac{14.46}{53.08}\times 100\%=27.2\\
+        \displaystyle\eta_{eng3}=\frac{E_{t3}}{E_{in3}} \times 100\%=\frac{20.72}{101.38}\times 100\%=20.4\\
+    \end{array}
+\end{equation*}
+
+The fuel consumption of the vehicle and the related fuel economy are based on the input energy from the fuel:
+
+\begin{equation*}
+    FC = \frac{E_{in}}{s}\left(\text{in}\frac{\text{Wh}}{\text{km}}\right) = \frac{V}{s}\times 100 \frac{\text{L}}{100 \text{km}}
+\end{equation*}
+
+\begin{equation*}
+\text{mpg}=\frac{\displaystyle\frac{s}{1.609}}{\displaystyle\frac{V}{3.785}}\frac{\text{miles}}{\text{gal}}
+\end{equation*}
+
+The mass of CO2 mCO2 released by the
+combustion is
+
+\begin{equation*}
+    m_{CO2}=3.09m
+\end{equation*}
+
+and the emissions per kilometer are given by:
+
+\begin{equation*}
+    \frac{g\ce{CO2}}{\text{km}}=\frac{m_{\ce{CO2}}}{s}
+\end{equation*}
+The vehicle range is simply the volume of the vehicle fuel tank divided by the fuel consumption:
+\begin{equation*}
+    \text{Range}=\frac{V_{tank}}{FC}
+\end{equation*}
+
+The various values for the overall drive cycle using the gasoline engine are
+
+\begin{equation*}
+    FC = \frac{E_{inC}}{s}=\frac{28160}{55}\frac{\text{Wh}}{\text{km}}=512 \frac{\text{Wh}}{\text{km}}
+\end{equation*}
+\begin{equation*}
+    FC = \frac{V}{s}\times 100\frac{\text{L}}{100 \text{km}}=\frac{3.178}{55}\times 100\frac{\text{L}}{100 \text{km}}=5.78\frac{\text{L}}{100 \text{km}}
+\end{equation*}
+\begin{equation*}
+    \text{mpg}=\frac{\displaystyle\frac{s}{1.609}}{\displaystyle\frac{V}{3.785}}\frac{\text{miles}}{\text{gal}}=\frac{\displaystyle\frac{55}{1.609}}{\displaystyle\frac{3.178}{3.785}}\frac{\text{miles}}{\text{gal}}=\frac{34.18}{0.84}\frac{\text{miles}}{\text{gal}}=40.7 \text{mpg}
+\end{equation*}
+\begin{equation*}
+    \frac{g\ce{CO2}}{\text{km}}=\frac{3.09m_C}{s}=\frac{309\times 2.38}{55}\frac{g\ce{CO2}}{km}=134\frac{g\ce{CO2}}{km}
+\end{equation*}
+\begin{equation*}
+    \text{Range}= \frac{V_{tank}}{FC}=\frac{40L}{5.78 \dfrac{L}{100km}}=692 \text{km}
+\end{equation*}
+
+The results of the fuel cycle for the gassoline engine are:
+
+\begin{centering}
+\centering
+\tiny
+\begin{tabularx}{\TableLargeWidth}{@{}Ycccccccccccc@{}}
+\toprule
+\textbf{Speed} &
+\textbf{Time} &
+\textbf{BSFC} &
+\(\dot{m}_f\) &
+\textbf{Fuel} &
+\textbf{Fuel} &
+\(E_{in}\) &
+\(\eta_{eng}\) &
+\multicolumn{2}{c}{\textbf{FC}} &
+\textbf{mpg (US)} &
+\(\mathbf{CO_2}\) &
+\textbf{Range} \\
+
+\cmidrule(lr){9-10}
+
+\((\mathrm{km/h})\) &
+\((\mathrm{s})\) &
+\((\mathrm{g/kWh})\) &
+\((\mathrm{g/s})\) &
+\((\mathrm{g})\) &
+\((\mathrm{L})\) &
+\((\mathrm{MJ})\) &
+\((\%)\) &
+\((\mathrm{Wh/km})\) &
+\((\mathrm{L/100\,km})\) &
+\((\mathrm{mpg})\) &
+\((\mathrm{gCO_2/km})\) &
+\((\mathrm{km})\) \\
+\midrule
+
+50   & 1800 & 600 & 0.58  & 1044 & 1.394 & 44.47 & 14.1 & 494 & 5.58 & 42.2 & 129 & 717 \\
+90   & 1200 & 310 & 1.038 & 1246 & 1.664 & 53.08 & 27.2 & 491 & 5.55 & 42.4 & 128 & 725 \\
+Idle & 600  & --  & 0.15  & 90   & 0.12  & 3.83  & --   & --  & --   & 0    & --  & --  \\
+
+\midrule
+
+\textbf{Total} &
+&
+-- &
+&
+2380 &
+3.178 &
+101.38 &
+20.4 &
+512 &
+5.78 &
+40.7 &
+134 &
+692 \\
+
+\bottomrule
+\end{tabularx}
+\end{centering}
+\end{example}
+
+\begin{example}[Fuel Economy of Series HEV]
+    The electric drive provides all vehicle propulsion, while the Atkinson-cycle internal combustion engine operates only as a range extender to recharge the battery. The engine runs continuously at its optimum efficiency point, and an overall generator/inverter efficiency of 85\% is assumed for converting the engine's mechanical output into electrical energy for battery charging.
+
+    \begin{center}
+        \includegraphics[width = \FigureMediumWidth]{elec_powertrain/figures/series_HEV.png}
+    \end{center}
+
+     The output energy required from the IC engine \(E_{eng}\) is the energy required to recharge the battery and is the battery output energy divided by the generating efficiency:
+
+     \begin{equation*}
+         E_{eng}=\frac{E_b}{\eta_{gen}}
+     \end{equation*}
+
+     the engine output energy required is:
+
+     \begin{equation*}
+         E_{eng}=\frac{E_{bC}}{\eta_{gen}}=\frac{24.5}{0.85}MJ=28.82 MJ (8.01 kWh)
+     \end{equation*}
+
+     The optimum efficiency operating point for the Atkinson-cycle engine is at a torque \(T_{eng}\) of about 80 Nm at an engine speed \(N_{eng}\) of 2000 rpm. The output power Peng at this operating point is 16.755 kW.
+
+     The time required to charge the battery \(t_{gen}\) is the output energy \(E_{eng}\) divided by the output power \(P_{eng}\)
+
+     \begin{equation*}
+         t_{gen}=\frac{E_{eng}}{P_{eng}}=\frac{28.82\times 10^6}{16755}s=1720s
+     \end{equation*}
+
+     The value of the BSFC is 230 g/kWh. The fuel mass flow rate \(\dot m\) is:
+     \begin{equation*}
+         \dot m = \frac{BSFC\times P_{eng}}{3600}=\frac{230\times 16.755}{3600}\frac{g}{s}=1.07 \frac{g}{s}
+     \end{equation*}
+
+    The mass \(m_C\), volume \(V_C\), and input energy \(E_{inC}\) of the fuel to the engine to provide the energy to power the vehicle over the full drive cycle are
+
+    \begin{equation*}
+        m_c = \dot m \times t_{gen}=1.07\times 1720g = 1.84 kg
+    \end{equation*}
+    \begin{equation*}
+        V_c = \frac{m_C}{\rho}=\frac{1.84}{0.749}L=2.457L
+    \end{equation*}
+    \begin{equation*}
+        E_{inC}=m_C \times Q = 1840\times 42.6 kJ=78.38MJ (21.77kWh)
+    \end{equation*}
+
+    The powertrain efficiency is simply the traction energy divided by the input energy, expressed as a percentage:
+    \begin{equation*}
+        \eta_{pt}=\frac{E_{tC}}{E_{inC}}\times 100\% =\frac{20.72}{78.38}\times 100\% = 26.4\%
+    \end{equation*}
+
+    The engine is operating very efficiently at this point:
+
+    \begin{equation*}
+        \eta_{eng}=\frac{E_{eng}}{E_{inC}}\times 100\%=\frac{28.82}{28.38}\times 100\%
+=36.7\%    \end{equation*}
+
+The various other data are calculated on the basis of the earlier example for the IC
+engine
+
+\begin{equation*}
+    FC = \frac{E_{inC}}{s}=\frac{21770}{55}\frac{Wh}{km}=396\frac{Wh}{km}
+\end{equation*}
+\begin{equation*}
+    FC = \frac{V}{s}\times 100\frac{L}{100km}=\frac{2.457}{55}\times 100\frac{L}{100km}=4.47\frac{L}{100km}
+\end{equation*}
+\begin{equation*}
+    \text{mpg}=\frac{\displaystyle\frac{s}{1.609}}{\displaystyle\frac{V}{3.785}}\frac{\text{miles}}{\text{gal}}=\frac{\displaystyle\frac{55}{1.609}}{\displaystyle\frac{2.457}{3.785}}\frac{\text{miles}}{\text{gal}}=\frac{34.18}{0.649}\text{mpg}=52.7\text{mpg}
+\end{equation*}
+\begin{equation*}
+    \frac{\text{g}\ce{CO2}}{\text{km}}=\frac{3.09 m_C}{s}=\frac{3.09\times 1.84}{55}\frac{\text{g}\ce{CO2}}{\text{km}}=1.03\frac{\text{g}\ce{CO2}}{\text{km}}
+\end{equation*}
+\begin{equation}
+    \text{Range}=\frac{V_{tank}}{FC}=\frac{40L}{4.47\dfrac{L}{100km}}=895km
+\end{equation}
+\end{example}
+
+\begin{example}[Fuel Economy of Series-Parallel HEV]
+    A series-parallel hybrid electric vehicle (HEV) combines the advantages of both series and parallel configurations. During low-speed driving (50 km/h, \(t_1\)) and idling (\(t_3\)), the vehicle is powered by the electric motor and battery. The internal combustion (IC) engine operates at its optimal efficiency to recharge the battery when needed. At higher speeds (90 km/h, \(t_2\)), the engine directly drives the vehicle, improving overall efficiency by avoiding unnecessary energy conversion losses.
+
+    \includegraphics[width = \FigureMediumWidth]{elec_powertrain/figures/series_par_HEV.png}
+
+    the energies consumed from the battery during periods \(t_1\) and \(t_3\) are \(E_{b1}\) and \(E_{b3}\), respectively are known.
+
+    Thus, the energy required from the IC engine to power the vehicle for this duration is
+
+    \begin{equation*}
+        E_{eng}= \frac{E_{b1}+E_{b3}}{\eta_{gen}} = \frac{7.37+0.12}{0.85}MJ=8.81MJ
+    \end{equation*}
+
+    As before for the series HEV, the optimum efficiency operating point for the Atkinson-cycle engine is about 80 Nm at 2000 rpm for an engine efficiency of 36.7\%.
+
+    \begin{equation*}
+        P_{eng}=T_{eng}\omega_{eng}=80
+        \times 2000\times \frac{2\pi}{60}kW=16.755kW
+    \end{equation*}
+
+    The time required to charge the battery is
+
+    \begin{equation*}
+        t_{gen}=\frac{E_{eng}}{P_{eng}}=\frac{8.81\times 10^6}{16755}s=526s
+    \end{equation*}
+
+    the rate of fuel consumption at this power is 1.07 g/s.
+
+    Thus, the fuel mass, volume, and input energy required to provide energy for periods \(t_1\) and \(t_3\) are:
+
+    \begin{equation*}
+        m_{1,3}=\dot m_{1,3}\times t_{gen}=1.07\times 526g=563g
+    \end{equation*}
+    \begin{equation*}
+        V_{1,3}=\frac{m_{1,3}}{\rho} =\frac{0.563}{0.749}L=0.752L
+    \end{equation*}
+    \begin{equation*}
+        E_{in1,3}=m_{1,3}\times Q=563\times 42.6kJ =23.98MJ(=6.66kWh)
+    \end{equation*}
+
+    During interval \(t_2\), the engine directly powers the drive gear at 90 km/h. The power required at the output of the engine is 12.05 kW. If the engine is run at 1500 rpm, say, then the engine torque is given by
+
+    \begin{equation*}
+        T_{eng}=\frac{P_{eng}}{\omega_{eng}}=\frac{12050}{1500\times \dfrac{2\pi}{60}}Nm=76.7Nm
+    \end{equation*}
+    The value of the BSFC is about 230 g/kWh and The mass flow rate \(\dot m\) is:
+
+    \begin{equation*}
+        \dot m_2 = \frac{BSFC\times P_{eng}}{3600}= \frac{230\times 12.050}{3600}\frac{g}{s}=0.77\frac{g}{s}
+    \end{equation*}
+    \begin{equation*}
+        m_2 = \dot m_2 \times t_2 =0.77\times 1200g = 924g
+    \end{equation*}
+    \begin{equation*}
+        V_2 = \frac{m_2}{\rho }=\frac{0.924}{0.749}L=1.234L
+    \end{equation*}
+    \begin{equation*}
+        E_{in2}=m_2 \times Q = 924\times 42.6 kJ = 39.36 MJ (=10.93kWh)
+    \end{equation*}
+
+    Knowing the energy consumptions required for the motive intervals, the overall energy consumption can be determined for the cycle. The results are summarized below
+
+    \begin{center}
+    \scriptsize
+        \begin{tabularx}{\TableLargeWidth}{@{}YcccccccccY@{}}
+        \toprule
+        Interval & Mode & \multicolumn{2}{c}{Fuel} & \(E_{in}\) & \(\eta_{pt}\) & \multicolumn{2}{c}{FC} & mpg &\ce{CO2} & Range\\
+        & & (g) & (L) & (MJ) & (\%) & (Wh/km) & L/100km) & (US) (mpg) & (g\ce{CO2}/km) & (km)\\ \midrule
+        
+        \(t_1+t_3\) & Series & 0.563 & 0.572 & 23.98 & 26.5 & 266 & 3.0 & 78.2 & 70 & 1331\\
+        \(t_2\) & Parallel & 0.924 & 1.234 & 39.36 & 36.7 & 364 & 4.11 & 57.2 & 95 & 973\\
+        Total & -- & 1.487 & 1.986 & 62.34 & 32.7 & 320 & 3.6 & 65.2 & 84 & 1108\\
+        \bottomrule
+        \end{tabularx}
+    \end{center}
+\end{example}
+
+\subsubsection{The Planetary Gears as a Power-Split Device}
+
+The splitting of the engine power in a series-parallel HEV is usually achieved using  picyclic gears arranged in a ring, sun, and planetary set
+
+This type of gearing is often used to implement a CVT on a vehicle which enables a variable gearing system in contrast to the discrete gearing.
+
+HEVs, such as the Toyota Prius and Chevy Volt, implement some form of CVT based on epicyclic gears.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\FigureLargeWidth]{elec_powertrain/figures/planet_gear.png}
+    \caption{ Sun and planetary gearing system.}
+    \label{fig:planetary_gear}
+\end{figure}
+
+in a planetary gear system there are three sets of gears and four relative motions
+
+The ring gear is the outer gear which as internal teeth. which has a interior radius \(r_r\) and rotational speed \(\omega_r\).
+
+The sun gear is the innermost gear with gear team on the outside surface. Which has a radius \(r_s\) and rotational speed \(\omega_s\)
+
+The gear gears are directly coupled together and pin together between the sun and ring gears. which has a radius of \(r_p\) and \(\omega_p\).
+
+A simple way to characterize the gearing operation is by considering the relative gear
+velocities of points 1 and 2 shown:
+
+\begin{equation}
+    v_1 = r_r\omega_r = r_p\omega_p+r_r \omega_c
+\end{equation}
+\begin{equation}
+    v_2 = r_s \omega_s = -r_p \omega_p + r_s \omega_c
+\end{equation}
+
+This yields the following relationship:
+
+\begin{equation}
+    r_r \omega_r +r_s \omega_s = (r_r +r_s) \omega_c
+\end{equation}
+
+The number of teeth is proportional to the radius for a given gearing:
+
+\begin{equation}
+    \omega_c = \frac{N_{Gr}}{N_{Gr}+N_{Gs}}\omega_r+ \frac{N_{Gs}}{N_{Gr}+N_{Gs}}\omega_s
+\end{equation}
+
+We now have an equation relating the ring, sun, and carrier speeds. Typically, two of the three speeds in the CVT are known, and the third speed can be calculated.
+
+The torques for the various gearings can be determined once the power is known. The
+powers supplied to the three gearings must sum to zero:
+
+\begin{equation}
+    P_r +P_c+P_s=0
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item \(P_r\) - is the power supplied to the ring
+    \item \(P_c\) - is the power supplied to the carrier
+    \item \(P_s\) - is the power supplied to the sun gear
+\end{itemize}
+
+\begin{example}[ CVT Operating in Electric Drive Mode (Vehicle Launch and Low Speeds)]
+
+Determine the speeds and torques of the motor, generator, and engine if the vehicle is
+operating in electric mode, with the engine and generator off.
+
+Assume the same vehicle as in the earlier examples. The vehicle is traveling at 50 km with traction power \(P_t = 3.478 kW\). Let \(r = 0.315 m\) and \(n_{diff} = 4.113\).
+
+\begin{center}
+    \includegraphics[width = \FigureMediumWidth]{elec_powertrain/figures/ser_par_HEV.png}
+\end{center}
+
+In this mode, the motive power is sourced from the battery alone. The electric motor provides the traction torque, and no power is supplied by the engine. 
+
+The engine shaft is locked and is not spinning, and so the
+resulting speed of the carrier gear is zero. The generator speed will be estimated.
+The motor speed is:
+
+\begin{equation*}
+    \omega_{mot}=\frac{v}{r}\times n_{diff}=\frac{50/3.6}{0.315}\times 4.113 rad/s=181.4 rad/s
+\end{equation*}
+\begin{equation*}
+    N_{mot}=\omega_{mot}\times \frac{60}{2\pi} = 181.4\times\frac{60}{2\pi}\text{rpm}=1732\text{rpm}
+\end{equation*}
+
+The generator speed for this condition
+\begin{equation*}
+    \omega_{gen}=\frac{N_{Gr}+N_{Gs}}{N_{Gs}}\omega_{eng}-\frac{N_{Gr}}{N_{Gs}}\omega_{mot}
+\end{equation*}
+
+For this example, the engine speed is zero, and so the generator gear speed is
+
+\begin{equation*}
+    \omega_{gen}= \frac{79+30}{30}\omega_{eng}-\frac{78}{30}\omega_{mot}=3.6\omega_{eng}-2.6\omega_{mot}
+\end{equation*}
+\begin{equation*}
+    \omega_{gen }= 2.6\times 0\text{rad/s}-2.6\times 181.4\text{rad/s}=-471.6\text{rad/s}
+\end{equation*}
+\begin{equation*}
+    N_{gen}=\omega_{gen}\times \frac{60}{2\pi}=-471.6 \times \frac{60}{2\pi} \text{rpm}=-4503\text{rpm}
+\end{equation*}
+\end{example}
+
+\begin{example}[CVT Operating in Full-Power Mode]
+
+Determine the motor, generator, and engine speeds and torques if the vehicle is operating in full-power mode, with the engine on and maximum torque going to the drive axle
+from both the engine and the motor.
+
+\begin{center}
+    \includegraphics[width = \FigureMediumWidth]{elec_powertrain/figures/ser_par_HEV_full_pow.png}
+\end{center}
+
+Use the same vehicle as in
+the previous example. Assume that the vehicle requires 82 kW of traction power at
+85 km/h in order to accelerate with the engine operating at its maximum power condition of 57 kW at 5000 rpm.
+
+the motive power is sourced from both the battery and the engine. A minor
+torque is developed in the generator. 
+
+While the electric motor is directly geared to the drive axle, the generator plays the important role of regulating the engine speed such that the engine can operate at its maximum power.
+
+The engine angular speed \(\omega_{eng}\) is based on its maximum power operating point of
+57 kW at 5000 rpm.
+
+\begin{equation*}
+    \omega_{eng}=N_{eng}\times \frac{2\pi}{60} \text{rad/s}=5000\times \frac{2\pi}{60} \text{rad/s}=523.6\text{rad/s}
+\end{equation*}
+\begin{equation*}
+    T_{eng}=\frac{P_{eng}}{\omega_{eng}}=\frac{57000}{523.6}\text{Nm}=108.9\text{Nm}
+\end{equation*}
+
+The motor angular speed \(\omega_{mot}\) is directly related to the drive axle speed:
+
+\begin{equation*}
+    \omega_{mot}=\frac{v}{r}\times n_{diff}=\frac{85/3.6}{0.315}\times 4.113 \text{rad/s}=308.3 \text{rad/s}
+\end{equation*}
+The motor speed \(N_{mot}\) is
+\begin{equation*}
+    N_{mot}=\omega_{mot}\times \frac{60}{2\pi}=308.3\times\frac{60}{2\pi}\text{rpm}=2944\text{rpm} 
+\end{equation*}
+If the engine is outputting 57 kW and 82 kW is required, then the balance of 25 kW is sourced from the battery through the electric motor.
+
+The motor torque \(T_{mot}\) is
+
+\begin{equation*}
+    T_{mot}=\frac{P_{mot}}{\omega_{mot}}=\frac{25000}{308.3}\text{Nm}=81.1\text{Nm}
+\end{equation*}
+The generator speed is determined as follows:
+\begin{equation*}
+    \omega_{gen} = 3.6\omega_{eng}-2.6\omega_{mot}=3.6\times 523.6 \text{rad/s} -2.6\times 3.08.3\text{rad/s}=1083.4\text{rad/s}
+\end{equation*}
+\begin{equation*}
+    N_{gen}=\omega_{gen}=\frac{60}{2\pi} = 1083.4\times \frac{60}{2\pi}\text{rpm}=10346\text{rpm}
+\end{equation*}
+
+In this example, it is assumed that the generator torque is minimal and that the generator is spinning at 10346 rpm in order to govern the engine speed while the engine
+generates 108.9 Nm at 5000 rpm, and the motor generates 81.1 Nm at 2944 rpm.
+\end{example}
+
+\begin{example}[CVT Operating in Cruising and Generating Mode]
+
+Determine the motor, generator, and engine speeds and torques if the vehicle is operating in cruise mode at a speed of 85 km/h, with the engine on and generating. 
+
+\begin{center}
+    \includegraphics[width = \FigureMediumWidth]{elec_powertrain/figures/SER_PAR_hev_cruise_regen.png}
+\end{center}
+
+The vehicle requires 57 kW at 5000 rpm, and the generator develops 33 kW.
+Assume negligible torque on the traction motor.
+
+The motive power is sourced from the engine while the battery is being
+recharged. Negligible torque is developed in the motor.
+
+The motor, generator, and engine speeds and engine torque are all as calculated in
+the previous example.
+
+The generator shaft torque \(T_{gen}\) is 
+
+\begin{equation*}
+    T_{gen}=\frac{P_{gen}}{\omega_{gen}}=-\frac{33000}{1083.4}\text{Nm}=-30.5Nm
+\end{equation*}
+
+In this mode, the generator generates 33 kW at 10,346 rpm while the engine runs at
+full power at 57 kW and 5000 rpm. The motor runs at 2944 rpm.
+\end{example}

@@ -1,6 +1,6 @@
-\documentclass[draft]{article}
+\documentclass{article}
 \usepackage{xparse}
-\usepackage[draft]{graphicx} 
+\usepackage{graphicx} 
 \usepackage{biblatex}
 \addbibresource{sources.bib}
 
@@ -13,6 +13,7 @@
 \usepackage{array}
 \usepackage{etoolbox}
 \usepackage{tikz}
+\usepackage{circuitikz}
 \usepackage{pgfkeys}
 \usepackage{tabularx}
 \usepackage[version=4]{mhchem}
@@ -52,10 +53,14 @@
 \usepackage{amsmath}
 \usepackage{subcaption}
 \usepackage{tocloft}
-\usepackage[draft]{hyperref}
+\usepackage{hyperref}
 \usepackage[legalpaper, margin=1in]{geometry}
 \usepackage{caption}
 \usepackage{adjustbox}
+\usepackage{chngcntr}
+\usepackage{pifont}
+\usepackage{amssymb}
+\counterwithin*{section}{part}
 
 % --- Document-wide formatting variables (adjust here for global consistency) ---
 \newlength{\DocBlockSpace}
