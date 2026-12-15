@@ -569,10 +569,13 @@
 \fi
 \ifdefined\NotesFast
     \RequirePackage{environ}
-    \setkeys{Gin}{draft}
+    % Overleaf (job name "output") skips the diagrams but keeps the images
+    % real; -Fast draws the images as draft frames as well.
+    \ifnotes@overleaf\else\setkeys{Gin}{draft}\fi
     \newcommand\notes@diagramplaceholder{%
         \fbox{\parbox[c][1.2cm][c]{\ifdim\linewidth<5cm \dimexpr\linewidth-2\fboxsep-2\fboxrule\relax\else 4.5cm\fi}%
-            {\centering\footnotesize\ttfamily diagram skipped\\(fast build)}}}
+            {\centering\footnotesize\ttfamily
+             \ifnotes@overleaf diagram not drawn on Overleaf\else diagram skipped\\(fast build)\fi}}}
     \let\notes@tikzpicture@real\tikzpicture
     \let\notes@endtikzpicture@real\endtikzpicture
     \def\notes@env@tikzpicture{tikzpicture}
