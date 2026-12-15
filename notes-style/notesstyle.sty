@@ -54,6 +54,19 @@
 % build.ps1 -Fast and -NoCache (\NotesFast / \NotesNoCache).  Memoize
 % likes to be loaded early, hence here.
 % --------------------------------------------------
+% Overleaf compiles main.tex with job name "output" and does not let memoize
+% run its extraction script (memoize-extract.py).  There the cache stops the
+% build with "Extraction ... method python was unsuccessful" and "I can't
+% write on file main.memo.dir/...".  Such a build compiles like -Fast
+% instead: real text and figures, diagrams as placeholders.  A normal build
+% has job name "main" (or "main-quick") and keeps the cache.
+\newif\ifnotes@overleaf
+\ifdefined\pdfstrcmp
+    \ifnum\pdfstrcmp{\jobname}{output}=0
+        \notes@overleaftrue
+        \def\NotesFast{}%
+    \fi
+\fi
 \newif\ifnotes@cache \notes@cachetrue
 \ifdefined\NotesFast    \notes@cachefalse\fi
 \ifdefined\NotesNoCache \notes@cachefalse\fi

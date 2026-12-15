@@ -303,6 +303,10 @@ not use the cache at all.
   `memoize-extract.py` uses; Perl isn't needed. Builds outside `build.ps1`
   (e.g. the VS Code recipe) use the cache too: diagrams drawn in one pass are
   extracted at the start of the next, so finish with at least two passes.
+- Overleaf compiles with job name `output` and cannot run the extraction
+  script, so the cache is off there and the book compiles the way `-Fast`
+  does: text, tables and figure images, diagrams as placeholders.  A PDF
+  with the drawn diagrams needs a local build.
 - `main.memo.dir` and `*.mmz` are build output and can be deleted at any time.
 
 The grad books need `arydshln` (dashed table rules) and `mathdots` (`\iddots`).
